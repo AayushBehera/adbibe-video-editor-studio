@@ -1,4 +1,4 @@
-# Getting started
+﻿# Getting started
 
 Two supported paths: Docker (recommended for handoff) or a native install.
 
@@ -7,7 +7,7 @@ Two supported paths: Docker (recommended for handoff) or a native install.
 See [DOCKER_SETUP.md](./DOCKER_SETUP.md).
 
 ```sh
-git clone https://github.com/AayushBehera/adbibe-video-editor.git
+git clone https://github.com/AayushBehera/adbibe-video-editor-studio.git
 cd adbibe-video-editor
 cp .env.example .env
 docker compose build
@@ -19,7 +19,7 @@ Open <http://127.0.0.1:5190>.
 ## Path B - Native install
 
 ```sh
-git clone https://github.com/AayushBehera/adbibe-video-editor.git
+git clone https://github.com/AayushBehera/adbibe-video-editor-studio.git
 cd adbibe-video-editor
 bun install
 bun scripts/verify-environment.ts     # checks bun/node/ffmpeg/ffprobe/browser
@@ -66,3 +66,7 @@ process environment - never in the repository.
 
 Without a provider key, AI features report `NOT_CONFIGURED`. Editing, Story
 Mode, Media Mode and rendering work without AI credentials.
+
+## Fixture note
+
+Git-LFS-managed test media from the upstream tree is not included in this repository snapshot (pointer-only files were removed). Producer regression tests that need those fixtures are expected to skip or fail until the media is supplied.

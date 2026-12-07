@@ -1,4 +1,4 @@
-# Docker development environment
+﻿# Docker development environment
 
 Verified on Windows 11 + Docker Desktop 29.5.3 / Compose v5.1.4 (2026-12-07).
 The same files target Linux Docker Engine; the Linux Docker path was not run
@@ -30,7 +30,7 @@ as `bun <script>` inside the container.
 ## Start
 
 ```sh
-git clone https://github.com/AayushBehera/adbibe-video-editor.git
+git clone https://github.com/AayushBehera/adbibe-video-editor-studio.git
 cd adbibe-video-editor
 cp .env.example .env       # leave keys empty unless you need AI features
 
