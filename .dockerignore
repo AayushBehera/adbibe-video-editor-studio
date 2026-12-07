@@ -1,0 +1,20 @@
+node_modules
+**/node_modules
+**/dist
+**/.vite
+**/.vite-temp
+# Local Studio project data, renders and caches (mounted at runtime, never baked)
+packages/studio/data
+.hyperframes
+.transcode-cache
+**/*.hf-transaction-*
+coverage
+qa-artifacts
+.git
+.github
+.vscode
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store

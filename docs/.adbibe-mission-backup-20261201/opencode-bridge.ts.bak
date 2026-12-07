@@ -1,0 +1,318 @@
+/**
+ * TEMPORARY TEST-ONLY BRIDGE — not a production provider.
+ *
+ * Registers a `opencode-bridge` provider that performs genuine model inference by invoking the
+ * already-authenticated local OpenCode runtime through its supported CLI (`opencode run`). No
+ * credentials are read, copied, or extracted; OpenCode applies its own auth. It is enabled only
+ * when `ADBIBE_OPENCODE_BRIDGE=1`. Preserves the existing Adbibe agent-runtime interface and all
+ * tools: the model's tool calls are translated to/from pi-ai events. Nothing here is permanent.
+ */
+import { execFile } from "node:child_process";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { promisify } from "node:util";
+import type {
+  Api,
+  AssistantMessage,
+  Context,
+  Message,
+  SimpleStreamOptions,
+  Tool,
+} from "@oh-my-pi/pi-ai";
+import { createAssistantMessageEventStream, type AssistantMessageEventStream } from "@oh-my-pi/pi-ai";
+import type { ModelRegistry } from "@oh-my-pi/pi-coding-agent";
+
+const execFileAsync = promisify(execFile);
+
+const BRIDGE_PROVIDER = "opencode-bridge";
+const BRIDGE_MODEL = "opencode-bridge";
+const BRIDGE_API = "opencode-bridge";
+
+/** Set to `1` to enable the temporary test-only bridge. */
+export function isOpenCodeBridgeEnabled(): boolean {
+  return process.env.ADBIBE_OPENCODE_BRIDGE === "1";
+}
+
+function openCodeExe(): string {
+  const explicit = process.env.ADBIBE_OPENCODE_EXE?.trim();
+  if (explicit) return explicit;
+  const appData = process.env.APPDATA?.trim();
+  if (appData) return join(appData, "npm", "node_modules", "@opencode", "cli", "bin", "opencode.exe");
+  return "opencode";
+}
+
+/** Model identifier `provider/model` passed to `opencode run -m`; defaults to OpenCode's currently authenticated model. */
+function openCodeModel(): string | undefined {
+  const m = process.env.ADBIBE_OPENCODE_MODEL?.trim();
+  return m ? m : undefined;
+}
+
+function textOfContent(content: unknown): string {
+  if (typeof content === "string") return content;
+  if (!Array.isArray(content)) return "";
+  let text = "";
+  for (const part of content) {
+    if (part && typeof part === "object" && "type" in part) {
+      const p = part as { type: string; text?: string };
+      if (p.type === "text" && typeof p.text === "string") text += p.text;
+      else if (p.type === "image") text += " [image omitted]";
+    }
+  }
+  return text;
+}
+
+function serializeMessage(message: Message): string {
+  switch (message.role) {
+    case "user":
+      return `USER:\n${textOfContent(message.content)}`;
+    case "developer":
+      return `DEVELOPER:\n${textOfContent(message.content)}`;
+    case "assistant": {
+      const lines: string[] = [];
+      for (const block of message.content) {
+        if (block.type === "text") lines.push(block.text);
+        else if (block.type === "toolCall")
+          lines.push(`TOOL_CALL ${block.name} ${JSON.stringify(block.arguments)}`);
+        else if (block.type === "thinking") lines.push(`(thinking) ${block.thinking}`);
+      }
+      return `ASSISTANT:\n${lines.join("\n")}`;
+    }
+    case "toolResult":
+      return `TOOL_RESULT ${message.toolName} (${message.isError ? "error" : "ok"}):\n${textOfContent(message.content)}`;
+    default:
+      return "";
+  }
+}
+
+function serializeTools(tools: Tool[] | undefined): string {
+  if (!tools || tools.length === 0) return "No tools are available.";
+  return tools
+    .map((t) => `- ${t.name}: ${t.description}\n  parameters(JSON schema): ${JSON.stringify(t.parameters)}`)
+    .join("\n");
+}
+
+const OUTPUT_CONTRACT = `You are a model inside a tool-using agent. You MUST NOT call any tools yourself, run any commands, read any files, or do any work. Output ONLY a single JSON object, nothing else.
+
+If you want to call a tool, output:
+{"type":"tool_calls","calls":[{"name":"<exact tool name>","arguments":{ ...matching that tool's JSON schema... }}]}
+You may list several calls. Only call tools listed as available.
+
+Otherwise output:
+{"type":"text","text":"<your reply to the user>"}
+
+Do not wrap the JSON in markdown fences. Do not add commentary.`;
+
+function buildPrompt(context: Context): string {
+  const system = (context.systemPrompt ?? []).join("\n\n");
+  const convo = context.messages.map(serializeMessage).join("\n\n");
+  return [
+    system ? `SYSTEM:\n${system}` : "",
+    `AVAILABLE TOOLS:\n${serializeTools(context.tools)}`,
+    `CONVERSATION:\n${convo}`,
+    OUTPUT_CONTRACT,
+  ]
+    .filter(Boolean)
+    .join("\n\n---\n\n");
+}
+
+function extractJson(text: string): unknown {
+  const trimmed = text.trim();
+  // strip markdown fences if present
+  const fence = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const body = fence ? fence[1]!.trim() : trimmed;
+  try {
+    return JSON.parse(body);
+  } catch {
+    // find first {...} span
+    const start = body.indexOf("{");
+    const end = body.lastIndexOf("}");
+    if (start >= 0 && end > start) {
+      try {
+        return JSON.parse(body.slice(start, end + 1));
+      } catch {
+        return undefined;
+      }
+    }
+    return undefined;
+  }
+}
+
+interface ParsedCall {
+  name: string;
+  arguments: Record<string, unknown>;
+}
+
+function parseToolCalls(parsed: unknown): ParsedCall[] {
+  if (!parsed || typeof parsed !== "object") return [];
+  const p = parsed as Record<string, unknown>;
+  const rawCalls = Array.isArray(p.calls)
+    ? p.calls
+    : Array.isArray(p.tool_calls)
+      ? p.tool_calls
+      : p.name
+        ? [p]
+        : [];
+  const calls: ParsedCall[] = [];
+  for (const raw of rawCalls) {
+    if (!raw || typeof raw !== "object") continue;
+    const c = raw as Record<string, unknown>;
+    const name = typeof c.name === "string" ? c.name : typeof c.tool === "string" ? c.tool : undefined;
+    if (!name) continue;
+    let args: Record<string, unknown> = {};
+    const rawArgs = c.arguments ?? c.args ?? c.parameters ?? {};
+    if (typeof rawArgs === "string") {
+      try {
+        args = JSON.parse(rawArgs) as Record<string, unknown>;
+      } catch {
+        args = {};
+      }
+    } else if (rawArgs && typeof rawArgs === "object") {
+      args = rawArgs as Record<string, unknown>;
+    }
+    calls.push({ name, arguments: args });
+  }
+  return calls;
+}
+
+async function runOpenCode(prompt: string, signal: AbortSignal | undefined): Promise<string> {
+  const dir = await mkdtemp(join(tmpdir(), "adbibe-oc-bridge-"));
+  try {
+    const args = ["run", "--format", "json", "--archived", "--title", "adbibe-bridge"];
+    const model = openCodeModel();
+    if (model) args.push("--model", model);
+    args.push(prompt);
+    const { stdout } = await execFileAsync(openCodeExe(), args, {
+      cwd: dir,
+      maxBuffer: 64 * 1024 * 1024,
+      signal,
+      windowsHide: true,
+    });
+    // `opencode run --format json` emits NDJSON events; collect assistant text parts.
+    let text = "";
+    for (const line of stdout.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      try {
+        const evt = JSON.parse(trimmed) as { type?: string; part?: { type?: string; text?: string } };
+        if (evt.type === "text" && evt.part?.type === "text" && typeof evt.part.text === "string")
+          text += evt.part.text;
+      } catch {
+        // non-JSON line; ignore
+      }
+    }
+    return text;
+  } finally {
+    await rm(dir, { recursive: true, force: true }).catch(() => undefined);
+  }
+}
+
+function baseMessage(model: string, api: string, provider: string): AssistantMessage {
+  return {
+    role: "assistant",
+    content: [],
+    api,
+    provider,
+    model,
+    usage: {
+      input: 0,
+      output: 0,
+      cacheRead: 0,
+      cacheWrite: 0,
+      totalTokens: 0,
+      cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
+    },
+    stopReason: "stop",
+    timestamp: Date.now(),
+  };
+}
+
+function streamSimpleBridge(
+  model: { id: string; api: string; provider: string },
+  context: Context,
+  options?: SimpleStreamOptions,
+): AssistantMessageEventStream {
+  const stream = createAssistantMessageEventStream();
+  const api = model.api || BRIDGE_API;
+  const partial = baseMessage(model.id, api, model.provider);
+  // run async; emit events when ready
+  void (async () => {
+    try {
+      const prompt = buildPrompt(context);
+      const raw = await runOpenCode(prompt, options?.signal);
+      const parsed = extractJson(raw);
+      const calls = parseToolCalls(parsed);
+      stream.push({ type: "start", partial });
+      if (calls.length > 0) {
+        const message = baseMessage(model.id, api, model.provider);
+        const toolCalls = calls.map((c, i) => ({
+          type: "toolCall" as const,
+          id: `call_${Date.now()}_${i}`,
+          name: c.name,
+          arguments: c.arguments,
+        }));
+        message.content = toolCalls;
+        message.stopReason = "toolUse";
+        // also surface any leading text
+        const p = parsed as Record<string, unknown>;
+        if (typeof p?.text === "string" && p.text) {
+          const textMsg = baseMessage(model.id, api, model.provider);
+          textMsg.content = [{ type: "text", text: p.text }];
+          stream.push({ type: "text_start", contentIndex: 0, partial });
+          stream.push({ type: "text_delta", contentIndex: 0, delta: p.text, partial });
+          stream.push({ type: "text_end", contentIndex: 0, content: p.text, partial: textMsg });
+        }
+        calls.forEach((c, i) => {
+          const contentIndex = (typeof p?.text === "string" && p.text ? 1 : 0) + i;
+          const tc = toolCalls[i]!;
+          stream.push({ type: "toolcall_start", contentIndex, partial });
+          stream.push({ type: "toolcall_delta", contentIndex, delta: JSON.stringify(c.arguments), partial });
+          stream.push({ type: "toolcall_end", contentIndex, toolCall: tc, partial: message });
+        });
+        stream.push({ type: "done", reason: "toolUse", message });
+      } else {
+        const p = parsed as Record<string, unknown> | undefined;
+        const text =
+          p && typeof p.text === "string"
+            ? p.text
+            : p && typeof p.content === "string"
+              ? p.content
+              : raw;
+        const message = baseMessage(model.id, api, model.provider);
+        message.content = [{ type: "text", text }];
+        message.stopReason = "stop";
+        stream.push({ type: "text_start", contentIndex: 0, partial });
+        stream.push({ type: "text_delta", contentIndex: 0, delta: text, partial });
+        stream.push({ type: "text_end", contentIndex: 0, content: text, partial: message });
+        stream.push({ type: "done", reason: "stop", message });
+      }
+    } catch (error) {
+      const errMsg = baseMessage(model.id, api, model.provider);
+      errMsg.stopReason = "error";
+      errMsg.errorMessage = error instanceof Error ? error.message : String(error);
+      stream.push({ type: "error", reason: "error", error: errMsg });
+    }
+  })();
+  return stream;
+}
+
+/** Register the temporary `opencode-bridge` provider; caller rebuilds the catalog afterwards. */
+export function registerOpenCodeBridgeProvider(registry: ModelRegistry): void {
+  registry.registerProvider(BRIDGE_PROVIDER, {
+    api: BRIDGE_API as Api,
+    baseUrl: "",
+    apiKey: "opencode-bridge-local", // not a real secret; provider ignores it
+    streamSimple: streamSimpleBridge,
+    models: [
+      {
+        id: BRIDGE_MODEL,
+        name: "OpenCode bridge (temporary test-only)",
+        supportsTools: true,
+        input: ["text"],
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+        contextWindow: 200000,
+        maxTokens: 32000,
+      },
+    ],
+  });
+}

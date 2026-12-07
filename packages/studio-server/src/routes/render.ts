@@ -1,0 +1,564 @@
+﻿import type { Hono } from "hono";
+import { streamSSE } from "hono/streaming";
+import {
+  existsSync,
+  readFileSync,
+  mkdirSync,
+  unlinkSync,
+  readdirSync,
+  statSync,
+  lstatSync,
+} from "node:fs";
+import { setTimeout as sleep } from "node:timers/promises";
+import { basename, dirname, join, resolve } from "node:path";
+import type { StudioApiAdapter, RenderJobState } from "../types.js";
+import type { RenderActivity } from "./activity.js";
+import {
+  VALID_CANVAS_RESOLUTIONS,
+  getExportProfile,
+  type CanvasResolution,
+} from "@hyperframes/parsers";
+import { formatRenderOutputTimestamp, parseFps } from "@hyperframes/core";
+import { resolveWithinProject } from "../helpers/safePath.js";
+import { fileResponse } from "../helpers/fileResponse.js";
+import { openInDefaultApp } from "../helpers/openInDefaultApp.js";
+import { RenderQueue, type QueueStanding, type RenderTicket } from "../render/renderQueue.js";
+import { sweepRenderResidue } from "../render/renderResidue.js";
+import { isVariablesPayload, VARIABLES_PAYLOAD_ERROR } from "../helpers/variablesPayload.js";
+import { resolveProjectSignature } from "../helpers/projectSignature.js";
+import { listReports } from "../qa/store.js";
+
+const VALID_RESOLUTIONS = new Set<string>(VALID_CANVAS_RESOLUTIONS);
+
+function contentDispositionHeader(disposition: "inline" | "attachment", filename: string): string {
+  const fallback = filename.replace(/[^\x20-\x7e]|["\\]/g, "_");
+  const encoded = encodeURIComponent(filename).replace(
+    /[!'()*]/g,
+    (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
+  );
+  return `${disposition}; filename="${fallback}"; filename*=UTF-8''${encoded}`;
+}
+
+export interface RenderRouteOptions {
+  /** Test seam for the "open in the OS default player" route. */
+  openPath?: (path: string) => Promise<void>;
+  /** Test seam: the render queue (default: the machine-wide one, `$OPENVIDS_RENDER_QUEUE_DIR` or `~/.openvids/render-queue`). */
+  queue?: RenderQueue;
+  /**
+   * Runs when a render that asked for QA (`qa: true` in the request body â€” the
+   * manual-export path) completes. The production wiring runs the deterministic
+   * QA service over the file and stores a report; agent QA renders never opt
+   * in, so they are not checked twice.
+   */
+  onRenderComplete?: (job: {
+    project: import("../types.js").ResolvedProject;
+    jobId: string;
+    outputPath: string;
+    composition?: string;
+    quality: string;
+  }) => Promise<void>;
+}
+
+type JobEntry = RenderJobState & { createdAt: number };
+
+/** Resolves once `job` has stopped: the adapter says so, else when it leaves `rendering`. */
+async function renderStopped(job: RenderJobState): Promise<void> {
+  if (job.finished) {
+    await job.finished.catch(() => undefined);
+    return;
+  }
+  while (job.status === "rendering") await sleep(250, undefined, { ref: false });
+}
+
+export function registerRenderRoutes(
+  api: Hono,
+  adapter: StudioApiAdapter,
+  options: RenderRouteOptions = {},
+): RenderActivity {
+  const openPath = options.openPath ?? openInDefaultApp;
+  // Scoped job store â€” not shared across createStudioApi() calls
+  const renderJobs = new Map<string, JobEntry>();
+  const queue = options.queue ?? new RenderQueue();
+
+  // TTL cleanup for completed jobs (5 minutes)
+  const TTL_MS = 300_000;
+  const CLEANUP_INTERVAL_MS = 60_000;
+  let cleanupTimer: ReturnType<typeof setInterval> | null = null;
+
+  const cleanupEnabled = () =>
+    typeof process !== "undefined" &&
+    process.env.NODE_ENV !== "production" &&
+    !process.argv.includes("build");
+
+  const cleanupFinishedJobs = () => {
+    const now = Date.now();
+    for (const [key, job] of renderJobs) {
+      if (job.status !== "rendering" && job.status !== "queued" && now - job.createdAt > TTL_MS) {
+        renderJobs.delete(key);
+      }
+    }
+    if (renderJobs.size === 0 && cleanupTimer) {
+      clearInterval(cleanupTimer);
+      cleanupTimer = null;
+    }
+  };
+
+  const ensureCleanupTimer = () => {
+    if (cleanupTimer || !cleanupEnabled()) return;
+    cleanupTimer = setInterval(cleanupFinishedJobs, CLEANUP_INTERVAL_MS);
+    if (typeof cleanupTimer === "object" && "unref" in cleanupTimer) {
+      cleanupTimer.unref();
+    }
+  };
+
+  ensureCleanupTimer();
+
+  function isRenderIdTaken(id: string, rendersDir: string): boolean {
+    if (renderJobs.has(id)) return true;
+    return [".mp4", ".webm", ".mov", ".meta.json"].some((suffix) =>
+      existsSync(join(rendersDir, `${id}${suffix}`)),
+    );
+  }
+
+  // Start a render
+  api.post("/projects/:id/render", async (c) => {
+    const project = await adapter.resolveProject(c.req.param("id"));
+    if (!project) return c.json({ error: "not found" }, 404);
+
+    const body = (await c.req.json().catch(() => ({}))) as {
+      // Polymorphic per design note in core.types.Fps:
+      //   number â†’ integer fps (e.g. 30)
+      //   string â†’ rational fps (e.g. "30000/1001" for NTSC 29.97)
+      // Decimals are rejected on purpose so the exact denominator stays
+      // unambiguous (29.97 â‰  30000/1001 when ffmpeg consumes them).
+      fps?: number | string;
+      quality?: string;
+      format?: string;
+      resolution?: string;
+      /** Named platform export profile (parsers `EXPORT_PROFILES`); supplies defaults the explicit fields override. */
+      profile?: string;
+      /** Run the deterministic QA service over the finished file and store a report (manual exports). */
+      qa?: boolean;
+      composition?: string;
+      // Composition-variable overrides ({variableId: value}), injected as
+      // window.__hfVariables â€” same channel as `hyperframes render --variables`.
+      variables?: Record<string, unknown>;
+    };
+    const VALID_FORMATS = new Set(["mp4", "webm", "mov"]);
+    const FORMAT_EXT: Record<string, string> = { mp4: ".mp4", webm: ".webm", mov: ".mov" };
+    // A named profile supplies defaults; an explicit field always wins. An
+    // unknown profile id fails loudly rather than silently rendering with
+    // generic settings (same rationale as the variables payload below).
+    const profile = body.profile === undefined ? undefined : getExportProfile(body.profile);
+    if (body.profile !== undefined && !profile) {
+      return c.json({ error: `unknown export profile "${String(body.profile)}"` }, 400);
+    }
+    const format = VALID_FORMATS.has(body.format ?? "")
+      ? (body.format as string)
+      : (profile?.format ?? "mp4");
+
+    // Default to 30 fps when unset or unparseable. The route stays lenient on
+    // invalid fps values (matching the lenient handling of `resolution` and
+    // `quality` already in this file) â€” the producer surfaces a clearer error
+    // message if the caller really did mean to fail loudly.
+    const fpsParse = body.fps === undefined ? null : parseFps(body.fps);
+    const fps =
+      fpsParse && fpsParse.ok ? fpsParse.value : { num: profile?.fps ?? 30, den: 1 };
+    const quality = ["draft", "standard", "high"].includes(body.quality ?? "")
+      ? (body.quality as string)
+      : (profile?.quality ?? "standard");
+    const outputResolution = VALID_RESOLUTIONS.has(body.resolution ?? "")
+      ? (body.resolution as CanvasResolution)
+      : profile?.resolution;
+    let composition: string | undefined;
+    if (typeof body.composition === "string" && body.composition.length > 0) {
+      // `body.composition` is attacker-controlled (from c.req.json()).
+      // resolveWithinProject dereferences symlinks, so an in-project symlink
+      // pointing outside the root can't smuggle the render target out.
+      const compositionPath = resolveWithinProject(project.dir, body.composition);
+      if (!compositionPath) {
+        return c.json({ error: "composition path must be within the project directory" }, 400);
+      }
+      if (!existsSync(compositionPath)) {
+        return c.json({ error: `composition not found: ${body.composition}` }, 400);
+      }
+      composition = body.composition;
+    }
+
+    // Unlike fps/quality (lenient with safe fallbacks), a malformed variables
+    // payload means the user's values would be silently dropped â€” fail loudly.
+    let variables: Record<string, unknown> | undefined;
+    if (body.variables !== undefined) {
+      if (!isVariablesPayload(body.variables)) {
+        return c.json({ error: VARIABLES_PAYLOAD_ERROR }, 400);
+      }
+      variables = body.variables;
+    }
+
+    const rendersDir = adapter.rendersDir(project);
+    if (!existsSync(rendersDir)) mkdirSync(rendersDir, { recursive: true });
+    sweepRenderResidue(rendersDir);
+    const ext = FORMAT_EXT[format] ?? ".mp4";
+    // The id doubles as the output file stem (the list view derives ids from file names), so it is unique against
+    // the jobs of this session AND the files already on disk, not just the clock's second. No await below, so
+    // two requests cannot both claim the same candidate.
+    const baseId = `${project.id}_${formatRenderOutputTimestamp(new Date())}`;
+    let jobId = baseId;
+    for (let attempt = 2; isRenderIdTaken(jobId, rendersDir); attempt++) {
+      jobId = `${baseId}_${attempt}`;
+    }
+    const outputPath = join(rendersDir, `${jobId}${ext}`);
+    const startOptions = {
+      project,
+      outputPath,
+      format: format as "mp4" | "webm" | "mov",
+      fps,
+      quality,
+      jobId,
+      outputResolution,
+      composition,
+      variables,
+    };
+
+    // The job exists (and its id is taken) as `queued` before anything is awaited; the adapter's own job replaces
+    // it when the render slot is granted. The slot is machine-wide: one render at a time, whoever asks.
+    const entry: JobEntry = {
+      id: jobId,
+      status: "queued",
+      progress: 0,
+      outputPath,
+      createdAt: Date.now(),
+    };
+    renderJobs.set(jobId, entry);
+    let ticket: RenderTicket;
+    try {
+      ticket = await queue.enqueue(project.title ?? project.id);
+    } catch (error) {
+      renderJobs.delete(jobId);
+      const detail = error instanceof Error ? error.message : String(error);
+      return c.json({ error: `could not join the render queue: ${detail}` }, 503);
+    }
+    entry.cancel = () => ticket.release();
+    const follow = (standing: QueueStanding) => {
+      entry.queuePosition = standing.position;
+      entry.queueHolder = standing.holder ? { projectName: standing.holder } : undefined;
+    };
+    follow(ticket.standing());
+    const unfollow = ticket.onChange(follow);
+
+    const begin = (): void => {
+      unfollow();
+      if (entry.status !== "queued") {
+        // Cancelled while it waited (or while it joined): nothing starts.
+        ticket.release();
+        return;
+      }
+      let job: JobEntry;
+      try {
+        job = Object.assign(adapter.startRender(startOptions), { createdAt: entry.createdAt });
+      } catch (error) {
+        entry.status = "failed";
+        entry.error = error instanceof Error ? error.message : String(error);
+        ticket.release();
+        return;
+      }
+      renderJobs.set(jobId, job);
+      void renderStopped(job).then(() => {
+        ticket.release();
+        if (body.qa === true && job.status === "complete" && options.onRenderComplete) {
+          void options
+            .onRenderComplete({ project, jobId, outputPath, composition, quality })
+            .catch((error: unknown) => {
+              console.warn(
+                `[render-qa] deterministic QA failed for ${jobId}: ${
+                  error instanceof Error ? error.message : String(error)
+                }`,
+              );
+            });
+        }
+      });
+    };
+    if (ticket.standing().held || entry.status !== "queued") begin();
+    else void ticket.granted.then((granted) => (granted ? begin() : unfollow()));
+
+    ensureCleanupTimer();
+
+    const current = renderJobs.get(jobId) ?? entry;
+    return c.json({
+      jobId,
+      status: current.status,
+      ...(profile ? { profile: profile.id } : {}),
+      ...(current.status === "queued" && {
+        queuePosition: current.queuePosition,
+        queueHolder: current.queueHolder,
+      }),
+    });
+  });
+
+  // SSE progress stream
+  api.get("/render/:jobId/progress", (c) => {
+    const { jobId } = c.req.param();
+    const job = renderJobs.get(jobId);
+    if (!job) return c.json({ error: "not found" }, 404);
+
+    return streamSSE(c, async (stream) => {
+      while (true) {
+        const current = renderJobs.get(jobId);
+        if (!current) break;
+        await stream.writeSSE({
+          event: "progress",
+          data: JSON.stringify({
+            progress: current.progress,
+            status: current.status,
+            stage: current.stage,
+            error: current.error,
+            queuePosition: current.queuePosition,
+            queueHolder: current.queueHolder,
+          }),
+        });
+        if (current.status !== "rendering" && current.status !== "queued") break;
+        await stream.sleep(500);
+      }
+    });
+  });
+
+  // Cancel a queued or in-flight render. Marks the job cancelled immediately (so the
+  // SSE stream terminates) and invokes the cancel hook when present: for a queued job
+  // that gives up its place in the queue, for a running one the adapter's abort.
+  api.post("/render/:jobId/cancel", (c) => {
+    const { jobId } = c.req.param();
+    const job = renderJobs.get(jobId);
+    if (!job) return c.json({ error: "not found" }, 404);
+    if (job.status === "rendering" || job.status === "queued") {
+      job.status = "cancelled";
+      job.cancel?.();
+    }
+    return c.json({ status: job.status });
+  });
+
+  const RENDER_MIME: Record<string, string> = {
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".mov": "video/quicktime",
+  };
+  const RENDER_EXTENSIONS = Object.keys(RENDER_MIME);
+
+  function isRenderLeafName(name: string): boolean {
+    return (
+      name.length > 0 &&
+      !/[\\/]/.test(name) &&
+      RENDER_EXTENSIONS.some((ext) => name.endsWith(ext) && name.length > ext.length)
+    );
+  }
+
+  function renderBasename(filePath: string): string {
+    // `outputPath` is built with `join()` on this machine, so it carries this
+    // OS's separators â€” but a job registered from disk (or a path with mixed
+    // separators) may carry the other kind. Split on both so the
+    // Content-Disposition filename is the leaf on Windows too.
+    return filePath.split(/[\\/]/).pop() || "render.mp4";
+  }
+
+  function renderContentType(filePath: string): string {
+    const ext = RENDER_EXTENSIONS.find((e) => filePath.endsWith(e));
+    return (ext && RENDER_MIME[ext]) ?? "video/mp4";
+  }
+
+  // Serve render inline (for in-browser playback â€” opens in a new tab)
+  api.get("/render/:jobId/view", (c) => {
+    const { jobId } = c.req.param();
+    const job = renderJobs.get(jobId);
+    if (!job?.outputPath || !existsSync(job.outputPath)) {
+      return c.json({ error: "not found" }, 404);
+    }
+    const contentType = renderContentType(job.outputPath);
+    const filename = renderBasename(job.outputPath);
+    return fileResponse(job.outputPath, c.req.header("Range"), {
+      "Content-Type": contentType,
+      "Content-Disposition": contentDispositionHeader("inline", filename),
+    });
+  });
+
+  // Download render
+  api.get("/render/:jobId/download", (c) => {
+    const { jobId } = c.req.param();
+    const job = renderJobs.get(jobId);
+    if (!job?.outputPath || !existsSync(job.outputPath)) {
+      return c.json({ error: "not found" }, 404);
+    }
+    const contentType = renderContentType(job.outputPath);
+    const filename = renderBasename(job.outputPath);
+    return fileResponse(job.outputPath, c.req.header("Range"), {
+      "Content-Type": contentType,
+      "Content-Disposition": contentDispositionHeader("attachment", filename),
+    });
+  });
+
+  // Delete render
+  api.delete("/render/:jobId", (c) => {
+    const { jobId } = c.req.param();
+    for (const [, state] of renderJobs) {
+      if (state.id === jobId && state.outputPath) {
+        const dir = dirname(state.outputPath);
+        for (const ext of [".mp4", ".webm", ".mov", ".meta.json"]) {
+          const fp = join(dir, `${jobId}${ext}`);
+          if (existsSync(fp)) unlinkSync(fp);
+        }
+        break;
+      }
+    }
+    renderJobs.delete(jobId);
+    return c.json({ deleted: true });
+  });
+
+  // Serve render file directly from disk (no in-memory map dependency)
+  api.get("/projects/:id/renders/file/*", async (c) => {
+    const project = await adapter.resolveProject(c.req.param("id"));
+    if (!project) return c.json({ error: "not found" }, 404);
+    const filename = c.req.path.split("/renders/file/")[1];
+    if (!filename) return c.json({ error: "missing filename" }, 400);
+    const rendersDir = adapter.rendersDir(project);
+    // Containment guard: the filename is attacker-controlled wildcard input, so
+    // route it through the same chokepoint every other project-scoped path uses.
+    // Literal `..` is collapsed upstream by the URL parser, but a bare join() +
+    // readFileSync still followed an in-rendersDir symlink pointing outside the
+    // dir; resolveWithinProject canonicalizes with realpath before serving.
+    const fp = resolveWithinProject(rendersDir, filename);
+    if (!fp) return c.json({ error: "forbidden" }, 403);
+    if (!existsSync(fp)) return c.json({ error: "not found" }, 404);
+    const contentType = renderContentType(fp);
+    return fileResponse(fp, c.req.header("Range"), {
+      "Content-Type": contentType,
+      "Content-Disposition": contentDispositionHeader("inline", filename),
+    });
+  });
+
+  // Open a finished render in the OS default player. The OpenVids desktop
+  // shell's webview drops a loopback `window.open` (only `https:` addresses
+  // reach the default browser), so the render file has to be opened by the
+  // loopback server that owns it â€” see helpers/openInDefaultApp.ts. Studio
+  // only calls this when it runs inside the shell; a plain browser keeps
+  // opening the file URL in a tab. POST, so no prefetch or link preview can
+  // launch a player, and the path is confined to the project's renders dir.
+  api.post("/projects/:id/renders/:filename/open", async (c) => {
+    const project = await adapter.resolveProject(c.req.param("id"));
+    if (!project) return c.json({ error: "not found" }, 404);
+    const filename = c.req.param("filename");
+    const rendersDir = adapter.rendersDir(project);
+    const fp = resolveWithinProject(rendersDir, filename);
+    if (!fp) return c.json({ error: "forbidden" }, 403);
+    // Only what the render queue produces: a leaf name with a render container
+    // extension. Anything else under renders/ (a script, a shortcut, a document
+    // a project script wrote there) would run or open arbitrary content in the
+    // OS handler for its type.
+    if (!isRenderLeafName(filename)) {
+      return c.json({ error: "not a render file" }, 400);
+    }
+    let stats;
+    try {
+      stats = lstatSync(fp);
+    } catch {
+      return c.json({ error: "not found" }, 404);
+    }
+    // A link could point at any file on disk; the pipeline writes plain files.
+    if (!stats.isFile()) return c.json({ error: "not a render file" }, 400);
+    try {
+      await openPath(fp);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      return c.json({ error: `could not open the render: ${detail}` }, 500);
+    }
+    return c.json({ opened: true });
+  });
+
+  // List renders
+  api.get("/projects/:id/renders", async (c) => {
+    const project = await adapter.resolveProject(c.req.param("id"));
+    if (!project) return c.json({ error: "not found" }, 404);
+    const rendersDir = adapter.rendersDir(project);
+    sweepRenderResidue(rendersDir);
+    if (!existsSync(rendersDir)) return c.json({ renders: [] });
+    // Latest QA report per render file (manual exports and agent passes alike),
+    // as counts the panel can show without fetching every report.
+    const qaByRenderFile = new Map<string, { reportId: string; errors: number; warnings: number; issues: number }>();
+    try {
+      const fingerprint = resolveProjectSignature(adapter, project.dir);
+      for (const summary of listReports(project.dir, fingerprint, (report) => report)) {
+        if (!summary.renderPath) continue;
+        const file = basename(summary.renderPath);
+        if (!qaByRenderFile.has(file)) {
+          qaByRenderFile.set(file, {
+            reportId: summary.id,
+            errors: summary.counts.errors,
+            warnings: summary.counts.warnings,
+            issues: summary.counts.issues,
+          });
+        }
+      }
+    } catch {
+      /* no readable reports folder â€” renders simply carry no QA summary */
+    }
+    const files = readdirSync(rendersDir)
+      .filter((f) => f.endsWith(".mp4") || f.endsWith(".webm") || f.endsWith(".mov"))
+      .map((f) => {
+        const fp = join(rendersDir, f);
+        const stat = statSync(fp);
+        const rid = f.replace(/\.(mp4|webm|mov)$/, "");
+        const metaPath = join(rendersDir, `${rid}.meta.json`);
+        let status: "complete" | "failed" = "complete";
+        let durationMs: number | undefined;
+        if (existsSync(metaPath)) {
+          try {
+            const meta = JSON.parse(readFileSync(metaPath, "utf-8"));
+            // A stale failed sidecar can remain after a retry succeeds. An
+            // existing output artifact is authoritative for the list view;
+            // don't present a downloadable render as failed solely because
+            // an earlier attempt left behind failed metadata.
+            if (meta.status === "failed" && !existsSync(fp)) status = "failed";
+            if (meta.durationMs) durationMs = meta.durationMs;
+          } catch {
+            /* ignore */
+          }
+        }
+        return {
+          id: rid,
+          filename: f,
+          size: stat.size,
+          createdAt: stat.mtimeMs,
+          status,
+          durationMs,
+          qa: qaByRenderFile.get(f),
+        };
+      })
+      .sort((a, b) => b.createdAt - a.createdAt);
+    // Register on-disk renders that aren't in the current session's job map
+    // so they remain downloadable after a server restart.
+    for (const file of files) {
+      if (!renderJobs.has(file.id)) {
+        renderJobs.set(file.id, {
+          id: file.id,
+          status: file.status,
+          progress: 100,
+          outputPath: join(rendersDir, file.filename),
+          createdAt: file.createdAt,
+        } as RenderJobState & { createdAt: number });
+      }
+    }
+    return c.json({ renders: files });
+  });
+
+  return {
+    activeRenders(project) {
+      const rendersDir = resolve(adapter.rendersDir(project));
+      let count = 0;
+      for (const job of renderJobs.values()) {
+        const live = job.status === "rendering" || job.status === "queued";
+        if (live && resolve(dirname(job.outputPath)) === rendersDir) count++;
+      }
+      return count;
+    },
+  };
+}
+
+
+

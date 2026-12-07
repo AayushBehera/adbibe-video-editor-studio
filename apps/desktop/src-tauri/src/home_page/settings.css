@@ -1,0 +1,1034 @@
+/* Settings window — the prototype openvids-settings.css (layout, rows, theme tiles, agents table). */
+
+.st-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--sp-6);
+  box-sizing: border-box;
+}
+.st-win {
+  --row-h: var(--h-row-lg);
+  --row-py: 6px;
+  width: min(900px, 100%);
+  height: min(640px, calc(100vh - 48px));
+  min-height: 0;
+  grid-template-rows: 44px minmax(0, 1fr);
+  box-shadow: var(--shadow-pop);
+}
+.st-win[data-density="compact"] {
+  --row-h: var(--h-row);
+  --row-py: 3px;
+  --h-nav: 24px;
+}
+.st-titlebar {
+  position: relative;
+}
+.st-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--fg);
+  pointer-events: none;
+}
+
+/* Embedded (?embed=1): floats over Projects / a project instead of the desktop backdrop */
+html.st-embed {
+  background: transparent;
+}
+.st-embed .st-body {
+  background: var(--scrim);
+  animation: st-fade 0.14s ease-out;
+}
+.st-embed .st-win {
+  animation: st-pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes st-fade {
+  from {
+    background: transparent;
+  }
+}
+@keyframes st-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+.st-embed button.tl {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: color-mix(in oklch, var(--tl-close) 30%, black);
+}
+.st-embed button.tl .ic {
+  --s: var(--ic-xs);
+  stroke-width: 2.4;
+  opacity: 0;
+}
+.st-embed .tl-group:hover button.tl .ic,
+.st-embed button.tl:focus-visible .ic {
+  opacity: 1;
+}
+.st-embed button.tl:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Apply before first paint; settings.js later promotes the close button to win-btn. */
+html.custom-frame .st-titlebar .tl.min,
+html.custom-frame .st-titlebar .tl.max {
+  display: none;
+}
+html.custom-frame .st-titlebar button.tl.close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46px;
+  height: 100%;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg-2);
+}
+html.custom-frame .st-titlebar button.tl.close:hover {
+  background: var(--surface-2);
+  color: var(--fg);
+}
+html.custom-frame .st-titlebar button.tl.close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+html.custom-frame .st-titlebar button.tl.close svg {
+  display: none;
+}
+html.custom-frame .st-titlebar button.tl.close::before,
+html.custom-frame .st-titlebar button.tl.close::after {
+  position: absolute;
+  width: 12px;
+  height: 1px;
+  border: 0;
+  border-radius: 0;
+  background: currentColor;
+  content: "";
+}
+html.custom-frame .st-titlebar button.tl.close::before {
+  transform: rotate(45deg);
+}
+html.custom-frame .st-titlebar button.tl.close::after {
+  transform: rotate(-45deg);
+}
+
+/* Windows custom frame: use the same 46 px caption close control as Projects. */
+.st-titlebar button.win-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg-2);
+}
+.st-titlebar button.win-btn:hover {
+  background: var(--surface-2);
+  color: var(--fg);
+}
+.st-titlebar button.win-btn.close:hover {
+  background: oklch(62% 0.22 25);
+  color: white;
+}
+.st-titlebar button.win-btn svg {
+  display: none;
+}
+.st-titlebar button.win-btn.close::before,
+.st-titlebar button.win-btn.close::after {
+  position: absolute;
+  width: 12px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+.st-titlebar button.win-btn.close::before {
+  transform: rotate(45deg);
+}
+.st-titlebar button.win-btn.close::after {
+  transform: rotate(-45deg);
+}
+.st-titlebar button.win-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.st-layout {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* ---- Category navigation (shared .nav-label / .nav-item / .pill.warn) ---- */
+.st-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--sp-2);
+  background: var(--bg-1);
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto;
+}
+
+/* ---- Content ---- */
+.st-main {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--sp-5) var(--sp-6) var(--sp-8);
+  scrollbar-color: var(--surface-3) transparent;
+  outline: 0;
+}
+.st-page {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.st-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-1);
+}
+.st-head h1 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.st-lede {
+  margin: var(--sp-1) 0 0;
+  color: var(--fg-3);
+  font-size: var(--text-sm);
+  line-height: 17px;
+  text-wrap: pretty;
+}
+.st-head-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.st-group {
+  margin-top: var(--sp-5);
+}
+.st-group > .sect-label {
+  padding: 0 2px 6px;
+}
+.st-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  background: var(--bg-1);
+}
+.st-foot {
+  margin: 6px 2px 0;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  line-height: 15px;
+}
+.st-prov-body .st-foot {
+  margin: 0;
+}
+
+.st-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px var(--sp-4);
+  min-height: var(--row-h);
+  padding: var(--row-py) var(--sp-3);
+  box-sizing: border-box;
+}
+.st-row + .st-row,
+.st-row + .st-sub,
+.st-sub + .st-row {
+  border-top: 1px solid var(--border-subtle);
+}
+.st-label {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.st-label > b {
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--fg);
+  line-height: 16px;
+}
+.st-label > span {
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  line-height: 14px;
+  text-wrap: pretty;
+}
+.st-label .badge {
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+.st-ctl {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+.st-ctl .sel {
+  width: auto;
+  min-width: 150px;
+}
+.st-row.is-disabled .st-label > b,
+.st-row.is-disabled .st-label > span {
+  color: var(--fg-disabled);
+}
+
+/* Window forms use 28px controls; the shared .sel is the 24px panel size */
+.st-win .sel {
+  height: var(--h-md);
+  padding-left: 10px;
+  border-radius: var(--r-md);
+}
+.st-ctl .loc {
+  min-width: 0;
+}
+.st-ctl .loc .path {
+  flex: 0 1 auto;
+  max-width: 240px;
+}
+.st-ctl .loc .path .ic {
+  --s: var(--ic-sm);
+  color: var(--fg-3);
+}
+
+/* Stepper: a .seg with a value between two buttons */
+.st-step output {
+  min-width: 24px;
+  text-align: center;
+  font: 500 var(--text-sm)/22px var(--font-mono);
+  color: var(--fg);
+}
+
+/* Status text, busy note and inline icon sizes */
+.st-win .status {
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.st-preset-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+/* ---- Appearance: theme tiles (swatches render fixed palettes via .theme-dark / .theme-light) ---- */
+.st-themes {
+  display: flex;
+  gap: 10px;
+}
+.st-theme {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-2);
+  font-size: var(--text-xs);
+}
+.st-theme i,
+.st-theme i > span {
+  display: block;
+  width: 68px;
+  height: 44px;
+  border-radius: var(--r-md);
+  background:
+    linear-gradient(var(--surface-3), var(--surface-3)) 7px 7px / 54px 5px no-repeat,
+    linear-gradient(var(--surface-1), var(--surface-1)) 7px 16px / 17px 21px no-repeat,
+    linear-gradient(var(--surface-2), var(--surface-2)) 28px 16px / 33px 21px no-repeat,
+    var(--bg-0);
+}
+.st-theme i {
+  position: relative;
+}
+.st-theme i > span {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 56px 0, 12px 100%, 0 100%);
+}
+/* Ring lives on a pseudo-element so it uses the app theme, not the swatch palette */
+.st-theme::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 68px;
+  height: 44px;
+  transform: translateX(-50%);
+  border-radius: var(--r-md);
+  box-shadow: 0 0 0 1px var(--border);
+  pointer-events: none;
+}
+.st-theme:hover::after {
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+.st-theme:hover,
+.st-theme[aria-pressed="true"] {
+  color: var(--fg);
+}
+.st-theme[aria-pressed="true"]::after {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.st-theme:focus-visible {
+  outline: 0;
+}
+.st-theme:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---- Agents table ---- */
+.st-agents .st-row {
+  grid-template-columns: minmax(0, 1fr) 152px 144px 64px;
+  gap: var(--sp-3);
+}
+.st-th {
+  min-height: 0;
+  padding-block: 0;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+.st-th > :last-child {
+  justify-self: end;
+}
+.st-th + .st-row {
+  border-top: 0;
+}
+.st-agent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.st-mono {
+  flex: none;
+  width: var(--h-xs);
+  height: var(--h-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  color: var(--fg-2);
+  font: 600 var(--text-2xs)/1 var(--font-mono);
+  text-transform: uppercase;
+  user-select: none;
+}
+.st-agent .st-label > b {
+  font-weight: 500;
+}
+.st-agent .st-label > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.st-agents .sel {
+  min-width: 0;
+  width: 100%;
+}
+.st-agents .seg {
+  width: 100%;
+}
+.st-agents .seg.text button {
+  flex: 1 1 0;
+  padding: 0 2px;
+}
+/* Segment labels never wrap (a translated label is as wide as it needs to be). */
+.st-win .seg button,
+.ob-root .seg button {
+  white-space: nowrap;
+}
+.st-agent .st-label > b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-agents .st-row > .sw {
+  justify-self: end;
+}
+/* The Director cell reads "Always on" instead of a switch. It sits in the same fixed last track as the
+   specialists' switches (64px; 100px in the Russian layout), so every row keeps one right edge. */
+.st-agents .st-row > .st-always {
+  justify-self: end;
+  white-space: nowrap;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+}
+.st-row.is-off .st-mono {
+  background: transparent;
+  color: var(--fg-3);
+}
+.st-row.is-off .st-agent .st-label > b {
+  color: var(--fg-2);
+}
+.st-model-cell {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.st-model-cell .status {
+  white-space: normal;
+  line-height: 14px;
+}
+.sel.is-warn {
+  border-color: color-mix(in oklch, var(--warning) 55%, var(--border));
+}
+
+/* ---- Providers ---- */
+.st-prov {
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px var(--sp-3);
+  min-height: var(--row-h);
+  padding: var(--row-py) var(--sp-3);
+}
+.st-prov + .st-prov,
+.st-prov-body + .st-prov {
+  border-top: 1px solid var(--border-subtle);
+}
+.st-prov .st-label > b {
+  font-weight: 500;
+}
+.st-prov-toggle .ic {
+  transition: transform 0.12s;
+}
+.st-prov-toggle[aria-expanded="true"] .ic {
+  transform: rotate(90deg);
+}
+.st-prov-body {
+  padding: 2px var(--sp-3) var(--sp-3) 30px;
+  display: grid;
+  gap: var(--sp-2);
+}
+.st-models {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--sp-4);
+  margin: 0;
+  padding: 4px 0;
+  font-size: var(--text-sm);
+  border-top: 1px dashed var(--border-subtle);
+}
+.st-models dt {
+  padding: 4px 0;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-num);
+}
+.st-models dd {
+  margin: 0;
+  padding: 4px 0;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  text-align: right;
+}
+.st-err-log {
+  margin: 0;
+  padding: 6px var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--bg-0);
+  border: 1px solid var(--border-subtle);
+  color: var(--fg-2);
+  font: var(--text-xs)/15px var(--font-mono);
+  white-space: pre-wrap;
+}
+.st-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.st-inline .input.mono {
+  font-family: var(--font-mono);
+}
+.input.is-invalid {
+  border-color: color-mix(in oklch, var(--error) 60%, var(--border));
+}
+.st-field-err {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--text-xs);
+}
+.st-sub .st-field-err {
+  margin-top: var(--sp-1);
+}
+
+/* ---- Credential ---- */
+.st-choice {
+  display: grid;
+  gap: 2px;
+}
+.st-radio {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 2px var(--sp-2);
+  align-items: start;
+  padding: var(--sp-2) var(--sp-3);
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+  width: 100%;
+  box-sizing: border-box;
+}
+.st-radio + .st-radio {
+  border-top: 1px solid var(--border-subtle);
+}
+.st-radio .st-label {
+  grid-column: 2;
+}
+.st-radio::before {
+  content: "";
+  grid-row: 1 / span 2;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+}
+.st-radio:hover::before {
+  border-color: var(--fg-3);
+}
+.st-radio[aria-checked="true"]::before {
+  border: 4px solid var(--fg);
+  background: var(--bg-1);
+}
+.st-radio:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--r-md);
+}
+.st-radio .ic {
+  --s: var(--ic-sm);
+  color: var(--fg-3);
+  vertical-align: -2px;
+  margin-right: var(--sp-1);
+}
+
+/* ---- Sources ---- */
+.st-src {
+  grid-template-columns: var(--h-md) minmax(0, 1fr) auto var(--h-md);
+  gap: 10px;
+}
+.st-src .st-label > b {
+  font-weight: 500;
+}
+.st-src .st-label > span .mono {
+  color: var(--fg-3);
+  font-size: var(--text-num);
+}
+.st-src .lic {
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.st-src.is-off .st-label > b,
+.st-src.is-off .lic {
+  color: var(--fg-3);
+}
+/* A source that needs the user's own API key: a quiet badge beside its name, then a line (and the field) under
+   it, in the name column and out to the remove button. */
+.badge.sm.is-quiet {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--fg-3);
+}
+.st-src-key {
+  grid-column: 2 / -1;
+  display: grid;
+  gap: 6px;
+  margin-top: -4px;
+}
+.st-src-key-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin: 0;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  line-height: 15px;
+}
+.st-src-key-line .ic {
+  --s: var(--ic-sm);
+}
+.st-src-key .input {
+  flex: 1;
+  min-width: 0;
+}
+.st-src-key .link[disabled] {
+  color: var(--fg-disabled);
+  pointer-events: none;
+}
+.st-add {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-3);
+  border-top: 1px solid var(--border-subtle);
+}
+.st-add .input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Execution ---- */
+.st-sub {
+  padding: 6px var(--sp-3) var(--sp-2);
+}
+.st-sub.is-flush {
+  padding: 0;
+}
+.st-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--sp-4);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+.st-summary b {
+  font-weight: 500;
+  color: var(--fg-2);
+}
+.st-summary .link {
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-embed .st-body,
+  .st-embed .st-win {
+    animation: none;
+  }
+}
+
+/* Desktop: the Settings document is always framed over the Projects page (?embed=1). */
+.st-win .st-titlebar {
+  cursor: default;
+}
+.st-status {
+  margin: 6px 2px 0;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  line-height: 15px;
+}
+.st-status.is-error {
+  color: var(--error);
+}
+.st-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--sp-3);
+  color: var(--fg-3);
+  font-size: var(--text-sm);
+}
+/* The effort column holds five choices (Default and Off next to the prototype's Low / Med / High). */
+.st-agents .st-row {
+  grid-template-columns: minmax(0, 1fr) 152px 212px 64px;
+}
+/* Languages whose five effort labels do not fit in 212px (Russian «По умолчанию», «Средний», «Высокий»): the
+   effort control moves to a second line under the agent and model columns, so the name, the model select
+   and the toggle keep the widths they have in English. The header drops its effort cell. */
+html:lang(ru) .st-agents .st-row {
+  grid-template-columns: minmax(0, 1fr) 152px 100px;
+  grid-template-areas:
+    "agent model toggle"
+    "effort effort .";
+  gap: 6px var(--sp-3);
+}
+html:lang(ru) .st-agents .st-row.st-th {
+  grid-template-areas: "agent model toggle";
+}
+html:lang(ru) .st-agents .st-row > :nth-child(1) {
+  grid-area: agent;
+}
+html:lang(ru) .st-agents .st-row > :nth-child(2) {
+  grid-area: model;
+}
+html:lang(ru) .st-agents .st-row > :nth-child(3) {
+  grid-area: effort;
+}
+html:lang(ru) .st-agents .st-row > :nth-child(4) {
+  grid-area: toggle;
+}
+html:lang(ru) .st-agents .st-row.st-th > :nth-child(3) {
+  display: none;
+}
+html:lang(ru) .st-agents .seg {
+  width: auto;
+  justify-self: start;
+}
+html:lang(ru) .st-agents .seg.text button {
+  flex: 0 0 auto;
+  padding: 0 10px;
+}
+
+/* ---- Additions for the real data (long provider and model lists, free-text notes, number fields) ---- */
+/* A radio list is followed by a row or a sub-block: keep the hairline the prototype's rows have between them. */
+.st-choice + .st-row,
+.st-choice + .st-sub {
+  border-top: 1px solid var(--border-subtle);
+}
+.st-inline .input {
+  flex: 1;
+  min-width: 0;
+}
+/* The "Show all providers" row sits between provider rows. */
+.st-prov + .st-sub,
+.st-prov-body + .st-sub,
+.st-sub + .st-prov {
+  border-top: 1px solid var(--border-subtle);
+}
+.st-prov .st-label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-models dt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-sub .st-err-log {
+  max-height: 160px;
+  overflow: auto;
+}
+/* Source rows: domains clip to one line; the license note may take two. */
+.st-src .st-label > span .mono {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-src .st-label > b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-src .lic {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.st-num {
+  width: 76px;
+  text-align: right;
+}
+.st-row.is-disabled .st-num {
+  color: var(--fg-disabled);
+}
+
+/* ---- In-app sign-in (settings-signin.js) ---- */
+.st-signin {
+  display: grid;
+  gap: var(--sp-2);
+  justify-items: start;
+}
+.st-signin .st-foot {
+  margin: 0;
+}
+.st-code-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.st-code {
+  padding: 6px var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-0);
+  color: var(--fg);
+  font: 600 18px/22px var(--font-mono);
+  letter-spacing: 0.08em;
+  user-select: all;
+}
+.st-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+}
+.st-actions .push {
+  margin-left: auto;
+}
+.st-signin-links {
+  display: inline-flex;
+  gap: var(--sp-3);
+  font-size: var(--text-xs);
+}
+
+/* ---- Updates (settings-general.js) ---- */
+.st-label > b .spinner {
+  margin-right: 8px;
+  vertical-align: -1px;
+}
+.st-upd-err {
+  color: var(--error);
+  overflow-wrap: anywhere;
+}
+.st-upd-ver {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+.st-upd-beta-badge {
+  margin-left: 6px;
+}
+.st-upd-beta-note {
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  line-height: 16px;
+  text-wrap: pretty;
+}
+.st-ctl .btn {
+  white-space: nowrap;
+}
+/* Release notes are plain text from the release page: keep their line breaks, scroll when long. */
+.st-notes {
+  max-height: 168px;
+  overflow: auto;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  background: var(--bg-0);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  line-height: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.st-notes:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.st-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.st-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s linear;
+}
+.st-bar.is-indeterminate > i {
+  width: 35%;
+  transition: none;
+  animation: st-bar-slide 1.2s ease-in-out infinite;
+}
+@keyframes st-bar-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(290%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-bar > i {
+    transition: none;
+  }
+  .st-bar.is-indeterminate > i {
+    width: 100%;
+    opacity: 0.5;
+    animation: none;
+  }
+}
+.st-upd-busy {
+  display: grid;
+  gap: var(--sp-2);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--border-subtle);
+}
+.st-upd-busy p {
+  margin: 0;
+  color: var(--fg);
+  font-size: var(--text-sm);
+  line-height: 18px;
+}
+.st-upd-busy .st-actions {
+  justify-content: flex-end;
+}
+
+/* ---- Voice: provider fields, the key line, saved voices ---- */
+.st-vfield {
+  display: grid;
+  gap: 4px;
+}
+.st-vfield > span:first-child {
+  color: var(--fg-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+.st-vhint {
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  line-height: 15px;
+}
+.st-vrules {
+  height: auto;
+  min-height: 64px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 18px;
+  resize: vertical;
+}
+.st-vkey {
+  display: grid;
+  gap: 6px;
+}
+.st-vkey .input {
+  flex: 1;
+  min-width: 0;
+}
+.st-vnote {
+  padding: var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--bg-0);
+  border: 1px solid var(--border-subtle);
+}
+.st-vpreset {
+  grid-template-columns: var(--h-md) minmax(0, 1fr) auto;
+  gap: 6px var(--sp-3);
+}
+.st-vpreset .st-label > b,
+.st-vpreset .st-label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-vpreset-err {
+  grid-column: 1 / -1;
+  margin: 0;
+}

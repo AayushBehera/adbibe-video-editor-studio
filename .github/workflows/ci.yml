@@ -1,0 +1,225 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "updated"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  BUN_VERSION: "1.4.4"
+  # Minimum supported Node (CONTRIBUTING.md). Vitest runs on Node.
+  NODE_VERSION: "22"
+
+jobs:
+  checks:
+    # Branch protection requires the macOS job by its exact name `Checks`.
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Checks
+            os: macos-latest
+          - name: Checks (windows)
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # .gitattributes already pins `* text=auto eol=lf`, and oxfmt --check
+      # needs LF sources; keep autocrlf off so a Windows checkout cannot
+      # reintroduce CRLF.
+      - name: Enforce LF line endings
+        run: git config --global core.autocrlf false
+
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check locales
+        run: bun run locales:check
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Check formatting
+        run: bun run format:check
+
+      - name: Build
+        run: bun run build
+
+      - name: Typecheck
+        run: bun run typecheck && bun run typecheck:scripts
+
+      - name: Script tests
+        run: bun run test:scripts
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Check desktop
+        run: bun run desktop:check
+
+      - name: Desktop Rust tests
+        run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
+
+      - name: Desktop tests
+        run: bun run --cwd apps/desktop test
+
+      - name: Stage desktop runtime (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          set -euo pipefail
+          bun run desktop:stage
+          apps/desktop/runtime/bun.exe apps/desktop/runtime/hyperframes/cli.js --help
+
+  test:
+    # Branch protection requires `Test (studio)`, `Test (render)` and `Test (services)` by exact name.
+    name: Test (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: studio
+            packages: studio
+            os: macos-latest
+          - name: render
+            packages: core engine producer cli
+            os: macos-latest
+          - name: services
+            packages: agent-protocol agent-runtime studio-server parsers lint sdk shader-transitions player
+            skills: true
+            os: macos-latest
+          # Windows runs every package, split like macOS, under names of their own so the macOS legs keep the
+          # exact `Test (studio|render|services)` contexts that branch protection requires. Skills tests stay macOS-only.
+          - name: windows-studio
+            packages: studio
+            os: windows-latest
+          - name: windows-render
+            packages: core engine producer cli
+            os: windows-latest
+          - name: windows-services
+            packages: agent-protocol agent-runtime studio-server parsers lint sdk shader-transitions player
+            os: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Enforce LF line endings
+        run: git config --global core.autocrlf false
+
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # The engine's HDR PNG tests read one LFS fixture; the rest of LFS is the producer's regression corpus.
+      - name: Fetch test fixtures from LFS
+        run: git lfs pull --include="packages/producer/tests/hdr-regression/src/hdr-photo-pq.png"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      # Tests synthesize fixtures with libvorbis, libaom-av1, libvpx and x264; Homebrew's `ffmpeg` lacks some of them.
+      - name: Install FFmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install ffmpeg-full
+          echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
+
+      # gyan.dev full builds carry libx264/libx265/libvpx/libaom/libvorbis,
+      # matching the ffmpeg-full codec set the tests synthesize fixtures with.
+      - name: Install FFmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          set -euo pipefail
+          # A versioned archive and a digest pinned here, never fetched from the
+          # server that serves the archive: a moved or tampered file fails the
+          # check before anything is extracted. Bump both together after
+          # checking the new artifact.
+          version="9.0.2"
+          sha256="f0e46253c70dfe902bac915dfb4224f0cf1b7c6eeab9da2ccc9a5581f9a71b13"
+          archive="$RUNNER_TEMP/ffmpeg-$version-full_build.7z"
+          curl --fail --silent --show-error --location -o "$archive" "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-$version-full_build.7z"
+          echo "$sha256  $archive" | sha256sum --check -
+          7z x "$archive" -o"$RUNNER_TEMP/ffmpeg" -y > /dev/null
+          bindir="$RUNNER_TEMP/ffmpeg/ffmpeg-$version-full_build/bin"
+          test -x "$bindir/ffmpeg.exe"
+          encoders="$("$bindir/ffmpeg.exe" -hide_banner -encoders)"
+          for encoder in libx264 libx265 libvpx libaom-av1 libvorbis; do
+            echo "$encoders" | grep -qw "$encoder" || { echo "::error::FFmpeg build lacks $encoder"; exit 1; }
+          done
+          echo "$bindir" >> "$GITHUB_PATH"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Several packages test against the built dist of agent-protocol and studio-server.
+      - name: Build
+        run: bun run build
+
+      - name: Test
+        env:
+          PACKAGES: ${{ matrix.packages }}
+        run: |
+          failed=""
+          for p in $PACKAGES; do
+            echo "::group::$p"
+            bun run --cwd "packages/$p" test || failed="$failed $p"
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then
+            echo "::error::Tests failed in:$failed"
+            exit 1
+          fi
+
+      # The site-inspection and layout-audit suites drive a real browser and skip themselves unless
+      # PUPPETEER_EXECUTABLE_PATH is set, so the Test step above never runs them (one of them is the in-browser
+      # private-address guard). Point them at the managed chrome-headless-shell, fetched the way an install does.
+      # Scoped to these two files: other CLI tests resolve the browser themselves and must not see the variable.
+      - name: Test (Chromium)
+        if: runner.os == 'macOS' && matrix.name == 'render'
+        working-directory: packages/cli
+        run: |
+          set -euo pipefail
+          chrome="$(bun dist/cli.js browser ensure --force --json | sed -n 's/.*"event":"done","path":"\([^"]*\)".*/\1/p')"
+          case "$chrome" in
+            *chrome-headless-shell*) ;;
+            *) echo "::error::browser ensure did not return the managed chrome-headless-shell: '$chrome'"; exit 1 ;;
+          esac
+          test -x "$chrome"
+          PUPPETEER_EXECUTABLE_PATH="$chrome" bunx vitest run \
+            src/siteInspect/inspectSite.chromium.test.ts \
+            src/commands/layout-audit.chromium.test.ts
+
+      - name: Skills tests
+        if: ${{ matrix.skills }}
+        run: bun run test:skills

@@ -1,0 +1,35 @@
+/**
+ * The one owner of "what track number does the user see".
+ *
+ * `TimelineElement.track` is a z-order SORT key, not a row number. Every
+ * whether it is rendered by a component or baked into an undo-history label,
+ * routes through here; the raw key stays in callbacks and lookups only.
+ */
+
+import { formatNumber, t } from "../../i18n";
+/** Ascending distinct track keys, the row order the timeline renders in. */
+export function timelineTrackOrder(elements: readonly { track: number }[]): number[] {
+  return [...new Set(elements.map((element) => element.track))].sort((a, b) => a - b);
+}
+
+/**
+ * A track key's 1-based display row, or null when the key is not in
+ * `trackOrder` at all.
+ *
+ * Both callers build `trackOrder` from the same elements the key came from, so
+ * null is unreachable by construction today. It is null rather than a number
+ * because the only numbers available to return (the end row, the last row) are
+ * indistinguishable from a real answer: a label would announce a row the user
+ * can see is wrong, and nothing upstream would ever learn it had guessed.
+ */
+export function trackDisplayNumber(trackOrder: readonly number[], track: number): number | null {
+  const row = trackOrder.indexOf(track);
+  return row < 0 ? null : row + 1;
+}
+
+/** A track's name when it has no label of its own: `Track 3`, or `Track` when it has no display row. */
+export function trackName(displayNumber: number | null): string {
+  return displayNumber === null
+    ? t("player.track.nameBare")
+    : t("player.track.name", { number: formatNumber(displayNumber) });
+}

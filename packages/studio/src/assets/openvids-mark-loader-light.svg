@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64" role="img" aria-labelledby="t">
+<title id="t">Adbibe</title>
+<style>
+  text { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  .mount { fill: #3F3F46; opacity: 0.9; }
+  .word { fill: #18181B; font-size: 20px; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
+  @keyframes pulse { 0%,100%{opacity:.35} 50%{opacity:1} }
+  .dot { animation: pulse 1.8s ease-in-out infinite; fill: #18181B; }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; opacity: .8; } }
+</style>
+<g class="mount" font-size="8" xml:space="preserve">
+  <text x="8" y="18">    /\</text>
+  <text x="8" y="27">   /  \  /\</text>
+  <text x="8" y="36">  /    \/  \</text>
+</g>
+<text class="word" x="62" y="36">Adbibe</text>
+<circle class="dot" cx="140" cy="31" r="2.5"/>
+</svg>

@@ -1,0 +1,450 @@
+import { useMemo, useRef, useState } from "react";
+import {
+  HF_COLOR_GRADING_PRESETS,
+  normalizeHfColorGrading,
+  type HfColorGradingAdjustKey,
+  type HfColorGradingDetailKey,
+  type NormalizedHfColorGrading,
+} from "@hyperframes/core/color-grading";
+import { ChevronDown, ChevronRight, Plus, X } from "../../icons/SystemIcons";
+import { useTranslation } from "../../i18n";
+import { LUT_EXT } from "@hyperframes/core/media-types";
+import { LABEL } from "./propertyPanelHelpers";
+import { ColorGradingSliderControl } from "./propertyPanelColorGradingSlider";
+import {
+  AMOUNT_DETAIL_SLIDERS,
+  COLOR_GRADING_ADJUST_SLIDERS,
+  COLOR_GRADING_DETAIL_SLIDERS,
+  EFFECT_SLIDERS,
+  GRAIN_TUNE_SLIDERS,
+  normalizedColorGradingDefault,
+  VIGNETTE_TUNE_SLIDERS,
+} from "./propertyPanelColorGradingSliders";
+
+const LUT_UPLOAD_DIR = "assets/luts";
+
+type DetailSlider = (typeof COLOR_GRADING_DETAIL_SLIDERS)[number];
+type SliderSettings = {
+  active?: boolean;
+  label: string;
+  onClick: () => void;
+};
+
+export function visibleColorGradingIntensity(grading: NormalizedHfColorGrading): number {
+  // Earlier drafts could persist 0% strength; the next manual edit should revive visible grading.
+  return grading.intensity === 0 ? 1 : grading.intensity;
+}
+
+function colorGradingWithLut(
+  grading: NormalizedHfColorGrading,
+  src: string | null,
+  intensity = 1,
+): NormalizedHfColorGrading {
+  return {
+    ...grading,
+    intensity: visibleColorGradingIntensity(grading),
+    lut: src ? { src, intensity } : null,
+  };
+}
+
+export function colorGradingWithDetail(
+  grading: NormalizedHfColorGrading,
+  key: HfColorGradingDetailKey,
+  value: number,
+): NormalizedHfColorGrading {
+  return {
+    ...grading,
+    intensity: visibleColorGradingIntensity(grading),
+    details: { ...grading.details, [key]: value },
+  };
+}
+
+function colorGradingWithIntensity(
+  grading: NormalizedHfColorGrading,
+  intensity: number,
+): NormalizedHfColorGrading {
+  return { ...grading, intensity };
+}
+
+export function colorGradingWithAdjust(
+  grading: NormalizedHfColorGrading,
+  key: HfColorGradingAdjustKey,
+  value: number,
+): NormalizedHfColorGrading {
+  return {
+    ...grading,
+    intensity: visibleColorGradingIntensity(grading),
+    adjust: { ...grading.adjust, [key]: value },
+  };
+}
+
+async function importFirstLut(
+  files: FileList | null,
+  onImportAssets?: (files: FileList, dir?: string) => Promise<string[]>,
+): Promise<string | null> {
+  if (!files?.length || !onImportAssets) return null;
+  const uploaded = await onImportAssets(files, LUT_UPLOAD_DIR);
+  return uploaded.find((asset) => LUT_EXT.test(asset)) ?? null;
+}
+
+export function createColorGradingActions(
+  grading: NormalizedHfColorGrading,
+  onCommit: (grading: NormalizedHfColorGrading) => void,
+) {
+  const applyLut = (src: string | null, intensity = 1) => {
+    onCommit(colorGradingWithLut(grading, src, intensity));
+  };
+  return {
+    setIntensityPercent(value: number) {
+      onCommit(colorGradingWithIntensity(grading, value / 100));
+    },
+    applyLut,
+    setLutIntensityPercent(value: number) {
+      if (grading.lut) applyLut(grading.lut.src, value / 100);
+    },
+    async importLut(
+      files: FileList | null,
+      onImportAssets: ((files: FileList, dir?: string) => Promise<string[]>) | undefined,
+    ) {
+      const src = await importFirstLut(files, onImportAssets);
+      if (!src) return;
+      applyLut(src);
+    },
+  };
+}
+
+export function ColorGradingControls({
+  grading,
+  assets,
+  onImportAssets,
+  onCommitColorGrading,
+}: {
+  grading: NormalizedHfColorGrading;
+  assets: string[];
+  onImportAssets?: (files: FileList, dir?: string) => Promise<string[]>;
+  onCommitColorGrading: (nextGrading: NormalizedHfColorGrading) => void;
+}) {
+  const { t } = useTranslation();
+  const lutInputRef = useRef<HTMLInputElement>(null);
+  const [lutOpen, setLutOpen] = useState(false);
+  const [detailSettings, setDetailSettings] = useState<"vignette" | "grain" | null>(null);
+  const [lutImporting, setLutImporting] = useState(false);
+  const [lutImportError, setLutImportError] = useState<string | null>(null);
+  const lutAssets = useMemo(
+    () => assets.filter((asset) => LUT_EXT.test(asset)).sort((a, b) => a.localeCompare(b)),
+    [assets],
+  );
+  const selectedLut = grading.lut?.src ?? "";
+  const selectedProjectLut = selectedLut ? (selectedLut.split("/").pop() ?? selectedLut) : null;
+  const detailSettingsSliders =
+    detailSettings === "vignette" ? VIGNETTE_TUNE_SLIDERS : GRAIN_TUNE_SLIDERS;
+  const vignetteSettingsActive = VIGNETTE_TUNE_SLIDERS.some(
+    (slider) =>
+      Math.abs(grading.details[slider.key] - normalizedColorGradingDefault(slider)) > 0.0001,
+  );
+  const grainSettingsActive = GRAIN_TUNE_SLIDERS.some(
+    (slider) =>
+      Math.abs(grading.details[slider.key] - normalizedColorGradingDefault(slider)) > 0.0001,
+  );
+  const actions = createColorGradingActions(grading, onCommitColorGrading);
+
+  const applyPreset = (preset: string) => {
+    // Pass the LUT through normalize; the preset's own adjust values are its
+    // look (main's normalize already avoids carrying over grading.adjust,
+    // which was the bug this PR originally fixed).
+    const next = normalizeHfColorGrading({ preset, intensity: 1, lut: grading.lut });
+    if (next) {
+      onCommitColorGrading(next);
+    }
+  };
+  const commitDetailSlider = (slider: DetailSlider, next: number) => {
+    onCommitColorGrading(colorGradingWithDetail(grading, slider.key, next / slider.scale));
+  };
+  const resetDetailSlider = (slider: DetailSlider) => {
+    onCommitColorGrading(
+      colorGradingWithDetail(grading, slider.key, normalizedColorGradingDefault(slider)),
+    );
+  };
+  const renderDetailSlider = (slider: DetailSlider, settings?: SliderSettings) => {
+    const value = Math.round(grading.details[slider.key] * slider.scale);
+    return (
+      <ColorGradingSliderControl
+        key={slider.key}
+        label={t(slider.label)}
+        value={value}
+        min={slider.min}
+        max={slider.max}
+        step={slider.step}
+        neutral={slider.defaultValue ?? 0}
+        suffix={slider.suffix}
+        displayValue={`${value}%`}
+        settings={settings}
+        onCommit={(next) => commitDetailSlider(slider, next)}
+        onReset={() => resetDetailSlider(slider)}
+      />
+    );
+  };
+
+  return (
+    <div className="space-y-3">
+      <label className="grid min-w-0 gap-1.5">
+        <span className={LABEL}>{t("inspector.grade.preset")}</span>
+        <select
+          value={String(grading.preset ?? "neutral")}
+          onChange={(event) => applyPreset(event.target.value)}
+          className="w-full min-w-0 rounded-md bg-surface-1 px-3 py-2 text-sm font-medium text-fg outline-hidden"
+        >
+          {HF_COLOR_GRADING_PRESETS.map((preset) => (
+            <option key={preset.id} value={preset.id}>
+              {preset.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <ColorGradingSliderControl
+        label={t("inspector.grade.presetStrength")}
+        value={Math.round(grading.intensity * 100)}
+        min={0}
+        max={100}
+        step={1}
+        neutral={0}
+        suffix="%"
+        displayValue={`${Math.round(grading.intensity * 100)}%`}
+        onCommit={actions.setIntensityPercent}
+        onReset={() => actions.setIntensityPercent(100)}
+      />
+
+      <div className="min-w-0 rounded-md border border-border-subtle/70 bg-surface-1/15">
+        <button
+          type="button"
+          className="flex h-8 w-full min-w-0 items-center gap-1.5 px-2 text-left text-sm font-medium text-fg-3 transition-colors hover:bg-surface-2/60 hover:text-fg"
+          onClick={() => setLutOpen((value) => !value)}
+          aria-expanded={lutOpen}
+        >
+          {lutOpen ? (
+            <ChevronDown size={11} className="shrink-0 text-fg-disabled" />
+          ) : (
+            <ChevronRight size={11} className="shrink-0 text-fg-disabled" />
+          )}
+          <span className="min-w-0 flex-1 truncate">{t("inspector.grade.customLut")}</span>
+          {grading.lut && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-studio-accent" />}
+        </button>
+        {lutOpen && (
+          <div className="grid gap-1.5 border-t border-border-subtle/60 p-1.5">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_28px] gap-2">
+              <select
+                value={selectedLut}
+                onChange={(event) => {
+                  const nextSrc = event.target.value;
+                  actions.applyLut(
+                    nextSrc || null,
+                    nextSrc && grading.lut?.src === nextSrc ? grading.lut.intensity : 1,
+                  );
+                }}
+                className="w-full min-w-0 rounded-md bg-surface-1 px-3 py-2 text-sm font-medium text-fg outline-hidden"
+                title={t("inspector.grade.uploadedLutHint")}
+              >
+                <option value="">{t("inspector.fill.none")}</option>
+                {lutAssets.length > 0 && (
+                  <optgroup label={t("inspector.grade.uploadedLuts")}>
+                    {lutAssets.map((asset) => (
+                      <option key={asset} value={asset}>
+                        {asset.split("/").pop() ?? asset}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+              </select>
+              <button
+                type="button"
+                disabled={!onImportAssets || lutImporting}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  lutInputRef.current?.click();
+                }}
+                className="flex h-8 w-8 items-center justify-center rounded-md bg-surface-1 text-fg-3 transition-colors hover:bg-surface-2 hover:text-fg active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
+                title={
+                  lutImporting ? t("inspector.grade.importing") : t("inspector.grade.importLut")
+                }
+                aria-label={t("inspector.grade.importLut")}
+                aria-busy={lutImporting}
+              >
+                {lutImporting ? (
+                  <span className="h-3 w-3 animate-spin rounded-full border border-panel-text-4 border-t-transparent motion-reduce:animate-none" />
+                ) : (
+                  <Plus size={13} />
+                )}
+              </button>
+              <input
+                ref={lutInputRef}
+                type="file"
+                accept=".cube"
+                multiple
+                className="hidden"
+                onChange={(event) => {
+                  const files = event.currentTarget.files;
+                  setLutImporting(true);
+                  setLutImportError(null);
+                  void actions
+                    .importLut(files, onImportAssets)
+                    .catch(() => setLutImportError(t("inspector.grade.lutImportFailed")))
+                    .finally(() => setLutImporting(false));
+                  event.currentTarget.value = "";
+                }}
+              />
+            </div>
+            {lutImportError && (
+              <div className="text-xs text-red-400" role="alert">
+                {lutImportError}
+              </div>
+            )}
+            {grading.lut && (
+              <div className="grid gap-2">
+                {selectedProjectLut && (
+                  <div className="flex min-w-0 items-start gap-2 text-xs leading-4 text-fg-3">
+                    <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-studio-accent" />
+                    <span className="min-w-0 flex-1 truncate" title={selectedProjectLut}>
+                      <span className="font-medium text-fg-2">
+                        {t("inspector.grade.uploadedLut")}
+                      </span>
+                      {` · ${selectedProjectLut}`}
+                    </span>
+                  </div>
+                )}
+                <ColorGradingSliderControl
+                  label={t("inspector.grade.lutStrength")}
+                  value={Math.round((grading.lut.intensity ?? 1) * 100)}
+                  min={0}
+                  max={100}
+                  step={1}
+                  neutral={0}
+                  suffix="%"
+                  displayValue={`${Math.round((grading.lut.intensity ?? 1) * 100)}%`}
+                  onCommit={actions.setLutIntensityPercent}
+                  onReset={() => actions.setLutIntensityPercent(100)}
+                />
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className="grid min-w-0 gap-1.5">
+        <span className={LABEL}>{t("inspector.grade.adjust")}</span>
+        <div className="grid min-w-0 grid-cols-2 gap-1.5">
+          {COLOR_GRADING_ADJUST_SLIDERS.map((slider) => {
+            const value = grading.adjust[slider.key] * slider.scale;
+            const isExposure = slider.key === "exposure";
+            return (
+              <ColorGradingSliderControl
+                key={slider.key}
+                label={t(slider.label)}
+                value={Math.round(value)}
+                min={slider.min}
+                max={slider.max}
+                step={slider.step}
+                neutral={0}
+                scale={isExposure ? 100 : 1}
+                suffix={isExposure ? "" : slider.suffix}
+                displayValue={
+                  isExposure
+                    ? `${value > 0 ? "+" : ""}${(value / 100).toFixed(2)}`
+                    : `${Math.round(value)}%`
+                }
+                onCommit={(next) => {
+                  onCommitColorGrading(
+                    colorGradingWithAdjust(grading, slider.key, next / slider.scale),
+                  );
+                }}
+                onReset={() => {
+                  onCommitColorGrading(colorGradingWithAdjust(grading, slider.key, 0));
+                }}
+              />
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="grid min-w-0 gap-1.5">
+        <span className={LABEL}>{t("inspector.grade.finishing")}</span>
+        <div className="grid min-w-0 grid-cols-2 gap-1.5">
+          {AMOUNT_DETAIL_SLIDERS.map((slider) =>
+            renderDetailSlider(slider, {
+              active: slider.key === "vignette" ? vignetteSettingsActive : grainSettingsActive,
+              label: t("inspector.grade.sliderSettings", { label: t(slider.label) }),
+              onClick: () =>
+                setDetailSettings((current) =>
+                  current === slider.key ? null : (slider.key as "vignette" | "grain"),
+                ),
+            }),
+          )}
+        </div>
+        {detailSettings && (
+          <div className="grid min-w-0 gap-1.5 rounded-md border border-border-subtle bg-surface-1/40 p-1.5 shadow-xl shadow-black/20">
+            <div className="flex min-w-0 items-center gap-2 px-0.5">
+              <span className={`${LABEL} min-w-0 flex-1 truncate`}>
+                {detailSettings === "vignette"
+                  ? t("inspector.grade.vignetteSettings")
+                  : t("inspector.grade.grainSettings")}
+              </span>
+              <button
+                type="button"
+                aria-label={t("inspector.grade.closeSettings")}
+                title={t("inspector.grade.closeSettings")}
+                onClick={() => setDetailSettings(null)}
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-sm text-fg-disabled transition-colors hover:bg-surface-2 hover:text-fg"
+              >
+                <X size={11} />
+              </button>
+            </div>
+            <div className="grid min-w-0 grid-cols-2 gap-1.5">
+              {detailSettingsSliders.map((slider) => renderDetailSlider(slider))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="grid min-w-0 gap-1.5">
+        <span className={LABEL}>{t("inspector.group.effects")}</span>
+        <div className="grid min-w-0 grid-cols-2 gap-1.5">
+          {EFFECT_SLIDERS.map((slider) => {
+            const value = grading.effects[slider.key] * slider.scale;
+            return (
+              <ColorGradingSliderControl
+                key={slider.key}
+                label={t(slider.label)}
+                value={Math.round(value)}
+                min={slider.min}
+                max={slider.max}
+                step={slider.step}
+                neutral={0}
+                suffix={slider.suffix}
+                displayValue={`${Math.round(value)}%`}
+                onCommit={(next) => {
+                  onCommitColorGrading({
+                    ...grading,
+                    intensity: visibleColorGradingIntensity(grading),
+                    effects: {
+                      ...grading.effects,
+                      [slider.key]: next / slider.scale,
+                    },
+                  });
+                }}
+                onReset={() => {
+                  onCommitColorGrading({
+                    ...grading,
+                    intensity: visibleColorGradingIntensity(grading),
+                    effects: {
+                      ...grading.effects,
+                      [slider.key]: 0,
+                    },
+                  });
+                }}
+              />
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

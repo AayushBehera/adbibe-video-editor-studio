@@ -1,0 +1,11 @@
+{
+  "bundle": {
+    "resources": {
+      "../runtime/serve.mjs": "serve.mjs",
+      "../runtime/hyperframes": "hyperframes",
+      "../runtime/agent-runtime": "agent-runtime",
+      "../runtime/runtime.json": "runtime.json",
+      "../runtime/licenses": "licenses"
+    }
+  }
+}

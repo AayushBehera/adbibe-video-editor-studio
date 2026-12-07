@@ -1,0 +1,54 @@
+# Production / self-hosted web runtime.
+# A development environment lives in compose.yaml (Dockerfile.dev); Compose
+# picks compose.yaml by default, so select this file explicitly:
+#   docker compose -f docker-compose.yml up --build -d
+services:
+  adbibe:
+    build: .
+    image: adbibe-video-editor:local
+    ports:
+      - "127.0.0.1:4173:4173"
+    environment:
+      NODE_ENV: production
+      HOME: /data/home
+      ADBIBE_HOME: /data
+      ADBIBE_AGENT_SETTINGS_DIR: /data/agent
+      PROJECT_DIR: /data/projects
+      HYPERFRAMES_PREVIEW_HOST: 0.0.0.0
+      HYPERFRAMES_TRUSTED_HOSTS: ${HYPERFRAMES_TRUSTED_HOSTS:-localhost,127.0.0.1}
+      ADBIBE_WEB_AUTH_REQUIRED: "1"
+      ADBIBE_WEB_USERNAME: ${ADBIBE_WEB_USERNAME:?Set ADBIBE_WEB_USERNAME in .env}
+      ADBIBE_WEB_PASSWORD: ${ADBIBE_WEB_PASSWORD:?Set ADBIBE_WEB_PASSWORD in .env}
+      CHROME_PATH: /usr/bin/chromium
+      HYPERFRAMES_BROWSER_PATH: /usr/bin/chromium
+      HYPERFRAMES_EXTRACT_CACHE_DIR: /data/cache/frames
+      PORT: "4173"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - adbibe-data:/data
+    shm_size: 1gb
+    restart: unless-stopped
+
+  # Optional public HTTPS ingress for a single VPS. The editor remains bound
+  # to loopback; Caddy is the only service that publishes public web ports.
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["public"]
+    environment:
+      ADBIBE_DOMAIN: ${ADBIBE_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - adbibe
+    restart: unless-stopped
+
+volumes:
+  adbibe-data:
+  caddy-data:
+  caddy-config:

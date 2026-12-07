@@ -1,0 +1,4 @@
+{$ADBIBE_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy adbibe:4173
+}

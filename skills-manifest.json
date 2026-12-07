@@ -1,0 +1,88 @@
+{
+  "skills": {
+    "embedded-captions": {
+      "hash": "e44961fb45ced0ac",
+      "files": 144
+    },
+    "faceless-explainer": {
+      "hash": "042a4827aa98647a",
+      "files": 27
+    },
+    "figma": {
+      "hash": "179475618dd5b717",
+      "files": 2
+    },
+    "general-video": {
+      "hash": "6334c88119f9d1cd",
+      "files": 5
+    },
+    "hyperframes": {
+      "hash": "8ea2dfdc075fe497",
+      "files": 28
+    },
+    "hyperframes-animation": {
+      "hash": "af162ef9a9e4603d",
+      "files": 122
+    },
+    "hyperframes-audio": {
+      "hash": "8e83f7917a930991",
+      "files": 7
+    },
+    "hyperframes-cli": {
+      "hash": "063ca80befc23ae9",
+      "files": 8
+    },
+    "hyperframes-core": {
+      "hash": "5495232fc1ca0592",
+      "files": 11
+    },
+    "hyperframes-creative": {
+      "hash": "e72735ad970f58df",
+      "files": 79
+    },
+    "hyperframes-keyframes": {
+      "hash": "9bd1224d60f92184",
+      "files": 3
+    },
+    "hyperframes-registry": {
+      "hash": "a35208940b70818e",
+      "files": 12
+    },
+    "hyperframes-studio": {
+      "hash": "b063eaa9eb1e4b9b",
+      "files": 1
+    },
+    "media-use": {
+      "hash": "dca9d490ac76a9c3",
+      "files": 99
+    },
+    "motion-graphics": {
+      "hash": "53357a9dc710c037",
+      "files": 23
+    },
+    "music-to-video": {
+      "hash": "20c1cb729c5a6494",
+      "files": 169
+    },
+    "pr-to-video": {
+      "hash": "5f079c2414b61959",
+      "files": 33
+    },
+    "product-launch-video": {
+      "hash": "ee0f4c4f3c036106",
+      "files": 34
+    },
+    "remotion-to-hyperframes": {
+      "hash": "0042bfe40629f60d",
+      "files": 77
+    },
+    "slideshow": {
+      "hash": "fc17466c414edb46",
+      "files": 2
+    },
+    "talking-head-recut": {
+      "hash": "118c1ad4e8aaa4a1",
+      "files": 28
+    }
+  }
+}

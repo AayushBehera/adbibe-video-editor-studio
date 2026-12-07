@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" role="img" aria-labelledby="t">
+<title id="t">Adbibe Video Editor</title>
+<style>
+  text { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  .mount { fill: #E7E7EA; opacity: 0.92; }
+  .peak { fill: #F5F5F5; }
+  .word { fill: #F5F5F5; font-size: 34px; font-weight: 600; letter-spacing: 0.5px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
+  .sub { fill: #A1A1AA; font-size: 10px; letter-spacing: 2.4px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<g class="mount" font-size="11" xml:space="preserve">
+  <text x="28" y="28">          /\</text>
+  <text x="28" y="40">         /  \        /\</text>
+  <text x="28" y="52">    /\  /    \  /\  /  \</text>
+  <text x="28" y="64">   /  \/      \/  \/    \</text>
+</g>
+<text class="word" x="176" y="58">Adbibe</text>
+<text class="sub" x="177" y="74">VIDEO EDITOR</text>
+</svg>

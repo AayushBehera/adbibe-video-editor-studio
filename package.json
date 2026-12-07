@@ -1,0 +1,69 @@
+{
+  "name": "hyperframes-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "bun run studio",
+    "build": "bun run --filter '@hyperframes/{agent-protocol,parsers,lint,studio-server}' build && bun run --filter @hyperframes/core build && bun run --filter '@hyperframes/{engine,producer,player,studio,shader-transitions,sdk}' build && bun run --filter @hyperframes/cli build",
+    "desktop:dev": "bun run --cwd apps/desktop tauri dev",
+    "desktop:build": "bun run --cwd apps/desktop build",
+    "desktop:version": "bun scripts/desktop-version.ts",
+    "desktop:stage": "bun run --cwd apps/desktop stage",
+    "desktop:check": "bun run --cwd apps/desktop check:rust",
+    "build:producer": "bun run --filter @hyperframes/producer build",
+    "studio": "bun run --filter @hyperframes/studio dev",
+    "build:hyperframes-runtime": "bun run --filter @hyperframes/core build:hyperframes-runtime",
+    "build:hyperframes-runtime:modular": "bun run --filter @hyperframes/core build:hyperframes-runtime:modular",
+    "sync:package-subpaths": "node scripts/package-subpaths.mjs --write",
+    "check:package-subpaths": "node scripts/package-subpaths.mjs",
+    "lint": "bun run check:workspace-contracts && bun run check:package-cycles && bun run check:package-subpaths && oxlint . && tsx scripts/lint-skills.ts && bun packages/cli/scripts/gen-skills-manifest.ts --check && bun scripts/desktop-version.ts --check",
+    "lint:skills": "tsx scripts/lint-skills.ts",
+    "lint:fix": "oxlint --fix .",
+    "check:workspace-contracts": "node scripts/check-workspace-contracts.mjs",
+    "check:package-cycles": "node scripts/check-package-cycles.mjs",
+    "locales:check": "bun scripts/check-locales.ts",
+    "format": "oxfmt .",
+    "test": "bun run test:unit",
+    "test:unit": "bun run --filter '*' test",
+    "producer:test:classification": "bun run --cwd packages/producer test:classification",
+    "producer:test:unit": "bun run --cwd packages/producer test:unit",
+    "producer:test:unit:bun": "bun run --cwd packages/producer test:unit:bun",
+    "producer:test:unit:vitest": "bun run --cwd packages/producer test:unit:vitest",
+    "producer:test:integration": "bun run --cwd packages/producer test:integration",
+    "test:regression": "bun run --cwd packages/producer test:regression",
+    "player:perf": "bun run --filter @hyperframes/player perf",
+    "format:check": "oxfmt --check .",
+    "test:scripts": "node --import tsx --test scripts/check-workspace-contracts.test.mjs scripts/check-media-use-copy-parity.test.mjs scripts/check-svg-sanitize-parity.test.mjs scripts/check-media-use-svg-sanitize-generated.test.mjs scripts/check-package-cycles.test.mjs scripts/package-subpaths.test.mjs scripts/cli-options.test.ts scripts/check-locales.test.ts scripts/desktop-version.test.ts scripts/stage-runtime.test.mjs scripts/stage-licenses.test.mjs scripts/lint-skills.test.mjs",
+    "typecheck:scripts": "tsc --noEmit -p scripts/tsconfig.json",
+    "test:skills": "HYPERFRAMES_MEDIA_HOME_REQUIRED=1 node --import ./packages/cli/scripts/test-home.mjs --test 'skills/**/*.test.mjs' 'packages/cli/src/media-use/**/*.test.mjs'",
+    "typecheck": "bun run --filter '*' typecheck"
+  },
+  "devDependencies": {
+    "@hyperframes/player": "workspace:*",
+    "@tauri-apps/cli": "^2.9.1",
+    "@types/node": "25.0.10",
+    "happy-dom": "^20.9.0",
+    "oxfmt": "^0.41.0",
+    "oxlint": "^1.56.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.0.0",
+    "vitest": "^4.1.11",
+    "yaml": "^2.9.0"
+  },
+  "resolutions": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "overrides": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

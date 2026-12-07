@@ -1,0 +1,1629 @@
+# Notes for translators
+
+Context for keys whose English text is ambiguous on its own (a single word, an abbreviation, a verb that
+could be a noun). Keys are listed by area; a key that is not here reads as it says.
+
+## home-main
+
+- `home.launch.skip` — Button on the launch splash, followed by the Esc key hint.
+- `home.view.label` — Group label for the Grid / List toggle.
+- `home.view.grid` — Tooltip and accessible name of the toggle that shows projects as a grid of cards.
+- `home.view.list` — Tooltip and accessible name of the toggle that shows projects as a table rows.
+- `home.lastOpened.title` — Heading of the strip with the five most recently opened projects.
+- `home.lastOpened.showAll` — Button that scrolls to the full Recent Projects list.
+- `home.sort.label` — Dim label inside the sort button; the current sort name follows it.
+- `home.time.minutesAgo` — Shown only for 2 minutes and more; "min" is minutes.
+- `home.time.hoursAgo` — "h" is hours.
+- `home.time.yesterdayAt` — {time} is a localized clock time.
+- `home.time.weekdayAt` — {weekday} is a localized weekday name, {time} a clock time.
+- `home.media.clips` — Clip count of a project.
+- `home.size.bytes` — File size under 1000 bytes.
+- `home.size.kb` — File size unit, 1000-based (as the file manager). {value} is already formatted.
+- `home.error.requestFailed` — Fallback error text when the local server gives no message; {status} is an HTTP status code.
+- `home.item.notFound` — Status of a project whose folder is gone.
+- `home.item.locate` — Link and menu item: point Adbibe Video Editor at the project's new folder.
+- `home.item.aria.opened` — {when} is a relative time such as "3 min ago".
+- `home.list.name` — Column header of the projects table.
+- `home.list.opened` — Column header of the projects table.
+- `home.list.duration` — Column header of the projects table.
+- `home.list.clips` — Column header: number of clips in the project.
+- `home.list.location` — Column header: folder path of the project.
+- `home.count.filtered` — Count next to "Recent Projects" while searching.
+- `home.hint.select` — Status bar hint next to the arrow keys.
+- `home.hint.open` — Status bar hint next to the Return key.
+- `home.hint.rename` — Status bar hint next to F2.
+- `home.hint.search` — Status bar hint next to the search keycap (⌘F on macOS, Ctrl+F on Windows).
+- `home.item.removeFromRecent` — Removes the entry from the list only; files stay on disk.
+- `home.item.trashConfirm` — Same action as "Move to Trash"; the ellipsis means a confirmation follows.
+- `*.win` — Windows variant of a Mac-worded key, shown when the platform is not macOS (File Explorer for Finder, Recycle Bin for Trash, “this computer” for “this Mac”, Ctrl/Shift/Alt spellings for ⌘/⇧/⌥ glyphs). The base key is the macOS wording and stays byte-identical.
+- `home.error.load` — {message} is the error text from the app's local server.
+- `home.error.reveal` — {message} is the error text from the app's local server.
+- `home.error.duplicate` — {message} is the error text from the app's local server.
+- `home.error.undo` — {message} is the error text from the app's local server.
+- `home.error.remove` — {message} is the error text from the app's local server.
+- `home.error.relink` — {message} is the error text from the app's local server.
+- `home.error.rename` — {message} is the error text from the app's local server.
+- `home.error.trash` — {message} is the error text from the app's local server.
+- `home.error.open` — {message} is the error text from the app's local server.
+- `home.error.openFolder` — {message} is the error text from the app's local server.
+- `home.error.chooseFolder` — {message} is the error text from the app's local server.
+- `home.error.listLocations` — {message} is the error text from the app's local server.
+- `home.error.create` — {message} is the error text from the app's local server.
+- `home.error.setup` — {message} is the error text from the app's local server.
+- `home.toast.relinked` — <path> wraps the folder path (monospace).
+- `home.toast.missing` — <path> wraps the folder path (monospace). The toast has a "Locate…" button.
+- `home.trash.body` — Followed by the folder path on its own line.
+- `home.opening.project` — Stands in for the project name when a project failed to open and its name is not known.
+- `home.settings.title` — Title of the Settings frame.
+- `home.new.title` — Dialog title.
+- `home.new.name` — Field label: the new project's folder name.
+- `home.new.location` — Field label: the parent folder.
+- `home.new.customSize` — Shown in the Resolution list when the aspect ratio is Custom.
+- `home.new.aspect.landscape` — Aspect ratio option; {ratio} is e.g. 16:9.
+- `home.new.aspect.portrait` — Aspect ratio option; {ratio} is e.g. 9:16.
+- `home.new.aspect.square` — Aspect ratio option; {ratio} is 1:1.
+- `home.new.aspect.custom` — Aspect ratio option that reveals width and height fields.
+- `home.new.otherFolder` — Menu item that opens the macOS folder picker.
+- `home.new.error.exists` — {name} is a folder; the Russian adjective must agree with a folder (feminine: «папка»).
+- `home.new.summary` — One-line summary under the form; "s" is seconds; {size} is e.g. 1920×1080 or a dash.
+- `home.start.format.landscape` — Video orientation in the format menu, after the ratio (16:9).
+- `home.start.format.portrait` — Video orientation in the format menu, after the ratio (9:16, 4:5).
+- `home.start.format.square` — Video orientation in the format menu, after the ratio (1:1).
+- `home.start.format.item` — Format menu item: {ratio} 16:9, {name} orientation, {size} 1920×1080.
+- `home.start.aspect.tip` — Tooltip of the format chip of the start composer.
+- `home.start.foot.label` — Followed by the folder path and a Change… link.
+- `home.start.files` — Files added to the start composer and their total size.
+- `home.start.creating` — Busy label on the Start button.
+- `home.composer.agent.editor.name` — Name of a specialist agent (a role).
+- `home.composer.agent.editor.mono` — One- or two-letter monogram of the agent, shown in a small badge.
+- `home.composer.agent.vision.name` — Name of a specialist agent (a role).
+- `home.composer.agent.vision.mono` — One- or two-letter monogram of the agent, shown in a small badge.
+- `home.composer.agent.motion.name` — Name of a specialist agent (a role).
+- `home.composer.agent.motion.mono` — One- or two-letter monogram of the agent, shown in a small badge.
+- `home.composer.agent.research.name` — Name of a specialist agent (a role).
+- `home.composer.agent.research.mono` — One- or two-letter monogram of the agent, shown in a small badge.
+- `home.composer.agent.audio.name` — Name of a specialist agent (a role).
+- `home.composer.agent.audio.mono` — One- or two-letter monogram of the agent, shown in a small badge.
+- `home.composer.lead.name` — The lead agent of the new project's chat (the Director).
+- `home.composer.lead.mono` — Monogram of the lead agent.
+- `home.composer.agent.switchAria` — Accessible name of the on/off switch of an agent.
+- `home.composer.agents.chip` — Chip showing how many agents are enabled.
+- `home.composer.effort.minimal` — Thinking effort level.
+- `home.composer.effort.low` — Thinking effort level.
+- `home.composer.effort.medium` — Thinking effort level.
+- `home.composer.effort.high` — Thinking effort level.
+- `home.composer.effort.xhigh` — Thinking effort level above High.
+- `home.composer.effort.max` — Thinking effort level.
+- `home.composer.effort.default` — Thinking effort: the model's own default.
+- `home.composer.effort.short.minimal` — Short label of a button in a narrow row.
+- `home.composer.effort.short.medium` — Short label of a button in a narrow row.
+- `home.composer.effort.short.xhigh` — Short label of a button in a narrow row.
+- `home.composer.thinkingEffort` — How long the model reasons before answering.
+- `home.composer.file.sr` — Screen-reader text after a file name; {detail} is size and duration.
+- `home.composer.inheritFrom` — Option of a model list: use the lead agent's model.
+- `home.composer.kind.video` — Kind of an attached file (screen-reader text).
+- `home.composer.mode.edit` — Mode of the new project's chat: the agents edit the timeline.
+- `home.composer.mode.ask` — Mode of the new project's chat: the agents only answer.
+- `home.composer.model.chip` — Chip label: model short name and thinking effort.
+- `home.composer.model.tipError` — The agent runtime is the local process the agents run in.
+- `home.composer.modelHelp` — <link> is a button that opens the agent defaults in Settings.
+- `home.composer.send.label` — Button that creates the project; a Return key hint follows.
+- `home.composer.send.tipReady` — {key} is the key name (Enter).
+- `home.composer.settings.help` — Refers to the model option "Inherit from {lead}" and the effort button "Default".
+- `home.composer.unavailable` — Used as the error detail when the agent runtime gives no reason.
+
+## home-settings
+
+- `settings.window.documentTitle` — Title of the Settings window (the browser title).
+- `settings.window.close` — Accessible name of the red close button in the Settings title bar.
+- `settings.nav.label` — Accessible name of the section list on the left of the Settings window.
+- `settings.nav.group.app` — Heading of the first group in the Settings section list (General, Appearance).
+- `settings.nav.group.ai` — Heading of the second group in the Settings section list (Agents, Models & Providers, Jev).
+- `settings.nav.group.workflow` — Heading of the third group in the Settings section list (Asset Search, Execution).
+- `settings.nav.needAttention` — Accessible name of the badge on Models & Providers: how many providers have a problem.
+- `settings.section.general` — Settings section name (nav item, window title and page heading).
+- `settings.section.jev` — Product name: stays Jev in every language.
+- `settings.section.execution` — Settings section about how hard the agents work (execution quality, autonomy).
+- `settings.agent.director.name` — Name of an agent role.
+- `settings.agent.director.mono` — Monogram (one or two letters) in the round badge next to the agent name: the initials of the name.
+- `settings.agent.editor.name` — Name of an agent role.
+- `settings.agent.editor.mono` — Monogram (one or two letters) in the round badge next to the agent name: the initials of the name.
+- `settings.agent.vision.name` — Name of an agent role.
+- `settings.agent.vision.mono` — Monogram (one or two letters) in the round badge next to the agent name: the initials of the name.
+- `settings.agent.motion.name` — Name of an agent role.
+- `settings.agent.motion.mono` — Monogram (one or two letters) in the round badge next to the agent name: the initials of the name.
+- `settings.agent.research.name` — Name of an agent role.
+- `settings.agent.research.mono` — Monogram (one or two letters) in the round badge next to the agent name: the initials of the name.
+- `settings.agent.audio.name` — Name of an agent role.
+- `settings.agent.audio.mono` — Monogram (one or two letters) in the round badge next to the agent name: the initials of the name.
+- `settings.stepper.fewer` — Accessible name of the minus button of a number stepper.
+- `settings.stepper.more` — Accessible name of the plus button of a number stepper.
+- `settings.failure.withReason` — A failure line: what failed, then the reason the server gave.
+- `settings.failure.agentRuntime` — The background process that runs the AI agents did not answer.
+- `settings.provider.fix` — Link next to a provider warning; it jumps to that provider in Models & Providers.
+- `settings.general.format.custom` — Option for a project size that is not in the list; the numbers are width and height in pixels.
+- `settings.general.location` — The folder new projects are created in.
+- `settings.general.openIn` — Which workspace (Media, Story or Edit) a new project opens in.
+- `settings.general.openIn.story` — Product mode name: stays Story.
+- `settings.general.openIn.edit` — Workspace name (the timeline editor).
+- `settings.general.format` — Video size and aspect ratio of new projects.
+- `settings.general.onLaunch` — What the app does when it starts.
+- `settings.general.onLaunch.projects` — “Projects” is the home page listing all projects.
+- `settings.agents.effort.default` — Thinking effort: the model’s own default.
+- `settings.agents.effort.off` — Thinking effort: thinking switched off.
+- `settings.agents.effort.medium` — Abbreviation of Medium (a short segmented button).
+- `settings.agents.effort.minimal` — Abbreviation of Minimal (a short segmented button).
+- `settings.agents.effort.xhigh` — Abbreviation of Extra high (a short segmented button).
+- `settings.agents.model.inherit` — Model choice for a specialist: use the Director’s model.
+- `settings.agents.model.runtimeDefault` — Model choice for the Director: the model the agent runtime picks.
+- `settings.agents.col.agent` — Table column heading.
+- `settings.agents.col.model` — Table column heading.
+- `settings.agents.col.effort` — Table column heading: how long the model reasons before answering.
+- `settings.agents.col.on` — Table column heading: whether the agent is on by default (switch).
+- `settings.key.foot` — OMP is the agent toolkit Adbibe Video Editor can reuse logins from; it is a name, not translated. “System keychain or credential store” covers the macOS Keychain on Mac and Windows Credential Manager on Windows; keys are never stored in either (they live in Adbibe Video Editor’ own files).
+- `settings.providers.synced.date` — {date} is a short date such as “Oct 1”.
+- `settings.providers.key.replace` — Placeholder of the key field when a key is already stored.
+- `settings.providers.connect` — Button next to the API key field.
+- `settings.providers.disconnect` — Removes the API key Adbibe Video Editor stores for the provider.
+- `settings.providers.models.notUsed` — Shown next to a model that no agent uses.
+- `settings.providers.ompSigninFoot` — “Refresh” is the button labelled settings.providers.refresh.
+- `settings.providers.sub.connected` — {via} is one of the settings.providers.via.\* phrases (how the provider is connected).
+- `settings.providers.sub.connectedUnchecked` — Same as settings.providers.sub.connected, for a provider whose credential has not been verified live.
+- `settings.providers.setUp` — Button on a provider row (verb).
+- `settings.providers.refresh` — Button that re-reads the provider list.
+- `settings.signin.flow.browser` — Sign-in method: through the browser.
+- `settings.signin.flow.device` — Sign-in method: type a code on the provider’s page.
+- `settings.signin.flow.paste` — Sign-in method: paste a code back into the app.
+- `settings.signin.footPort` — “Device code” is the label settings.signin.flow.device.
+- `settings.signin.prompt.optional` — {message} is a question or instruction written by the provider.
+- `settings.jev.model.unavailableItem` — {model} is a model id the provider no longer lists.
+- `settings.jev.providerFallback` — Lower-case noun used in place of a provider name that is not known: “Use the provider connection”.
+- `settings.jev.test.replied` — {seconds} is a number of seconds with one decimal.
+- `settings.jev.test.button` — Button (verb) that runs a live test.
+- `settings.jev.group.check` — Group heading (noun): a live test of Jev’s settings.
+- `settings.assets.custom` — Badge on a source the user added.
+- `settings.assets.key.badge` — Quiet badge beside a built-in source that is switched on but has no API key yet, so it is not searched.
+- `settings.assets.key.needs` — Note under a source that works only with the user's own free API key; a link "Get a key" follows it.
+- `settings.assets.key.get` — Link to the page where the user signs up for a free API key.
+- `settings.assets.key.replace` — Button next to "Key saved": swap the saved API key for a new one.
+- `settings.assets.key.replaceAria` — Accessible name of the Replace button; {name} is the source.
+- `settings.assets.key.removeAria` — Accessible name of the button that forgets the saved key; {name} is the source.
+- `settings.execution.field.qaFramesPerMinute.hint` — {min}–{max} is the allowed range of the number.
+- `settings.execution.passes.many` — {passes} is 2 or more; {corrections} is one less.
+- `settings.execution.summary.vision` — Fragment of a summary line; keep the <b> tags.
+- `settings.execution.summary.critique` — Fragment of a summary line; keep the <b> tags.
+- `settings.execution.summary.research` — Fragment of a summary line; keep the <b> tags.
+- `settings.execution.summary.thinking` — Fragment of a summary line; {policy} is Economy, As configured or Thorough.
+- `settings.execution.customize` — Link that switches the budget to Custom so every field can be edited.
+- `settings.execution.passes` — How many times the agent renders its work and checks the result.
+- `onboarding.step.done` — Read by screen readers after a completed step name.
+- `onboarding.step.welcome` — Name of the first setup step.
+- `onboarding.step.appearance` — Name of the setup step that picks the app language and the light/dark theme.
+- `onboarding.step.model` — Name of the setup step that connects an AI model.
+- `onboarding.step.system` — Name of the setup step that checks Chrome and FFmpeg.
+- `onboarding.models.connected` — {names} is a list of provider names; keep the <names> tags around it.
+- `onboarding.models.connected.hint` — {count} is how many providers are connected: “its models” for one, “their models” for several.
+- `onboarding.system.phase.downloadingOf` — {downloaded} and {total} are file sizes such as “12.3 MB”.
+- `onboarding.system.chromeAt` — Keep the <path> tags around {path}.
+- `onboarding.system.missing` — Status of a required tool that was not found.
+- `onboarding.system.brewRuns` — Keep the <code> tags around {command}.
+- `onboarding.system.runIt` — “it” is the command shown above the sentence; “Check again” is the button onboarding.system.checkAgain.
+- `onboarding.system.runItNoBrew` — Keep the <action> tags (a button that opens the Homebrew site).
+- `onboarding.project.location.hint` — “Settings → General” names the Settings window and its section settings.section.general.
+- `onboarding.project.review` — Link next to a ready setup item (verb): go back to that step.
+- `onboarding.project.setUp` — Link next to a setup item that is not ready (verb): go to that step.
+- `onboarding.project.foot` — “Help → Welcome to Adbibe Video Editor” is a menu path; the Russian must match the translated menu (Rust menu strings).
+- `settings.general.updates.idle` — Label of the Updates row before any check; the button on its right is settings.general.updates.check.
+- `settings.general.updates.downloaded` — Update downloaded and verified but not installed (the user declined restarting a busy project); {version} is the new version. The button is settings.general.updates.restart.
+- `settings.general.updates.available` — {version} is the new version, e.g. “0.1.1”.
+- `settings.general.updates.released` — Small line under the available version; {date} is a localized date (e.g. “2 Oct 2026”).
+- `settings.general.updates.notes.aria` — Accessible name of the scrollable release-notes text (plain text from the release).
+- `settings.general.updates.install` — Primary button: downloads, installs and restarts Adbibe Video Editor. Same wording as dialog.update.install.
+- `settings.general.updates.downloading` — {downloaded} and {total} are file sizes such as “12.3 MB”.
+- `settings.general.updates.downloadingUnknown` — Used when the server did not send the total size.
+- `settings.general.updates.busy` — Inline confirmation when the open project is still rendering or running an agent turn (a “turn” is one agent run in the project chat); buttons: settings.general.updates.busy.restart and common.cancel.
+- `settings.general.updates.requestFailed` — Shown when the local updater service cannot be reached at all; {message} is the system's text.
+- `home.update.settingsTip` — Tooltip and accessible name of the Settings toolbar button while an update is available; {version} is the new version.
+- `home.update.pillAvailable` — Label of the pill button in the Projects toolbar while an update waits; {version} is the new version, e.g. “0.5.0”. Clicking it opens Settings → General.
+- `home.update.pillDownloading` — Same pill while the update downloads; {percent} is a whole number, 0–100.
+- `home.update.pillDownloadingUnknown` — Same pill while the update downloads and the total size is not known (no percentage).
+- `home.update.pillReady` — Same pill once the update is downloaded and waits for the user to restart Adbibe Video Editor. Same wording as settings.general.updates.restart.
+- `home.update.pillTip` — Tooltip of the pill; {label} is the pill’s own text (one of the pill keys above), “Settings” is the window opened by the toolbar’s gear button.
+
+## studio-editor-a
+
+- `inspector.layout.x` — Horizontal position of the element, in pixels.
+- `inspector.layout.y` — Vertical position of the element, in pixels.
+- `inspector.layout.width` — Width (single-letter field label).
+- `inspector.layout.height` — Height (single-letter field label).
+- `inspector.layout.rotation` — Rotation (single-letter field label).
+- `inspector.layout.stacking` — Heading above the z-index field: which element draws on top of which.
+- `inspector.empty.multi.hint` — {key} is the Shift modifier symbol.
+- `inspector.empty.multi.selection` — Section heading listing the selected elements.
+- `inspector.composition.aspect` — Short label for aspect ratio (width:height).
+- `inspector.composition.clipsValue` — Reads like "12 on 3 tracks": clip count, then the number of tracks they sit on.
+- `inspector.composition.path` — {path} is the composition file path.
+- `inspector.footer.stopRecordingHint` — {seconds} is the elapsed recording time, one decimal place.
+- `inspector.footer.stopRecording` — {seconds} is the elapsed recording time, one decimal place.
+- `inspector.footer.record` — Arms recording of a motion path: the user then presses on the canvas and drags the element while the video plays; the drawn path becomes animation keyframes.
+- `inspector.group.styleSummary` — Collapsed summary of the Style section: the fill state, then the opacity.
+- `inspector.group.grade` — Inspector section for color grading.
+- `inspector.group.effects` — Inspector section of visual (shader) effects on media.
+- `inspector.group.effectsActive` — Collapsed summary of the Effects section: how many effects are switched on.
+- `inspector.group.effectsNone` — Collapsed summary: no effects are on.
+- `inspector.group.timing` — Inspector section holding the start, end and duration of an audio clip.
+- `inspector.group.motion` — Inspector section for animation (GSAP tweens) of an element.
+- `inspector.group.motionSummary` — Collapsed summary of the Motion section: how many animations the element has.
+- `inspector.audioFx.summary.inGroup` — Collapsed Audio FX summary of a clip that belongs to an audio group; {label} is the group name.
+- `inspector.audioFx.summary.unreadable` — Collapsed Audio FX summary when the effect chain stored in the project can't be parsed.
+- `inspector.audioFx.summary.effectsAndCarve` — "carve" is the voiceover carve module (dips this track where a voice sits).
+- `inspector.audioFx.summary.carve` — The voiceover carve module (dips this track where a voice sits).
+- `inspector.carve.title` — Audio module that analyses a voice track and dips this (music) track at the frequencies where the voice sits.
+- `inspector.carve.summary.analysed` — Reads like "6 bands + level + 2 voices". "band" is a frequency band of the EQ cuts; "level" is the level (gain) stage that lowers the bed under the voice; "voices" is the number of voice tracks it listens to and only appears when more than one.
+- `inspector.carve.listenTo` — Label of the voice track(s) the carve listens to.
+- `inspector.carve.pickVoices` — "bed" is the background (music) track the carve is applied to.
+- `inspector.carve.analysed` — Heading of the list of effects the analysis produced.
+- `inspector.fx.group.filters` — Group heading in the add-effect menu.
+- `inspector.fx.group.dynamics` — Group heading in the add-effect menu (compressors, limiters…).
+- `inspector.fx.group.nonlinear` — Group heading in the add-effect menu (distortion, saturation…).
+- `inspector.fx.group.time` — Group heading in the add-effect menu (delay, reverb…).
+- `inspector.fx.add.tone` — Group heading in the add-effect menu; Tone is the 3-band equalizer module.
+- `inspector.fx.add.loudness` — Right-aligned tag under an item name: what kind of processing the item does.
+- `inspector.fx.add.threeBand` — Right-aligned tag: the equalizer has three frequency bands.
+- `inspector.fx.automation.lane` — Tooltip of the button that turns a parameter into an automation envelope drawn on the timeline.
+- `inspector.fx.automation.remove` — {label} is the name of the effect parameter.
+- `inspector.fx.automation.add` — {label} is the name of the effect parameter.
+- `inspector.fx.eq.faderLabel` — Accessible name of an equalizer fader: band name and its gain in decibels, signed.
+- `inspector.fx.eq.title` — Name of the 3-band equalizer module.
+- `inspector.fx.eq.bandCount` — Tag on the equalizer card, e.g. "3-band".
+- `inspector.fx.eq.cut` — Left caption under the equalizer faders: lowering a band's level.
+- `inspector.fx.eq.boost` — Right caption under the equalizer faders: raising a band's level.
+- `inspector.fx.node.details` — Disclosure that reveals every raw parameter of an audio effect; the effect's technical name follows.
+- `inspector.fx.node.moveUp` — Moves an effect earlier in the audio chain.
+- `inspector.fx.node.moveDown` — Moves an effect later in the audio chain.
+- `inspector.fx.node.enable` — {label} is the effect name.
+- `inspector.fx.node.bypass` — Bypass = switch the effect off without removing it. {label} is the effect name.
+- `inspector.fx.node.bypassShort` — Switch the effect off without removing it.
+- `inspector.fx.node.remove` — {label} is the effect name.
+- `inspector.fx.preset.family.voice` — Shelf heading of audio presets for speech.
+- `inspector.fx.preset.family.repair` — Shelf heading of audio presets that repair problems in a recording.
+- `inspector.fx.preset.family.character` — Shelf heading of audio presets that give the sound a distinct character.
+- `inspector.fx.preset.family.space` — Shelf heading of audio presets that place the sound in a room or space.
+- `inspector.fx.preset.amount` — How much of an audio preset is applied (0–100%).
+- `inspector.fx.preset.show` — {label} is the preset name.
+- `inspector.fx.preset.hide` — {label} is the preset name.
+- `inspector.fx.preset.switchOff` — {label} is the preset name.
+- `inspector.fx.preset.switchOn` — {label} is the preset name.
+- `inspector.fx.preset.remove` — {label} is the preset name.
+- `inspector.fx.signal.thisTrack` — Text after "In" in the audio effect rack: the signal coming into the effect chain.
+- `inspector.fx.signal.toMix` — Text after "Out": where the effect chain output goes.
+- `inspector.fx.signal.nothingYet` — Text after "In" for an audio group that has no clips yet.
+- `inspector.fx.signal.together` — Text after "In" for an audio group: the clips it sums, e.g. "vo-1 and vo-2, together".
+- `inspector.fx.signal.listAnd` — {head} is a comma-separated list of clip ids.
+- `inspector.fx.signal.into` — Text after "Out" for a clip that belongs to an audio group; {label} is the group name.
+- `inspector.fx.rack.in` — Label at the start of the audio effect chain (signal in).
+- `inspector.fx.rack.out` — Label at the end of the audio effect chain (signal out).
+- `inspector.row.resetToDefault` — Tooltip of the small reset button on an inspector property that has been customized.
+- `inspector.slider.valueLabel` — Accessible name of the text field that opens when you click a slider's value; {label} is the slider name.
+- `inspector.mask.top` — Single-letter label of the top inset (T/R/B/L = top/right/bottom/left).
+- `inspector.mask.right` — Single-letter label of the right inset.
+- `inspector.mask.bottom` — Single-letter label of the bottom inset.
+- `inspector.mask.left` — Single-letter label of the left inset.
+- `inspector.layout.angle` — Rotation angle field in the flat Layout section.
+- `inspector.layout.flex.gap` — Flex gap between children.
+- `inspector.layout.flex.align` — Cross-axis alignment of flex children.
+- `inspector.layout.flex.justify` — Main-axis distribution of flex children.
+- `inspector.layout.flex.direction` — Flex direction (row / column).
+- `inspector.transform3d.rotZ` — Rotation around the Z axis (compact field label).
+- `inspector.transform3d.rotY` — Rotation around the Y axis (compact field label).
+- `inspector.transform3d.rotX` — Rotation around the X axis (compact field label).
+- `inspector.transform3d.z` — Depth (Z axis) position.
+- `inspector.overlays.add` — {title} is the overlay's name.
+- `inspector.overlays.hint` — "Motion track" is a timeline track name; keep it in sync with the timeline track label.
+- `inspector.grade.status.waitingRuntime` — Status of the color grading shader in the preview.
+- `inspector.grade.status.loadingLut` — LUT = color lookup table file.
+- `inspector.grade.hdrSource` — {label} is the dynamic range label, e.g. "HDR".
+- `inspector.preset.preview` — {label} is a color grading preset name.
+- `inspector.timing.inferredClassic` — Same text as inspector.timing.inferred but with a typographic apostrophe in the English source (legacy inspector).
+- `inspector.layout.flex.title` — CSS flexbox layout mode; keep the term.
+- `inspector.layout.flex.display` — CSS property and value, e.g. "display: flex"; not translated.
+- `inspector.style.radius` — Corner radius section.
+- `inspector.style.strokeStyle` — Stroke style (solid, dashed…).
+- `inspector.style.backdrop` — Label of the blur applied to what is behind the layer.
+- `inspector.style.overflow` — CSS overflow: what happens to content outside the box.
+- `inspector.style.blendMode` — Blend mode of the layer.
+- `inspector.text.weight` — Font weight (thin … black).
+- `inspector.text.line` — Line height field.
+- `inspector.text.track` — Letter spacing (tracking) field.
+- `inspector.text.align` — Text alignment field.
+- `inspector.text.case` — Text transform: uppercase / lowercase / capitalize.
+- `inspector.text.style` — Font style (normal / italic).
+- `inspector.text.remove` — Removes one text layer from the element.
+- `inspector.text.content` — Text content field.
+- `inspector.text.size` — Font size.
+- `inspector.text.layerFallback` — Name of an empty text layer; {n} is its 1-based position.
+- `inspector.text.upright` — Font style option: upright (not italic).
+- `inspector.text.caseStyle` — Row label for two option groups: text case, then upright/italic style.
+- `inspector.text.tracking` — Letter spacing.
+- `inspector.text.align.leftGlyph` — Single-letter glyph on the align-left button.
+- `inspector.text.align.centerGlyph` — Single-letter glyph on the align-center button.
+- `inspector.text.align.rightGlyph` — Single-letter glyph on the align-right button.
+- `inspector.text.align.justifyGlyph` — Single-letter glyph on the justify button.
+- `inspector.text.case.none` — Text case option: no transformation.
+- `inspector.font.source.current` — Badge on a font row in the font picker: where the font comes from.
+- `inspector.font.source.document` — Badge: the font is already used in the document.
+- `inspector.font.source.imported` — Badge: a font file imported into the project.
+- `inspector.font.source.local` — Badge: a font installed on this computer.
+- `inspector.font.source.system` — Badge: a standard system font.
+- `inspector.font.fontTag` — Small tag at the right of the font family button.
+- `inspector.font.label` — Row label of the font picker.
+- `inspector.font.import` — Button: import a font file.
+- `inspector.font.local` — Button: list fonts installed on this computer.
+- `inspector.fill.noAssets` — "Assets tab" is the project's materials panel; keep in sync with its tab name.
+- `inspector.fill.removeStop` — A gradient color stop; {n} is its 1-based position.
+- `inspector.fill.stopPosition` — Short label of a gradient stop's position field (percent).
+- `inspector.fill.stop` — Gradient color stop; {n} is its 1-based position.
+- `inspector.fill.stops` — Heading of the list of gradient color stops.
+- `inspector.fill.size` — Radial gradient size keyword (closest-side…).
+- `inspector.fill.shape` — Radial gradient shape (ellipse / circle).
+- `inspector.fill.reverse` — Reverses the order of the gradient stops.
+- `inspector.fill.repeat` — Repeating gradient checkbox.
+- `inspector.color.mixed` — Badge on a color field when the selected elements have different colors.
+- `inspector.color.pick` — Accessible name of a color swatch button; {label} is the lowercase field name.
+- `inspector.color.hex` — Hexadecimal color code field.
+- `inspector.color.alpha` — Alpha (opacity) slider of the color picker.
+- `inspector.color.hsbReadout` — Readout of the picked color: S = saturation, B = brightness, A = alpha, all in percent.
+- `inspector.color.title` — Small caption in the color picker header.
+- `inspector.curves.tab.master` — Color curve tab: the combined (all channels) curve.
+- `inspector.curves.tab.red` — Color curve tab: red channel.
+- `inspector.curves.tab.green` — Color curve tab: green channel.
+- `inspector.curves.tab.blue` — Color curve tab: blue channel.
+- `inspector.curves.tab.hueVsHue` — Color curve tab: hue versus hue.
+- `inspector.curves.tab.hueVsSaturation` — Color curve tab: hue versus saturation.
+- `inspector.curves.tab.hueVsLuma` — Color curve tab: hue versus luminance.
+- `inspector.curves.reset` — {name} is the curve tab name.
+- `inspector.curves.delete` — Deletes the selected curve point.
+- `inspector.curves.output` — Output value of the selected curve point.
+- `inspector.curves.input` — Input value of the selected curve point.
+- `inspector.wheels.shadows` — Color wheel for the dark tones.
+- `inspector.wheels.highlights` — Color wheel for the bright tones.
+- `inspector.wheels.amount` — How strongly the wheel's color tints the tones.
+- `inspector.wheels.levelLabel` — {label} is the wheel name (Shadows, Midtones, Highlights).
+- `inspector.wheels.valueText` — Screen-reader value of a color wheel.
+- `inspector.scopes.mode.waveform` — Video scope: luminance waveform.
+- `inspector.scopes.mode.parade` — Video scope: RGB parade.
+- `inspector.scopes.canvasLabel` — Accessible name of the scope drawing; {mode} is the scope type, {status} its state.
+- `inspector.scopes.title` — Video scopes (histogram, waveform…) shown while grading.
+- `inspector.scopes.status` — State of the video scopes.
+- `inspector.secondary.correction` — Heading of the correction sliders for a secondary color selection.
+- `inspector.secondary.softness` — Softness of the saturation/luma qualifier edge.
+- `inspector.secondary.qualifier` — Heading of the sliders that define which colors a secondary correction selects (hue/saturation/luma key).
+- `inspector.secondary.matte` — Black-and-white preview of which pixels the color selection picks.
+- `inspector.secondary.luma` — Luminance.
+- `inspector.secondary.tint` — Green–magenta tint.
+- `inspector.grade.adjust.tint` — Green–magenta tint.
+- `inspector.grade.adjust.vibrance` — Boosts muted colors more than already saturated ones.
+- `inspector.grade.detail.vignetteMidpoint` — Vignette midpoint.
+- `inspector.grade.detail.vignetteRoundness` — Vignette roundness.
+- `inspector.grade.detail.vignetteFeather` — Vignette edge softness.
+- `inspector.grade.detail.grain` — Film grain.
+- `inspector.grade.detail.grainRoughness` — Film grain roughness.
+- `inspector.grade.sliderSettings` — {label} is the slider name (Vignette or Grain).
+- `inspector.grade.finishing` — Section of color grading sliders: vignette and grain.
+- `inspector.grade.adjust` — Section of basic color adjustment sliders.
+- `inspector.grade.copyTo` — Label of the scope selector for copying the grade to other media.
+- `inspector.grade.finish` — Sub-group of color grading: vignette and grain.
+- `inspector.grade.secondary` — Sub-group: secondary color correction (corrects a selected range of colors).
+- `inspector.grade.primary` — Sub-group: primary (global) color adjustments.
+- `inspector.grade.amount` — Strength of the selected look (0–100%).
+- `inspector.grade.looks` — Sub-group of color grading presets (looks).
+- `inspector.grade.looksMeta` — Collapsed summary: look name · strength.
+- `inspector.effects.group.essentials` — Family tab of effects: common optical effects.
+- `inspector.effects.group.art` — Family tab of artistic rendering effects.
+- `inspector.effects.effect.bloom` — Glow around bright areas.
+- `inspector.effects.effect.chromaBleed` — Smears color like low-bandwidth video.
+- `inspector.effects.effect.kuwahara` — Painterly smoothing filter (Kuwahara filter).
+- `inspector.effects.control.tapeTracking` — Tape tracking error amount.
+- `inspector.effects.paletteTitle` — Tooltip of a palette preset: palette group name, then palette name.
+- `inspector.effects.reset` — {label} is an effect name.
+- `inspector.effects.remove` — {label} is an effect name.
+- `inspector.effects.mix` — Strength slider of an effect that has no specific name for it.
+- `inspector.grade.previewEffect` — {label} is an effect name.
+- `inspector.style.blend` — Blend mode row label.
+- `inspector.style.colorLabel` — Fill color row label.
+- `inspector.media.fade` — Audio fade length at the start (in) or end (out) of the clip.
+- `inspector.media.mediaStart` — Point in the source file where playback of this clip begins.
+- `inspector.media.position` — Object position inside its box.
+- `inspector.media.fit` — How the image/video fits its box (contain, cover…).
+- `inspector.media.removeBg` — BG = background.
+- `inspector.media.bgPlate` — BG plate = a clean background image rendered without the subject.
+- `inspector.media.transparent` — {format} is WebM (video) or PNG (image).
+- `inspector.media.applied` — {path} is the output file path.
+- `inspector.media.plateHint` — Describes the BG plate option: a copy of the background with the subject cut out.
+- `inspector.media.cutout` — Background-removal block title.
+
+## studio-editor-b
+
+- `editor.animation.method.set` — Tween method label: set values instantly (GSAP set).
+- `editor.animation.method.from` — Tween method: the element animates in from the shown values to its normal state.
+- `editor.animation.prop.rotation` — Animated property label (noun-like: the rotation angle).
+- `editor.animation.prop.visibility` — Animated property label (CSS visibility).
+- `editor.animation.prop.borderRadius` — Animated property label: corner radius.
+- `editor.animation.prop.letterSpacing` — Letter spacing of text.
+- `editor.animation.propTooltip.transformOrigin` — center center / 50% 50% are CSS values and stay as written.
+- `editor.animation.summary.propTo` — Part of the animation description: a property (lower-case label) animated to a value, e.g. “opacity to 100%”.
+- `editor.animation.summary.propFrom` — Part of the animation description: a start-state property and its value, e.g. “opacity 0%”.
+- `editor.animation.summary.set` — Plain-language description of a tween (also copied to the clipboard). {target} is a CSS selector.
+- `editor.animation.card.position` — Badge on a compact row for a position-only animation (x/y).
+- `editor.animation.card.seconds` — A time in seconds.
+- `editor.animation.card.timeRange` — Start and end time of an effect, e.g. “0s – 2s”.
+- `editor.animation.card.length` — Duration of an effect.
+- `editor.animation.card.speed` — Label of the easing selector.
+- `editor.animation.card.from` — Heading above the start-state properties.
+- `editor.animation.card.to` — Heading above the end-state properties.
+- `editor.animation.card.removeFromProp` — {label} is an animated property name (e.g. Opacity).
+- `editor.animation.preset.blur` — Filter preset chip (CSS blur).
+- `editor.animation.preset.bright` — Filter preset chip (CSS brightness boost).
+- `editor.animation.preset.gray` — Filter preset chip (CSS grayscale).
+- `editor.animation.preset.circle` — Clip-path preset chip.
+- `editor.animation.preset.inset` — Clip-path preset chip: a rectangle inset from the edges.
+- `editor.computedTween.source` — “Code” is the name of the Studio tab with the source editor.
+- `editor.computedTween.generatedByFn` — {source} is a function call such as makeCards().
+- `editor.arcPath.curviness` — Slider label: how strongly the motion path bends.
+- `editor.blockParams.colorAria` — {label} is the name of a block parameter.
+- `editor.borderRadius.all` — Field label: one radius for all four corners.
+- `editor.borderRadius.topLeft` — Corner radius field: top-left. Short label in a narrow field.
+- `editor.borderRadius.topRight` — Corner radius field: top-right. Short label in a narrow field.
+- `editor.borderRadius.bottomLeft` — Corner radius field: bottom-left. Short label in a narrow field.
+- `editor.borderRadius.bottomRight` — Corner radius field: bottom-right. Short label in a narrow field.
+- `editor.contextMenu.bringToFront` — Canvas context menu: z-order of the selected element.
+- `editor.crop.title` — Tooltip on a crop edge handle (verb).
+- `editor.ease.preset.linear` — Easing preset names (acceleration curves). Shown under a small curve glyph in a narrow 4-column grid; keep short.
+- `editor.ease.preset.quadIn` — Quadratic (power 2) ease-in.
+- `editor.ease.preset.cubicIn` — Cubic (power 3) ease-in.
+- `editor.ease.preset.easeInBack` — Ease with a small backwards move before it starts.
+- `editor.ease.preset.easeOutBack` — Ease that overshoots the target and settles back.
+- `editor.ease.preset.hold` — Ease that keeps the start value until the end (a step).
+- `editor.ease.preset.gentle` — Spring presets.
+- `editor.ease.mode.curve` — Ease editor mode: a cubic-bezier curve.
+- `editor.ease.presetsMenu` — {mode} is one of Curve / Spring / Wiggle.
+- `editor.ease.modeSelected` — Screen-reader announcement.
+- `editor.ease.presetOnly` — The quoted names refer to the three mode buttons (editor.ease.mode.\*).
+- `editor.ease.pointValue` — Screen-reader value of a bezier control point.
+- `editor.ease.validBezier` — Screen-reader status when the typed bezier values are valid.
+- `editor.ease.bounce` — Label of the spring bounce field.
+- `editor.ease.count` — Label of the wiggle count field (number of oscillations).
+- `editor.animation.multipleTimelines` — “GSAP timeline” is the animation library’s timeline object in the composition code, not the Studio timeline.
+- `editor.animation.unsupportedPattern` — Code samples inside the message stay untranslated.
+- `editor.textToolbar.boldGlyph` — The single letter on the Bold button.
+- `editor.textToolbar.italicGlyph` — The single letter on the Italic button.
+- `editor.textToolbar.underlineGlyph` — The single letter on the Underline button.
+- `editor.keyframe.previousProperty` — {property} is the animated property name, e.g. x or opacity.
+- `editor.keyframe.segment` — Keyframe segment between two percentages of the animation, e.g. “0% → 50%”.
+- `editor.keyframe.customEase` — Easing label for a custom curve.
+- `editor.textField.content` — Label of the text field when an element holds a single text.
+- `editor.motionPath.moveKeyframe` — Undo/redo history label.
+- `editor.motionPath.moveWaypoint` — Undo/redo history label. A waypoint is a point on the motion path.
+- `editor.offCanvas.select` — {key} is an internal element identifier.
+- `editor.fx.popover` — Dialog label of the audio-effects popover on the timeline.
+- `editor.fx.openRack` — “Rack” = the audio effects rack panel.
+- `editor.cube.aria` — Screen-reader description of the 3D rotation cube. Key names (Shift, Alt) stay as on the keyboard.
+- `editor.colorGrading.waitingRuntime` — Color-grading status line: the preview runtime has not reported yet.
+- `editor.fx.groupWithCount` — An audio group name followed by its number of tracks.
+
+## studio-chat
+
+- `chat.effort.off` — Thinking effort level of a model; shown as a choice and inside `Sonnet · High` lines.
+- `chat.effort.xhigh` — Thinking effort level between High and Max.
+- `chat.run.status.aborted` — Agent run stopped by the user or the app.
+- `chat.plan.status.running` — Status of a plan step that is being worked on right now.
+- `chat.agent.main` — What the chat calls the Director, the lead agent of the conversation (Director is its role).
+- `chat.agent.name.vision` — Name of the agent that looks at frames; kept as the product name in English.
+- `chat.agent.name.motion` — Agent for titles, overlays and animation (a motion graphics designer).
+- `chat.agent.name.research` — Agent that searches for assets, facts and references.
+- `chat.quality.preset.custom` — Execution-quality preset with hand-set numbers.
+- `chat.quality.field.qaPasses` — Number of render-check passes per turn. QA = quality assurance of the rendered video.
+- `chat.quality.field.critiqueRounds` — Rounds in which the Vision agent critiques the render and may request more frames.
+- `chat.quality.summary.vision` — Part of a one-line budget summary; Vision is the agent name.
+- `chat.qa.status.running` — Status of the automatic render check while it is in progress.
+- `chat.qa.status.issuesRemain` — Render check finished and some issues are still open.
+- `chat.qa.kind.frozenFrames` — The picture stops moving while it should play.
+- `chat.qa.kind.awkwardCut` — A cut that lands badly (e.g. mid-word or mid-motion).
+- `chat.qa.kind.layoutOverlap` — Elements of the composition overlap each other.
+- `chat.qa.kind.incorrectBroll` — A B-roll clip that does not match what is said.
+- `chat.qa.issueStatus.new` — Status of a render-check issue compared to the previous pass: found for the first time.
+- `chat.qa.issueStatus.persisting` — Issue still present after the previous pass.
+- `chat.qa.checkStatus.ran` — Lowercase status after a check name, e.g. `Audio check ran`; the check name is a feminine noun in Russian.
+- `chat.qa.count.issues` — Count of unresolved render-check issues.
+- `chat.qa.count.new` — Count of issues found for the first time in this pass.
+- `chat.work.state.running` — Lowercase state of a Working-list row, read aloud by screen readers after the step name.
+- `chat.activity.progressLabel` — Accessible label of a progress bar: what is being done and how far.
+- `chat.effort.short.off` — Very short forms of the thinking effort levels for a narrow segmented control (about 5 letters).
+- `chat.effort.field` — How much the model reasons before answering (the `thinking` setting); levels: Off, Minimal, Low, Medium, High, Extra high, Max.
+- `chat.model.fieldLabel` — Accessible label of a model button: who it is for, then the chosen model.
+- `chat.field.model` — Label of a model selector field.
+- `chat.agents.chip` — Label of the composer chip: how many agents work in this chat (Main plus enabled specialists).
+- `chat.agents.settingsTooltip` — Tooltip of the gear button on an agent row.
+- `chat.agents.toggle` — Accessible label of the on/off switch of an agent.
+- `chat.agents.modelName` — Accessible name of the model field for an agent.
+- `chat.agentConfig.use` — Label of a field with two choices: Default (follow the global setting) or Custom for this chat.
+- `chat.agentConfig.hintDefault` — `Settings → Agents` is the path to the Agents section of the Settings dialog.
+- `chat.allowedModels.field` — Field listing extra AI models that the Director agent is allowed to route a specialist's task to.
+- `chat.field.thinking` — Field label for how much a model reasons (thinking effort), as in extended thinking of AI models.
+- `chat.field.thinkingGroup` — Accessible label of the thinking-effort choice group for an agent.
+- `chat.allowedModels.listLabel` — {name} is the name of a specialist agent (Editor, Motion, …).
+- `chat.crumbs.label` — Breadcrumb navigation between the main conversation and the work of individual agents (a thread = one agent's part of the chat).
+- `chat.duration.minutes` — How long a run or a thought took; `{seconds}` is already zero-padded to two digits (05).
+- `chat.run.routed` — Main is the lead agent of the chat (the Director); it chose the model for this sub-task.
+- `chat.run.via` — Who started this run when it was not the lead agent (e.g. a specialist that called Jev).
+- `chat.run.thinking` — Thinking effort level used for a run, e.g. `High thinking`.
+- `chat.status.idle` — Status of a chat in which nothing is running right now.
+- `chat.view.working` — Announced to screen readers; the four `chat.view.*` status sentences describe the state of the agent run.
+- `chat.composer.placeholder.steer` — While the agent is running, text sent from here redirects the running task.
+- `chat.composer.steer` — Button label: send a message that redirects the task the agent is currently doing.
+- `chat.composer.threadHint` — {viewing} and {target} are agent names; messages always go to the lead agent (Main).
+- `chat.composer.stop` — Button that stops the running agent task.
+- `chat.composer.sendTitle` — Tooltip of the send button; {key} is the key name Enter.
+- `chat.composer.blockedNamed` — Another chat in the same project holds the agent; {title} is that chat's title.
+- `chat.delegation.waiting` — Lowercase step text of a delegated task that has not started yet; shown after the agent name: `Editor — waiting to start`.
+- `chat.delegation.open` — {state} is a lowercase state word (in progress / done / failed / stopped / waiting).
+- `chat.quality.passesOff` — Choice for the number of render checks: zero, i.e. render QA is switched off.
+- `chat.quality.rangeHint` — {hint} is a sentence; {min}–{max} is the allowed range of the number field.
+- `chat.quality.customDialog.startFrom` — Followed by buttons with the preset names Fast / Balanced / Best: copies a preset's numbers into the editor.
+- `chat.quality.blurb.custom` — Short description beside the `Custom` execution-quality option: the numbers are set by the user.
+- `chat.history.title` — Heading of the list of the project's saved chats; a count of chats follows it.
+- `chat.empty.suggestion.pacing` — Starting prompt suggestions shown in an empty chat; clicking one puts this exact text into the message box, so write it as the user's request to the agent (imperative).
+- `chat.markdown.showTimecode` — A timecode in the agent's reply that jumps the preview to that moment; {time} is the timecode text.
+- `chat.reference.upload` — Fallback name of an attached file that has no name, when it was uploaded by the user.
+- `chat.intent.ask` — Tag on a user message that was sent in Ask mode (the agent only answers questions).
+- `chat.message.steering` — Tag on a message that redirected an already running agent task.
+- `chat.message.you` — Author name of the user's own messages.
+- `chat.work.working` — Heading of the list of what the agent is doing right now (shown while it streams).
+- `chat.work.activity` — Heading of the list of what the agent did, after it finished.
+- `chat.work.workingEllipsis` — Shown before the agent has produced anything; the agent speaks in the first person only loosely — a neutral wording is fine.
+- `chat.message.beforeQa` — Label over a reply the agent wrote before the render check ran.
+- `chat.mainModel.title` — Model of the Main (lead) agent for this chat.
+- `chat.models.reasoning` — Small badge on a model row: the model supports extended thinking (reasoning).
+- `chat.models.defaultBadge` — Small lowercase badge next to the shown model: it was not chosen explicitly, it is the default.
+- `chat.agent.monogram.director` — One- or two-letter tile that stands for an agent next to its name (first letters of the role name). Keep it to 1-2 capital letters.
+- `chat.intent.edit` — Chat mode: the agent edits the timeline (the default). Sibling modes: Plan (proposes a plan first) and Ask (answers only).
+- `chat.mode.title` — Title of the menu for choosing the chat mode (Plan / Edit / Ask).
+- `chat.turn.reverted` — Shown after the user reverted an agent turn (restored the project files the turn changed).
+- `chat.turn.undo` — Link after `Reverted`: cancels the revert and puts the turn's changes back.
+- `chat.turn.revert` — Button under an agent turn: restores the files that turn changed. `Turn` = one request-and-response cycle with the agent.
+- `chat.turn.filesChanged` — Shown after the Revert button; a short list of file names may follow.
+- `chat.conflict.revertKeep` — Reverts only the files the user did not edit afterwards.
+- `chat.qa.pass` — One pass = one cycle render → check → (correction) of the automatic render check.
+- `chat.qa.limitOff` — Follows the preset name: `Balanced · QA off`. QA = render quality check.
+- `chat.qa.limit` — Follows the preset name: `Balanced · up to 2 passes`.
+- `chat.qa.sourceDeterministic` — The source is a check name; `deterministic` = a rule-based check, not an AI model.
+- `chat.qa.owner` — Which agent should fix the issue; shown after an arrow.
+- `chat.qa.groupTitle` — Heading of a group of issues: status word and the number of issues in it.
+- `chat.qa.checkLine` — E.g. `Audio check skipped.`; {status} is a lowercase word that agrees with a feminine check name in Russian.
+- `chat.qa.showRange` — Tooltip of a time range link; {composition} is the composition file name.
+
+## studio-shell
+
+- `settings.studio.titleSr` — Visually hidden prefix of the dialog title for screen readers; {section} is the open section name.
+- `shell.askAgent.copyShortcut` — <shortcut/> is the keyboard shortcut (⌘↵ or Ctrl+↵).
+- `shell.colorGrading.applyLabel` — Name of the undo-history entry.
+- `shell.colorGrading.clearLabel` — Name of the undo-history entry.
+- `shell.dock.closeTab` — {title} is a panel name.
+- `shell.dock.panel.catalog` — Panel with the catalog of ready-made blocks.
+- `shell.dock.panel.code` — Panel with the source code editor and file tree.
+- `shell.dock.window` — Titlebar menu that opens or closes panels.
+- `shell.header.projects` — Button in the titlebar that goes back to the Projects screen.
+- `shell.history.redoActionTooltip` — {action} is the name of the edit that was undone, e.g. "Move layer".
+- `shell.history.undoActionTooltip` — {action} is the name of the last edit, e.g. "Move layer".
+- `shell.lint.agentMessage.checks` — First line of the chat message "Fix with Agent" sends; the findings follow as a list.
+- `shell.lint.agentMessage.console` — Same, for preview console errors.
+- `shell.lint.agentMessage.fix` — Label before a finding's suggested fix inside that chat message.
+- `shell.lint.fixWithAgent` — Button of the Checks dialog: sends the findings to the chat for the agent to fix.
+- `shell.lint.group.composition` — Heading of the group of checks that belong to no file.
+- `shell.lint.group.runtime` — Heading of the group of preview console errors.
+- `shell.lint.severity.error` — Badge on a finding.
+- `shell.lint.severity.warning` — Badge on a finding.
+- `shell.projectUnreachable.open` — Button; {project} is another project's name.
+- `shell.rightPanel.rendersTitle` — Tab title of the Renders panel with the number of jobs.
+- `shell.timelineToolbar.zoomFit` — Value of the timeline zoom slider when it fits the whole timeline to the width.
+- `shell.titlebar.panels` — Group of three toggles that show or hide the left panel, the timeline and the right panel.
+- `shell.titlebar.redoStep` — {step} is the name of the edit that was undone.
+- `shell.titlebar.saveFailed` — Tooltip of the save indicator; "story" is the Story graph (Story mode).
+- `shell.titlebar.undoStep` — {step} is the name of the last edit, e.g. "Move layer".
+- `sidebar.asset.copyFailed` — Badge on an asset row after copying its path failed.
+- `sidebar.asset.fontRowLabel` — Accessible name of a font file row; {name} is the file name.
+- `sidebar.asset.rowLabel` — Accessible name of an audio file row; {name} is the file name.
+- `sidebar.audioSubtype.audio` — Short tag on an audio file row: generic audio.
+- `sidebar.audioSubtype.bgm` — Short tag on an audio file row: background music.
+- `sidebar.audioSubtype.sfx` — Short tag on an audio file row: sound effect.
+- `sidebar.audioSubtype.voice` — Short tag on an audio file row: voice recording.
+- `sidebar.blocks.category.data` — Category of charts and data visualisations.
+- `sidebar.blocks.category.social` — Category of ready-made social-media overlays (lower thirds, handles).
+- `sidebar.blocks.durationSeconds` — Block length in seconds.
+- `sidebar.compositions.previewTitle` — Title of the small preview frame of a composition card.
+- `sidebar.compositions.root` — Small badge on the project's root composition card.
+- `sidebar.filter.audio` — Short label of a filter segment.
+- `sidebar.filter.fonts` — Short label of a filter segment.
+- `sidebar.filter.images` — Short label of a filter segment (images), must stay short.
+- `sidebar.filter.video` — Short label of a filter segment.
+- `sidebar.lint.findingsErrors` — Screen-reader text next to the number badge on the Checks button.
+- `sidebar.lint.findingsWarnings` — Screen-reader text next to the number badge on the Checks button.
+
+## studio-player
+
+- `media.empty.research` — Research is the name of the research agent role (Russian: Исследователь); <action> is a button inside the sentence.
+- `media.noMatch.query` — {collection} is a collection name such as All Media or Video.
+- `media.noMatch.filter` — {collection} is a collection name such as All Media or Video.
+- `media.list.label` — Accessible name of the media list.
+- `media.column.format` — Column header of the media list view.
+- `media.column.origin` — Column header of the media list view.
+- `media.column.used` — Column header of the media list view.
+- `media.kind.video` — Plural group name of a kind of media file.
+- `media.kind.image` — Plural group name of a kind of media file.
+- `media.kind.audio` — Plural group name of a kind of media file.
+- `media.kind.font` — Plural group name of a kind of media file.
+- `media.kindSingular.video` — One media file's kind, shown under its name.
+- `media.kindSingular.image` — One media file's kind, shown under its name.
+- `media.kindSingular.audio` — One media file's kind, shown under its name.
+- `media.kindSingular.font` — One media file's kind, shown under its name.
+- `media.status.offline` — A media file whose source file is missing from the project.
+- `media.collection.all` — Name of a Media library collection (a filter on the left).
+- `media.collection.imported` — Name of a Media library collection (a filter on the left).
+- `media.collection.research` — Name of a Media library collection (a filter on the left).
+- `media.collection.download` — Name of a Media library collection (a filter on the left).
+- `media.collection.unused` — Name of a Media library collection (a filter on the left).
+- `media.collection.analysis` — Name of a Media library collection (a filter on the left).
+- `media.nav.group.origin` — Heading of the collections grouped by where the file came from.
+- `media.analysis.stage.transcript` — Name of the analysis step currently running.
+- `media.analysis.stage.speakers` — Name of the analysis step currently running.
+- `media.analysis.stage.silence` — Name of the analysis step currently running.
+- `media.analysis.stage.shots` — Name of the analysis step currently running.
+- `media.analysis.stage.takes` — Name of the analysis step currently running.
+- `media.analysis.stage.segments` — Name of the analysis step currently running.
+- `media.analysis.title` — Heading of the analysis status card under the collections.
+- `media.panel.library` — Title of the left column of the Media workspace.
+- `media.panel.browserTabs` — Accessible name of the tab list above the media browser.
+- `media.match.transcript` — A search hit in a transcript; {text} is the spoken sentence.
+- `media.match.vision` — A search hit in Vision analysis; {detail} is a tag or finding.
+- `media.origin.imported` — Where a file came from, in the list view's Origin column and the Inspector.
+- `media.origin.research` — Origin column cell: the file was found by the Research agent.
+- `media.row.audio` — Resolution column cell of an audio file.
+- `media.row.used` — Used column cell: the file is used in the project.
+- `media.filter.any` — Option of the Analysis filter in the Media toolbar.
+- `media.filter.transcribed` — Option of the Analysis filter in the Media toolbar.
+- `media.filter.vision` — Option of the Analysis filter in the Media toolbar.
+- `media.filter.scenes` — Option of the Analysis filter in the Media toolbar.
+- `media.filter.needs` — Option of the Analysis filter in the Media toolbar.
+- `media.sort.kind` — Option of the Sort menu in the Media toolbar.
+- `media.sort.name` — Option of the Sort menu in the Media toolbar.
+- `media.sort.duration` — Option of the Sort menu in the Media toolbar.
+- `media.sort.size` — Option of the Sort menu in the Media toolbar.
+- `media.sort.nameGroup` — Section heading when the list is sorted by name.
+- `media.sort.durationGroup` — Section heading when the list is sorted by duration.
+- `media.sort.sizeGroup` — Section heading when the list is sorted by file size.
+- `media.toolbar.analysis` — Label of the filter button; the chosen option follows it.
+- `media.toolbar.sort` — Label of the sort button; the chosen option follows it.
+- `media.toolbar.shownOf` — Count of items shown out of all items, while a filter is active.
+- `media.toolbar.view` — Heading of a menu group.
+- `media.drop.timeline` — Heading of a drop zone group.
+- `media.drop.chapter` — Subtitle of a Story chapter drop zone that has no duration.
+- `media.drop.unconnected` — Drop zone and menu item: put the media in the Story Graph without attaching it to a chapter.
+- `media.license.clear` — Badge: the license status of a downloaded file.
+- `media.inspector.row.analysis` — Label of a row in the Library overview.
+- `media.inspector.row.external` — Label of a row: how many files came from outside (Research or downloads).
+- `media.inspector.section.source` — Inspector section for an imported file.
+- `media.inspector.row.origin` — Label of a row: where the file came from.
+- `media.inspector.row.location` — Label of a row: the file's path in the project.
+- `media.inspector.row.source` — Label of a row: the website or provider the file was found on.
+- `media.inspector.openOriginal` — Opens the web page the file was downloaded from.
+- `media.inspector.addToStoryMenu` — Accessible name of the menu.
+- `media.inspector.addToStory` — Button that opens a menu of chapters.
+- `media.inspector.takeKind.retake` — Kind of problem found among takes, in the Take Issues list.
+- `media.inspector.takeKind.false_start` — Kind of problem found among takes, in the Take Issues list.
+- `media.inspector.takeKind.restart_cue` — Kind of problem found among takes, in the Take Issues list.
+- `media.inspector.takeKind.stutter` — Kind of problem found among takes, in the Take Issues list.
+- `media.inspector.takeKind.filler` — Kind of problem found among takes, in the Take Issues list.
+- `media.inspector.takeKind.black` — Kind of problem found among takes, in the Take Issues list.
+- `media.inspector.takeKind.frozen` — Kind of problem found among takes, in the Take Issues list.
+- `media.inspector.row.audio` — Label of a row: whether the video has an audio track.
+- `media.inspector.row.size` — Label of a row: the file size.
+- `media.inspector.takeLine` — {kind} is the kind of take problem (bold), {action} what to do about it.
+- `media.inspector.fontSample` — Specimen text shown in a font's preview. Use a pangram of the target language that covers its alphabet.
+- `media.inspector.stage.transcript` — Name of an analysis step in the Inspector's Analysis section.
+- `media.inspector.stage.speakers` — Name of an analysis step in the Inspector's Analysis section.
+- `media.inspector.stage.silence` — Name of an analysis step in the Inspector's Analysis section.
+- `media.inspector.stage.takes` — Name of an analysis step in the Inspector's Analysis section.
+- `media.inspector.stage.vision` — Name of an analysis step in the Inspector's Analysis section.
+- `media.inspector.stage.shots` — Name of an analysis step in the Inspector's Analysis section.
+- `media.inspector.stageStatus.fresh` — Status of an analysis step.
+- `media.inspector.stageStatus.running` — Status of an analysis step.
+- `media.inspector.stageStatus.missing` — Status of an analysis step.
+- `media.inspector.stageStatus.stale` — Status of an analysis step.
+- `media.inspector.stageStatus.failed` — Status of an analysis step.
+- `media.inspector.stageStatus.unavailable` — Status of an analysis step.
+- `media.inspector.silence` — {seconds} is the total length of the pauses, in seconds with one decimal.
+- `media.inspector.shots` — A shot is a continuous take between two cuts, detected in the footage.
+- `media.removeBackground.title` — Dialog title.
+- `media.removeBackground.submit` — Button that starts the job.
+- `media.removeBackground.hide` — Closes the dialog while the job keeps running.
+- `media.removeBackground.plate` — The background with the subject removed, kept as its own video.
+- `media.client.requestFailed` — {status} is an HTTP status code.
+- `captions.field.mixed` — Placeholder of a numeric field when the selected caption words have different values.
+- `captions.panel.words` — Heading above the selected caption words.
+- `captions.panel.selectionHint` — {key} is the Shift key symbol.
+- `captions.animation.phase.entrance` — Phase of a caption animation: how the words appear.
+- `captions.animation.phase.highlight` — Phase of a caption animation: how the spoken word is emphasised.
+- `captions.animation.phase.exit` — Phase of a caption animation: how the words disappear.
+- `captions.animation.row.ease` — Easing curve of an animation.
+- `captions.animation.row.stagger` — Delay between the animation of consecutive words.
+- `captions.animation.applyAll` — Copies this animation to every caption group.
+- `captions.sync.overridesCorrupt` — caption-overrides.json is a file name and stays as it is.
+- `player.controls.transport` — Accessible name of the group of play, previous frame, next frame and loop buttons.
+- `player.controls.fullscreen` — Tooltip of the button that makes the preview fill the screen.
+- `player.speed.normal` — {rate} is the playback rate, the × sign is the multiplication sign and stays.
+- `player.shortcuts.section.gestures` — Heading of a group in the keyboard shortcuts list.
+- `player.shortcuts.hint.razor` — Razor is the blade tool; Shift-click splits every track at once.
+- `player.shortcuts.hint.toggleHold` — Hold keeps the value until the next keyframe; bezier eases between keyframes.
+- `player.shortcuts.hint.recordRotationXY` — rotationX and rotationY are property names and stay in Latin.
+- `player.shortcuts.hint.recordXY` — x and y are property names.
+- `player.shortcuts.key.shiftClick` — A gesture shown on a keycap in the shortcuts list, with its modifier key symbol.
+- `player.shortcuts.key.drag` — A gesture shown on a keycap in the shortcuts list, with its modifier key symbol.
+- `player.shortcuts.key.scroll` — A gesture shown on a keycap in the shortcuts list, with its modifier key symbol.
+- `player.shortcuts.key.shiftDrag` — A gesture shown on a keycap in the shortcuts list, with its modifier key symbol.
+- `player.shortcuts.key.altDrag` — A gesture shown on a keycap in the shortcuts list, with its modifier key symbol.
+- `player.shortcuts.key.cmdDragVertical` — A gesture shown on a keycap in the shortcuts list, with its modifier key symbol.
+- `player.shortcuts.key.cmdScroll` — A gesture shown on a keycap in the shortcuts list, with its modifier key symbol.
+- `player.shortcuts.key.dragEdge` — A gesture shown on a keycap in the shortcuts list, with its modifier key symbol.
+- `player.shortcuts.key.dragCenter` — A gesture shown on a keycap in the shortcuts list, with its modifier key symbol.
+- `player.shortcuts.frameCount` — {count} is the total number of frames of the composition.
+- `player.shortcuts.in` — Label of the work area's start point.
+- `player.shortcuts.out` — Label of the work area's end point.
+- `player.edit.elementCount` — Number of timeline elements inside the selected time range.
+- `player.edit.placeholder` — Placeholder of a prompt field: the user describes an edit to the selected time range for an AI agent.
+- `player.edit.copyToAgent` — Copies the prompt together with the time range and its elements, to paste into an agent's chat.
+- `player.reload.failed` — {cause} is a short reason in lower case, such as the timeout message.
+- `player.reload.timeout` — A reason inserted into the preview reload failure message.
+- `player.automation.shape.rampUp` — A preset curve inserted into an automation lane (volume, effect parameter) over the selected time range.
+- `player.automation.shape.rampDown` — A preset curve inserted into an automation lane (volume, effect parameter) over the selected time range.
+- `player.automation.shape.swell` — A preset curve inserted into an automation lane (volume, effect parameter) over the selected time range.
+- `player.automation.shape.dip` — A preset curve inserted into an automation lane (volume, effect parameter) over the selected time range.
+- `player.automation.simplify` — Removes redundant points from the selected part of an automation curve.
+- `player.keyframeMenu.editEase` — Opens the easing curve of the keyframe in the inspector.
+- `player.keyframeMenu.easeDefault` — Shown next to Edit Ease when the keyframe has no explicit easing.
+- `player.lanes.hide` — Lanes are the property rows (keyframes, volume) under a clip on the timeline.
+- `player.beats.dragHint` — {key} is the Option key symbol.
+- `player.clip.aria` — {start} and {end} are positions on the timeline in seconds.
+- `player.clip.titleComposition` — {src} is the file path of a nested composition.
+- `player.clip.range` — Timecode range printed on a clip, in seconds.
+- `player.keyframe.time` — A time on the timeline in seconds.
+- `player.keyframe.groupFallback` — Used as the property name in a keyframe's accessible name when the keyframe has no property group.
+- `player.keyframe.ease.aria` — {ease} is an easing curve name such as power2.out.
+- `player.fade.in` — Handle on a clip's audio: fades the volume in at the start.
+- `player.fade.out` — Handle on a clip's audio: fades the volume out at the end.
+- `player.fade.seconds` — A fade length in seconds.
+- `player.fx.nameLabel` — Dialog title and accessible name: asks for the name of a group of audio clips.
+- `player.fx.groupExplain` — A bus: effects on the group process the mixed audio of its clips. {count} is the number of clips (2 or more).
+- `player.fx.groupButton` — Button that creates the group.
+- `player.lanes.groupRevealAria` — {group} is the group's name, {lane} the effect and parameter such as Peaking EQ Gain. The effect rack is the panel that lists a track's audio effects.
+- `player.property.label.position` — Name of an animated property group on the timeline (the row under a clip that shows its keyframes).
+- `player.property.label.scale` — Name of an animated property group on the timeline (the row under a clip that shows its keyframes).
+- `player.property.label.size` — Name of an animated property group on the timeline (the row under a clip that shows its keyframes).
+- `player.property.label.rotation` — Name of an animated property group on the timeline (the row under a clip that shows its keyframes).
+- `player.property.label.visual` — Name of an animated property group on the timeline (the row under a clip that shows its keyframes).
+- `player.property.label.opacity` — Name of an animated property group on the timeline (the row under a clip that shows its keyframes).
+- `player.property.label.other` — Name of an animated property group on the timeline (the row under a clip that shows its keyframes).
+- `player.property.group.position` — Lower-case name of an animated property group, used inside a sentence: {group} keyframes.
+- `player.property.group.scale` — Lower-case name of an animated property group, used inside a sentence: {group} keyframes.
+- `player.property.group.size` — Lower-case name of an animated property group, used inside a sentence: {group} keyframes.
+- `player.property.group.rotation` — Lower-case name of an animated property group, used inside a sentence: {group} keyframes.
+- `player.property.group.visual` — Lower-case name of an animated property group, used inside a sentence: {group} keyframes.
+- `player.property.group.other` — Lower-case name of an animated property group, used inside a sentence: {group} keyframes.
+- `player.lanes.keyframesAria` — {group} is a lower-case property group name in the genitive case in Russian.
+- `player.lanes.alsoFadingTitle` — Gain stages multiply: a group's volume curve and a clip's own curve on the same parameter.
+- `player.track.nameBare` — A track's name when its row number is unknown.
+- `player.track.timelineTracks` — Accessible name of the tree of all tracks on the timeline.
+- `player.track.new` — Shown in the drop indicator when a clip would create a new track.
+- `player.gap.close` — Context menu item on empty space of a timeline track: shifts the following clips left to remove the gap.
+- `player.gap.width` — Width of the gap in seconds.
+- `player.hint.editRange` — Follows a Shift keycap: hold Shift and drag on the timeline to select a time range to edit with an agent.
+- `player.automation.laneTitle` — Tooltip of an automation lane (a volume or effect curve under a clip) listing its gestures. Key names Shift, Alt and Delete are the keyboard keys.
+- `player.automation.laneAria` — {label} is the automated parameter, such as Volume.
+- `player.automation.carveNote` — The voiceover carve is an automatic effect that lowers the music under speech; it writes its own volume curves.
+- `player.automation.groupMove` — {delta} is the time shift in seconds with an explicit sign, such as +0.25.
+- `player.automation.bendHint` — How far along the segment the curve is bent while dragging.
+- `player.automation.pointHint` — {value} is the parameter value at the dragged point, {time} its position in seconds.
+- `player.waveform.unavailable` — Shown on an audio clip whose waveform could not be decoded.
+- `player.timeline.trackView` — Accessible name of the scrolling area that shows the timeline's tracks.
+- `player.clip.defaultLabel` — {tag} is an HTML tag name in lower case such as video or div; used when a clip has no name.
+
+## studio-nle
+
+- `timeline.assetPreview.closeTitle` — {key} is the Escape key name.
+- `timeline.assetPreview.insert` — Button: places the previewed asset on the timeline at the playhead.
+- `timeline.zoom.panned` — Chip over the preview: the view was moved without changing the zoom.
+- `timeline.zoom.zoomed` — Chip over the preview; {percent} is the zoom, shown in bold.
+- `timeline.zoom.fit` — Button that resets the preview zoom so the whole frame fits.
+- `timeline.stack.master` — Name of the top-level composition in the breadcrumb (index.html); "Master" as in master composition.
+- `timeline.captions.exit` — Leaves caption editing mode.
+- `timeline.meter.monitor` — Strip of the audio meters: the preview output (what you hear), not a clip group.
+- `timeline.meter.setVolume` — Name of the undo step after dragging a volume fader.
+- `timeline.meter.faderTitle` — {readout} is a gain such as "+6.0 dB".
+- `timeline.meter.volume` — {label} is an audio group name or "Monitor".
+- `timeline.preview.meta` — Caption of the preview header: composition name, size in pixels, frame rate.
+- `panels.variables.bind.kind.imageSource` — Button in the "Bind selected" card: promotes this property of the selected element to a variable.
+- `panels.variables.bind.noun.imageSource` — Lowercase form of the matching bind.kind label, inserted into a sentence.
+- `panels.variables.bind.selected` — Heading of the card; {name} is the label of the selected element.
+- `panels.variables.bind.idFor` — {what} is a lowercase noun such as "text color".
+- `panels.variables.bind.existsWithDefault` — {id} is an existing variable id; {value} its current default.
+- `panels.variables.bind.button` — {label} is the property (Text, Font…); the arrow reads "becomes a variable". Non-breaking space before the last word.
+- `panels.variables.issue.undeclared` — {id} is a variable id.
+- `panels.variables.issue.typeMismatch` — {expected} and {actual} are variable type names (string, number, boolean, color…) and stay in English.
+- `panels.variables.issue.enumOutOfRange` — {allowed} is a comma-separated list of allowed values.
+- `panels.variables.row.unused` — Small badge next to a variable no script reads.
+- `panels.variables.row.setDefault` — Button: writes the overridden preview value into the variable declaration.
+- `panels.variables.row.editTitle` — "Declaration" = the variable definition (id, type, default).
+- `panels.variables.empty` — Code identifiers inside <code> stay untranslated.
+- `panels.variables.history.declare` — Name of the undo step.
+- `panels.variables.history.edit` — Name of the undo step.
+- `panels.variables.history.remove` — Name of the undo step.
+- `panels.variables.history.setDefault` — Name of the undo step.
+- `panels.variables.history.bind` — Name of the undo step; {what} is a lowercase property noun such as "text color".
+- `panels.variables.noChange` — {label} is the name of the attempted edit.
+- `panels.variables.typeConflict` — {existing} and {wanted} are variable type names (string, color, font, image…).
+- `panels.variables.history.update` — Name of the undo step.
+- `panels.variables.form.label` — Human-readable name of a variable (not a tag).
+- `panels.variables.form.labelPlaceholder` — Example value for the variable label field.
+- `panels.variables.form.min` — Field of a number variable: minimum.
+- `panels.variables.form.max` — Field of a number variable: maximum.
+- `panels.variables.form.step` — Field of a number variable: step of the slider.
+- `panels.variables.form.options` — The line format value:Label is parsed; keep the colon.
+- `panels.slideshow.undoTitle` — {key} is the keyboard shortcut.
+- `panels.slideshow.undo` — {depth} is the number of edits that can be undone.
+- `panels.slideshow.slides` — Section header of the slideshow panel; {count} is the number of slides.
+- `panels.slideshow.selectScene` — "Scene" is a section of the composition that can become a slide.
+- `panels.slideshow.branches` — A branch is an alternative sequence of slides that hotspots jump to.
+- `panels.slideshow.hotspotTool` — A hotspot is a clickable element on a slide that jumps to a branch.
+- `panels.slideshow.inspector.fragments` — Hold-points pause the slide at a time until the presenter advances.
+- `panels.slideshow.inspector.markTitle` — {time} is the playhead time in seconds.
+- `panels.slideshow.inspector.seconds` — A time in seconds, e.g. 1.50s.
+- `panels.slideshow.branch.confirmDelete` — Inline confirmation; {count} is the number of slides in the branch.
+- `panels.slideshow.hotspot.none` — Shown instead of an element id when nothing is selected.
+- `renders.title` — Heading of the Renders panel (export surface).
+- `renders.lastRenderTook` — {duration} is a short duration such as "1m 5s".
+- `renders.rendering` — Label of the Render button while a render is running.
+- `renders.render` — Button that starts a render.
+- `renders.recent.clear` — Removes finished renders from the list only; files stay on disk.
+- `renders.job.rendering` — Fallback stage name of a running render.
+- `renders.job.exportBlocked` — Shown in place of a file name for a render that could not start.
+- `renders.job.exportFailed` — Shown in place of a file name for a render that could not start.
+- `renders.item.tookToRender` — Part of the meta line of a finished render, e.g. "MP4 · H.264 · 12s render · 5m ago".
+- `renders.item.keep` — Cancels the delete confirmation; the file stays.
+- `renders.item.deleteMenu` — The ellipsis means a confirmation follows.
+- `renders.settings.scale.auto` — Render at the composition's own size.
+- `renders.settings.scale.notInteger` — Why a resolution option is disabled: it is not a whole-number upscale of the composition size.
+- `renders.settings.editVariables` — Link that opens the Variables panel.
+- `renders.ffmpeg.installWith` — {remedy} is a shell command.
+- `renders.error.server` — {status} is an HTTP status code.
+- `renders.error.loadHistoryStatus` — {status} is an HTTP status code.
+- `renders.error.unreachable` — {cause} is the technical error text; `hyperframes render` is a CLI command and stays untranslated.
+- `panels.variables.history.bindPromote` — Name of the undo step when promoting a property to a variable from the Design panel; {what} is a lowercase property noun such as "text color".
+
+## studio-story
+
+- `story.age.minutes` — {count} is minutes, 1 or more.
+- `story.age.hours` — {count} is hours.
+- `story.kind.chapter` — Node kind in the Story Graph (add menu, inspector).
+- `story.kind.missing` — Node kind: a placeholder for material the story needs but the project does not have yet.
+- `story.role.chapter` — Bold first word of a material card's meta line: what the material plays as in its chapters.
+- `story.role.sfx` — Short for sound effect; first word of a card's meta line.
+- `story.narrative.hook` — Narrative role of a chapter: the opening that grabs attention.
+- `story.narrative.setup` — Narrative role of a chapter: sets up the situation.
+- `story.narrative.story` — Narrative role of a chapter: a story told within the video (not the product mode Story).
+- `story.narrative.transition` — Narrative role of a chapter: a bridging chapter between parts.
+- `story.status.proposed` — Status of a chapter (feminine in Russian).
+- `story.placement.start` — Where a material plays within its chapter.
+- `story.field.title` — Names of node fields in 'Set by you' chips: the fields an agent will not change.
+- `story.field.narrativeRole` — Narrative role of a chapter.
+- `story.field.sourceIn` — In-point of a source clip.
+- `story.field.sourceOut` — Out-point of a source clip.
+- `story.workspace.label` — Accessible name of the Media / Story / Edit switch in the title bar.
+- `story.workspace.story` — Product mode name: stays Story.
+- `story.error.http` — {status} is an HTTP status code.
+- `story.notice.conflict` — 'The story' is the video's story (the Story Graph), not the product mode.
+- `story.notice.reloadFailed` — {message} is an error text.
+- `story.notice.saveFailed` — {message} is an error text.
+- `story.graph.newChapter` — Default title of a chapter the user adds.
+- `story.graph.missingTitle` — Default title of a Missing Asset node the user adds.
+- `story.graph.tooManyNodes` — {max} is a number.
+- `story.connect.alreadyFollows` — Chapters in play order.
+- `story.connect.alreadyAttached` — {source} is a material, {target} a chapter.
+- `story.sync.action.keep` — What a rebuild does with a timeline unit (a group of clips built from one part of the story).
+- `story.sync.action.keep_edited` — The unit was edited by hand on the timeline; the rebuild keeps it.
+- `story.sync.action.keep_locked` — The chapter is locked; the rebuild keeps it.
+- `story.sync.change.unchanged` — Status of a section or unit compared with the timeline.
+- `story.sync.author.user` — Who made a manual edit on the timeline; follows the clip name and what was done.
+- `story.sync.authorCount.user` — Part of 'Edited on the timeline after the build: 2 by you · 1 by AI'.
+- `story.sync.edit.changed` — What was done to a clip on the timeline, after the clip name.
+- `story.sync.edit.changedFields` — {fields} are property names such as start, duration (not translated).
+- `story.sync.badge.lockedPending` — Badge on a locked chapter that changed since the build.
+- `story.sync.badge.lockedPending.detailReasons` — {reasons} is a sentence from the sync service.
+- `story.sync.badge.notBuilt` — Badge: a chapter that is not on the timeline yet.
+- `story.sync.badge.notBuilt.detail` — Rebuild affected is the toolbar button story.toolbar.rebuild.
+- `story.sync.badge.moves` — Badge: the section keeps its content but plays at another time after a rebuild.
+- `story.sync.badge.moves.detail` — {from} and {to} are time spans such as 0:12–0:31.
+- `story.sync.badge.edited` — {count} manual edits.
+- `story.sync.badge.edited.detail` — {authors} is e.g. '2 by you · 1 by AI'.
+- `story.sync.blocker.untracked` — Build Story is the toolbar button story.toolbar.build.
+- `story.dialog.manualEdits` — Accessible name of the list of clips the user edited by hand on the timeline.
+- `story.dialog.moreEdits` — Follows a list of edits that was cut short.
+- `story.fullBuild.title` — Dialog title; 'build' = compile the Story Graph into the timeline.
+- `story.fullBuild.rebuildToo` — {title} is a chapter title; the label of a checkbox.
+- `story.fullBuild.rebuildHint` — Rebuild affected is the toolbar button story.toolbar.rebuild.
+- `story.timeline.title` — Heading of the chapter's timeline section in the inspector and of the strip at the bottom of the Story workspace.
+- `story.timeline.onTimeline` — Field label: where the chapter plays on the timeline.
+- `story.timeline.notBuiltHint` — Build Story is the toolbar button story.toolbar.build.
+- `story.timeline.untracked` — Status: the timeline was built before sync tracking existed.
+- `story.timeline.movesTo` — Field label: the time span the section plays at after a rebuild.
+- `common.dismissMessage` — Accessible name of the × button of a notice.
+- `research.license.status.clear` — License status chip: public domain / CC0, free to use.
+- `research.license.status.attribution` — License status chip: free to use with a credit line.
+- `research.license.status.restricted` — License status chip: the license limits how the asset may be used.
+- `research.license.status.unknown` — License status chip: no license was found.
+- `research.license.chipTitle` — Tooltip of a license chip: the status word, then what it asks of the user.
+- `research.license.group.unknown` — Group heading in the Sources list.
+- `research.license.confidence.high` — How sure the importer is about the license it found.
+- `research.by.you` — Who brought an asset into the project: the user.
+- `research.by.turn` — A turn of the chat with the agent; {id} is its identifier.
+- `research.panel.label` — Accessible name of the tab list of the Sources & Licenses panel.
+- `research.error.http` — {status} is an HTTP status code.
+- `research.error.sourcesLoad` — {error} is the error text; may be empty.
+- `research.error.sourcesRefresh` — {error} is the error text.
+- `research.add.namePlaceholder` — Example name of a website, shown as a placeholder.
+- `research.add.domains` — Field label: website domains such as example.com.
+- `research.add.offers` — Legend of the checkboxes: what kinds of media the website offers (Video, Pictures, Audio, Fonts).
+- `research.export.title` — Title of the dialog shown before an export that uses researched material.
+- `research.export.creditsLabel` — Accessible name of the list of credit lines (author attributions) the export needs.
+- `research.row.foundIn` — Where the license was found (e.g. the page footer or metadata).
+- `research.row.retrieved` — When and by whom the asset was brought into the project.
+- `research.record.siteBadge` — Badge: the asset was saved from a website the user linked in chat.
+- `research.record.trusted` — Badge: the asset came from a trusted source.
+- `research.record.web` — Badge: the asset came from the open web.
+- `research.link.original` — Link label; {host} is a website host name.
+- `research.link.page` — Link label; {host} is a website host name.
+- `research.record.retrievedBy` — {date} is a date, {by} is who brought the asset in (You, or an agent name with model).
+- `research.record.issues` — Accessible name of the list of problems found with an asset.
+- `research.sources.summary` — Keep the <count> tags around the number and noun.
+- `research.sources.needCheck` — Follows the asset count: '3 assets from outside the project · 2 need a license check'.
+- `research.sources.searchMode` — Research is the name of the agent. Followed by the Change button.
+- `research.sources.changeMode` — Button after the search-mode sentence: opens the Asset Search settings.
+- `research.sources.groupAria` — {group} is a license status heading.
+- `research.policy.builtIn` — Badge on a trusted source that ships with Adbibe Video Editor.
+- `research.policy.use` — Accessible name of the switch that enables a source.
+- `research.policy.remove` — Accessible name of the remove button.
+- `research.policy.confirmRemoveBuiltIn` — Restore built-in sources is the button research.policy.restore.
+- `research.policy.keep` — Button in the confirmation: do not remove the source.
+- `research.policy.groupWebsites` — Group of settings about reading pages the user links in chat.
+- `research.policy.key.badge` — Quiet badge beside a built-in source that is switched on but has no API key yet, so it is not searched.
+- `research.policy.key.needs` — Note under a source that works only with the user's own free API key; a link "Get a key" follows it.
+- `research.policy.key.get` — Link to the page where the user signs up for a free API key.
+- `research.policy.key.replace` — Button next to "Key saved": swap the saved API key for a new one.
+- `research.policy.key.replaceAria` — Accessible name of the Replace button; {name} is the source.
+- `research.policy.key.removeAria` — Accessible name of the button that forgets the saved key; {name} is the source.
+- `story.research.title` — Inspector section of a Missing Asset node; Research is the agent that finds material.
+- `story.research.intro` — {kind} is the needed media kind and {mode} the Asset Search mode; 'the turn' is the agent's last turn in the chat.
+- `story.research.openSources` — Sources & Licenses is the dock panel (shell.dock.panel.sources).
+- `story.research.foundBy` — Heading and card line: the agent Research found this material for a Missing Asset node.
+- `story.research.resolved` — Heading: the Missing Asset node was filled with real material.
+- `story.research.needed` — Row label: what the Missing Asset node asked for.
+- `story.research.confidence` — Row label: how sure the importer is about the license.
+- `story.research.chipTitleTrusted` — Tooltip of a license chip; {license} is a license name such as CC BY 4.0.
+- `story.research.cardFor` — Card line: what the material was needed for.
+- `story.research.webSource` — Card line: a source on the open web.
+- `story.strip.label` — Accessible name of the strip at the bottom of the Story workspace: one section per chapter.
+- `story.strip.built` — State of the story: its chapters were compiled into the timeline.
+- `story.strip.summary` — {duration} is a length such as 2:30; {status} is one of the story.strip state phrases.
+- `story.strip.sectionAria` — {number} is the chapter's place in the order (01, 02…).
+- `story.strip.openEdit` — Edit is the workspace (story.workspace.edit).
+- `story.slots.at` — Where a material plays in its chapter; {time} is a time such as 0:12.
+- `story.slots.none` — Shown when a chapter has no materials of a kind.
+- `story.slots.detach` — Accessible name of the button that detaches a material from a chapter.
+- `story.slots.detachFrom` — {title} is a chapter.
+- `story.add.laterTitle` — Option in the Music list of the Add menu: add a music node without a file.
+- `story.add.menuLabel` — Accessible name of the Add node pop-up.
+- `story.add.node` — Toolbar button of the Story Graph that adds a chapter or material.
+- `story.add.search` — Accessible name of the search field; {kind} is a node kind such as Video or Music.
+- `story.card.editedByYou` — Accessible name of the pencil mark on a node you edited.
+- `story.card.editedByYouFields` — {fields} is a comma-separated list of field names.
+- `story.card.handle.after` — Accessible name of the port on a chapter card's left side: connect the chapter that plays before this one.
+- `story.card.handle.before` — Accessible name of the port on a chapter card's right side.
+- `story.card.handle.attachMaterial` — Accessible name of the port at the bottom of a chapter card.
+- `story.card.handle.attachToChapter` — Accessible name of the port at the top of a material card.
+- `story.card.onTimelineTitle` — {start} and {end} are times such as 0:12.
+- `story.card.onTimeline` — Accessible name of the green check on a chapter that was built.
+- `story.card.plannedWithRoll` — Tooltip of a chapter's duration; the planned length and the A-roll length after removing pauses and retakes.
+- `story.card.roleProposed` — {role} is the chapter's narrative role; the chapter has not been approved yet.
+- `story.card.still` — Meta line of a picture card: it shows as a still image.
+- `story.card.kindNeeded` — {kind} is the media kind a Missing Asset node needs (Video, Music…).
+- `story.card.useIn` — Card line of a motion preset: the number of the chapter it is attached to, then its title.
+- `story.save.saved` — Status of the Story Graph next to the undo buttons.
+- `story.save.pending` — Edits are waiting to be saved.
+- `story.toolbar.title` — Heading of the toolbar; Story is the product mode.
+- `story.toolbar.selectTitle` — {key} is a keyboard key.
+- `story.toolbar.pan` — Tool that drags the whole canvas.
+- `story.toolbar.panTitle` — {key} is a keyboard key.
+- `story.toolbar.tidy` — Lays the Story Graph cards out in play order.
+- `story.toolbar.findTip` — A turn is one request-and-response cycle with the agent.
+- `story.toolbar.reviewed` — {age} is a relative time such as '3 min ago'.
+- `story.toolbar.rebuild` — Button: regenerate only the timeline sections whose chapters changed.
+- `story.toolbar.builtAt` — {age} is a relative time; {duration} is the timeline length such as 2:30.
+- `story.toolbar.build` — Button: compile the Story Graph into the timeline.
+- `story.empty.title` — Empty state of the Story workspace.
+- `story.inspector.setByYouTip` — Tooltip of the pencil mark next to a field you set by hand.
+- `story.inspector.setByYouLabel` — Label before the list of fields the agent will not change.
+- `story.inspector.overviewSub` — {duration} is the total length such as 2:30.
+- `story.inspector.section.story` — Inspector section with the title and brief of the story (the video's story, not the product mode).
+- `story.inspector.missing` — Row label: how many Missing Asset nodes the story has.
+- `story.inspector.locked` — Row label: how many nodes are locked against agent changes.
+- `story.inspector.lastPasses` — Section listing when the agent last reviewed and built the story.
+- `story.inspector.builtInto` — {age} is a relative time; {composition} is the timeline file the story was built into.
+- `story.inspector.sequence` — A link in the play order between two chapters.
+- `story.inspector.sequenceNote` — {from} and {to} are chapter titles.
+- `story.inspector.transitionPlaceholder` — Example of a transition note between two chapters.
+- `story.inspector.attachedTo` — {title} is a chapter title.
+- `story.inspector.attachment` — A link that attaches a material to a chapter.
+- `story.inspector.placement` — Where in the chapter the material plays (start, middle, end, throughout).
+- `story.inspector.at` — Field label: the exact time offset of a material from the chapter start.
+- `story.chapter.rangeSource` — Accessible name of a source file picker; a range is a stretch of an A-roll file used in the chapter.
+- `story.chapter.subtitle` — {start} and {end} are times such as 0:30.
+- `story.chapter.intent` — Field label: what the agent should aim for with this part of the chapter.
+- `story.chapter.durationHint` — {total} is the length of the whole story, such as 2:30.
+- `story.material.inputName` — A motion preset takes named inputs (key = value).
+- `story.material.inputValue` — {name} is the input's name.
+- `story.material.addInput` — Button that adds a named input to a motion preset.
+- `story.material.video` — Field label: the video file of a node.
+- `story.material.outPlaceholder` — Placeholder of the out-point: empty means up to the end of the file.
+- `story.material.needed` — Field label and section title of a Missing Asset node: what is needed.
+- `story.material.needPlaceholder` — Example of what a Missing Asset node asks for.
+- `story.material.subtitle` — {kind} is the node kind (Video, Music…), {role} what it plays as (B-roll, SFX…).
+- `story.rebuild.leavesStory` — Badge on a section whose chapter was deleted from the story.
+- `story.rebuild.titleOne` — Dialog title; {title} is a chapter title.
+- `story.rebuild.description` — {from} and {to} are times such as 2:30; keep the <mono> tags.
+- `story.rebuild.start` — Button that starts the rebuild.
+- `story.rebuild.alsoApplies` — Group of sections that are not rebuilt but still removed or moved.
+- `story.rebuild.movesSpan` — {from} and {to} are time spans such as 0:12–0:31.
+- `story.rebuild.otherClipsBody` — {clips} is a comma-separated list of clip names with their shifts.
+- `story.rebuild.clipShift` — A clip and how far it moves; {shift} is a signed number of seconds such as +1.5.
+- `story.rebuild.clipsMore` — {clips} is a comma-separated list; {count} the number of clips not listed.
+- `story.rebuild.replaceWarning` — A turn is one request-and-response cycle with the agent.
+- `agent.error.network` — Shown when a call to the local agent runtime fails. 'The agent' is the AI assistant that edits the project.
+- `agent.error.checkpoint_unavailable` — A checkpoint is a saved state of the project files that a run can be reverted to.
+- `agent.error.turn_not_found` — A run is one turn (request and response) of the chat with the agent.
+- `agent.error.http` — {status} is an HTTP status code.
+- `agent.qa.notStored` — A render-check (QA) report.
+- `agent.context.timelineRange` — Detail line of a context chip in the chat composer: a time range selected on the timeline.
+- `agent.context.element` — Label of a context chip: an element picked on the canvas.
+- `agent.context.storyNode` — Label of a context chip: the selected node of the Story Graph.
+- `app.history.deleteElement` — Undo/redo history label; also shown in a toast when the step is undone.
+- `app.history.editLayer` — Undo/redo history label.
+- `app.history.editSlideshow` — Undo/redo history label.
+- `app.history.addComposition` — Undo/redo history label.
+- `app.history.addBlock` — Undo/redo history label; {title} is the registry block's title.
+- `app.history.addComponent` — Undo/redo history label; {title} is the registry component's title.
+- `app.block.installRejected` — Fallback error text when the registry server gives no message.
+- `app.save.httpError` — {message} is what failed, {status} an HTTP status code and {detail} the server's own words.
+- `app.save.readFailed` — {path} is a project file path.
+- `app.save.autoSavePaused` — DOM edits are changes made to elements in the preview.
+- `app.cut.readFailed` — {path} is a project file; {status} is an HTTP status code.
+- `app.cut.conflict` — {detail} is the server's explanation.
+- `app.cut.serverStatus` — {status} is an HTTP status code.
+
+## studio-hooks
+
+- `shell.lint.runFailed` — {message} is the error text.
+- `animation.toast.saveFailed` — {message} is the reason the save failed.
+- `fileManager.toast.loadFailedStatus` — {status} is an HTTP status code.
+- `shell.history.undoBlocked` — {paths} is a comma-separated list of file paths.
+- `shell.history.redoBlocked` — {paths} is a comma-separated list of file paths.
+- `sidebar.blocks.addingNamed` — {name} is the block name.
+- `media.removeBackground.failedStatus` — {status} is an HTTP status code.
+- `media.removeBackground.created` — {file} is the new file's name.
+- `timeline.capture.failedStatus` — {status} is an HTTP status code.
+- `shell.saveQueue.externalChange` — Lower-case clause shown as the reason in the title bar's save-failed tooltip.
+- `timeline.history.muteTrack` — Undo-history label; {number} is the displayed track number.
+- `timeline.history.muteTrackBare` — Undo-history label used when the track has no displayed number.
+- `timeline.history.unmuteTrack` — Undo-history label; {number} is the displayed track number.
+- `timeline.history.unmuteTrackBare` — Undo-history label used when the track has no displayed number.
+- `animation.blocked.unrollRequired` — "Unroll" is the button label of the computed-tween notice (editor.computedTween.\*); keep in sync.
+- `animation.toast.mutationStatus` — {status} is an HTTP status code.
+- `timeline.error.noPatchTarget` — {id} is the element's id attribute.
+- `timeline.error.patchFailed` — {id} is the element's id attribute.
+- `timeline.error.deleteFailed` — {id} is the element's id attribute.
+- `timeline.toast.deletedOne` — {label} is the clip's name or a count of clips.
+- `timeline.toast.deletedMany` — {label} is the clip's name or a count of clips; several clips were deleted.
+- `timeline.toast.rippleNotice` — "Ripple" is the timeline toolbar's ripple-edit toggle; the shortcut is the undo key.
+- `timeline.history.splitClips` — Undo-history label; {time} is a playhead time in seconds with two decimals.
+- `timeline.toast.cutSelectorsSkipped` — {selectors} is a comma-separated list of CSS selectors.
+- `timeline.toast.splitDone` — {label} is the clip's name; {time} is a playhead time in seconds with two decimals.
+- `timeline.toast.splitAllDone` — {time} is a playhead time in seconds with two decimals.
+- `timeline.error.blockedWhileRecording` — {label} is an undo-history label such as "Move timeline clips".
+- `timeline.error.noActiveProject` — {label} is an undo-history label such as "Move timeline clips".
+- `timeline.error.audioGroupIdTaken` — {id} is an element id.
+- `timeline.history.groupClipsAs` — {name} is the group's name.
+- `timeline.error.groupClipMissing` — {ids} is a comma-separated list of element ids.
+- `layer.toast.audioGroupsAsBus` — "FX" is the effects button on the track header.
+- `layer.toast.deleting` — {label} is an element's name or a count of elements.
+- `layer.toast.deletedOne` — {label} is an element's name.
+- `layer.toast.deletedMany` — {label} is a count of elements; several were deleted.
+- `clipboard.history.pasteClips` — Undo-history label; the count only selects the singular or plural form and is not shown.
+- `clipboard.history.duplicateClips` — Undo-history label; the count only selects the singular or plural form and is not shown.
+- `fileManager.toast.skippedTooLarge` — {names} is a comma-separated list of file names.
+- `fileManager.toast.notAdded` — {why} is a comma-separated list like "photo.heic (unsupported format)".
+- `fileManager.toast.addedUnchecked` — {reason} is a note from the server about why the files were not checked.
+- `fileManager.toast.uploadFailed` — {status} is an HTTP status code.
+- `fileManager.toast.unknownReason` — Placeholder for the {reason} of a failed file operation when the server gave none.
+- `animation.history.addKeyframeAt` — Undo-history label; {percentage} is the position within the animation.
+- `animation.history.removeKeyframeAt` — Undo-history label; {percentage} is the position within the animation.
+- `animation.history.moveKeyframeTo` — Undo-history label; {percentage} is the new position within the animation.
+- `animation.history.editProperty` — Undo-history label; {property} is a GSAP property name such as opacity or x. Do not translate it.
+- `animation.history.addProperty` — {property} is a GSAP property name such as opacity or x. Do not translate it.
+- `animation.history.removeProperty` — {property} is a GSAP property name such as opacity or x. Do not translate it.
+- `animation.history.editFromProperty` — "from-" is the starting value of a GSAP tween; {property} is a property name. Do not translate the name.
+- `animation.history.addFromProperty` — "from-" is the starting value of a GSAP tween; {property} is a property name. Do not translate the name.
+- `animation.history.removeFromProperty` — "from-" is the starting value of a GSAP tween; {property} is a property name. Do not translate the name.
+- `animation.history.addTween` — {method} is a GSAP method name (to, from, set, fromTo). Do not translate it.
+- `animation.history.addKeyframeAtTime` — Undo-history label; {time} is a time in seconds.
+- `animation.history.newAnimationAtTime` — Undo-history label; {time} is a time in seconds.
+- `animation.history.resizeSizeKeyframe` — Undo-history label; {percentage} is the position within the animation.
+- `layer.history.moveKeyframe` — Undo-history label; {percentage} is the position within the animation.
+- `layer.history.splitFromForDrag` — from() is the GSAP method name; do not translate it.
+- `layer.history.moveFromExtended` — "from" is the GSAP from() animation; do not translate it.
+- `layer.history.convertFromForDrag` — from() is the GSAP method name; do not translate it.
+- `animation.history.rotateKeyframe` — Undo-history label; {percentage} is the position within the animation.
+- `animation.history.resizeExtended` — Undo-history label; {time} is a time in seconds.
+- `animation.history.resizeKeyframe` — Undo-history label; {percentage} is the position within the animation.
+- `animation.history.editPropertyExtended` — {property} is a GSAP property name. Do not translate it.
+- `animation.history.editPropertyKeyframe` — {property} is a GSAP property name. Do not translate it.
+- `animation.history.editPropertyWhole` — {property} is a GSAP property name. Do not translate it.
+- `animation.history.addPropertyKeyframe` — {property} is a GSAP property name. Do not translate it.
+- `gesture.history.replaceSet` — "set" is the GSAP set() method; do not translate it.
+- `layer.history.editAttribute` — Undo-history label; {attribute} is an HTML/data attribute name such as "start" or "data-volume". Do not translate it.
+- `layer.toast.saveFailedWithReason` — {reason} is the server's error text, followed by the affected fields in parentheses.
+- `layer.label.thisElement` — Fallback name of an element in "Couldn't save {label}: …" when it has no label.
+- `shell.history.undid` — {label} is the name of the edit that was undone.
+- `shell.history.redid` — {label} is the name of the edit that was redone.
+- `shell.history.razorInSubComposition` — {key} is the razor tool's shortcut key.
+- `layer.label.element` — Fallback name of a picked element that has no label or tag name.
+
+## desktop-native
+
+- `dialog.locate.title` — Native folder-picker window title; {name} is the project folder name being relinked.
+- `dialog.openProject.title` — Native folder-picker window title; same action as the home page Open sheet.
+- `dialog.update.upToDate.title` — Native alert title after "Check for Updates…" when no newer version exists; shown only while a project is open (the Projects page uses Settings instead).
+- `dialog.update.upToDate.message` — {version} is the installed version.
+- `dialog.update.available.title` — {version} is the new version.
+- `dialog.update.available.message` — {current} is the installed version, {notes} the release notes as plain text (may be empty); \n\n is a blank line between them.
+- `dialog.update.install` — Primary button of the native update alert; the app restarts afterwards.
+- `dialog.update.later` — Dismiss button of the native update alert.
+- `dialog.update.failed.title` — Title of the native alert that shows a failed check, download or install; the reason (home.error.update\_\*) is its text.
+- `dialog.update.downloading.title` — {version} is the version being downloaded.
+- `dialog.update.downloading.message` — {percent} is a whole number without the % sign; Rust substitutes plain arguments only.
+- `dialog.update.busy.title` — Native confirmation shown instead of restarting when the open project is rendering or an agent turn runs.
+- `dialog.update.busy.message` — "Turn" is one agent run in the project chat.
+- `dialog.update.busy.restart` — Destructive confirm button: restarts and stops the render or agent turn.
+- `menu.app.about` — First item of the macOS app menu; opens the About panel.
+- `menu.app.aboutComment` — About panel subtitle.
+- `menu.app.aboutCredits` — About panel credits; \n is a line break; Adbibe Video Editor, HyperFrames, HeyGen and Apache License 2.0 stay untranslated.
+- `menu.app.checkForUpdates` — App menu item right after About; the ellipsis means it may open a dialog or the Settings window.
+- `menu.app.name` — Product name; also the main window title. Never translated.
+- `menu.app.quit` — macOS convention is Завершить (not Закрыть) for quitting an app.
+- `menu.file.openProject` — Also the ⌘O menu item; the ellipsis means a dialog follows.
+- `menu.help.welcome` — Reopens the first-run onboarding.
+- `menu.view.reload` — Reloads the window document.
+- `menu.window.fullScreen` — Standard macOS wording; long in Russian, the Window menu must fit it.
+
+## home-errors
+
+- `home.error.agent_exited` — {status} is the process exit status (e.g. "exit status: 1").
+- `home.error.agent_missing` — The agent runtime is the local process the agents run in.
+- `home.error.agent_start_failed` — {path} is the program that was started.
+- `home.error.agent_state_poisoned` — Internal error: a lock was left broken by a crash.
+- `home.error.app_state_poisoned` — Internal error: a lock was left broken by a crash.
+- `home.error.brew_needs_terminal` — Terminal is the macOS Terminal app.
+- `home.error.cannot_open_no_project_name` — {name} is the folder the user picked.
+- `home.error.cannot_open_not_a_directory` — {name} is the item the user picked; it is not a folder.
+- `home.error.check_failed` — "The check" is the first-run System check of Chrome and FFmpeg.
+- `home.error.cli_no_stdout` — Internal error: the command-line tool gave no output stream.
+- `home.error.create_body_invalid` — Internal error: the page sent something the app could not read.
+- `home.error.dev_origin_unknown` — Development builds only.
+- `home.error.dev_projects_unknown` — Development builds only.
+- `home.error.intake_write_failed` — The "intake" is the file that hands the first prompt and the files of a new project to its chat.
+- `home.error.navigate_failed` — The window could not be pointed at the project; {detail} is the system's own text.
+- `home.error.not_a_project` — {name} is the folder the user picked; the page shows it in bold.
+- `home.error.nothing_to_restore` — Undo of "Remove from Recent" found no removed entry.
+- `home.error.project_register_failed` — Development builds only.
+- `home.error.route_not_found` — Internal error: the page asked for something the app does not have.
+- `home.error.runtime_not_bundled` — Developer-facing: a build without its bundled runtime.
+- `home.error.state_poisoned` — Internal error: a lock was left broken by a crash.
+- `home.error.studio_bad_lifecycle` — The Studio runtime is the local server that edits a project.
+- `home.error.studio_no_port` — "s" is seconds.
+- `home.error.update_busy` — Update install refused: the open project is rendering or running an agent turn; the page asks "Restart anyway?" (settings.general.updates.busy).
+- `home.error.update_check_failed` — {detail} is the network or server text, kept as is.
+- `home.error.update_download_failed` — {detail} is the network or server text, kept as is.
+- `home.error.update_install_failed` — {detail} is the system's own text.
+- `home.error.update_signature_invalid` — The downloaded update is signed; the signature check failed, so nothing was installed.
+- `home.error.update_unsupported` — Development builds and unpackaged runs have no updater.
+
+## server-errors
+
+- `errors.no_story` — Story service: an edit or build needs a graph that does not exist yet.
+- `errors.unknown_node` — Story service: an operation names a node id the graph does not have; {id} is the raw id.
+- `errors.invalid_preferences.body` — Settings PUT body was not a JSON object.
+- `errors.invalid_preferences.object` — Settings PUT: a known object field (newProject / updates / onboarding) had a non-object value; {key} names it.
+- `errors.invalid_preferences.value` — Settings PUT: a known field had a value outside its contract; {key} is the full field path.
+- `activity.*` — Chat Working-list rows the agent runtime writes. The runtime sends the English text plus labelCode/labelParams; Studio shows the translation when this catalog has the key.
+- `activity.render_qa_pass` — Title of the Vision run that reviews one Render QA pass (a delegation row in the chat).
+- `qa.reason.*` — Why a turn's Render QA ended the way it did (TurnQaState.reason) and why Vision did not review a pass (QaReport.vision.reason). The runtime sends reasonCode/reasonParams next to the English text.
+- `qa.reason.render_failed` — {reason} is the renderer's own English error.
+- `qa.reason.vision_disabled` — Vision (the frame-review specialist) is not enabled in the chat's team.
+
+## rulayout
+
+- `chat.effort.short.default` — Short label of the Default segment in the thinking-effort strip when the strip shows six or more segments (same compact set as chat.effort.short.\*).
+- `inspector.media.hasAudioTrack` — Inspector toggle label; same 116 px label column limit as inspector.media.mediaStart.
+- `inspector.grade.status.none` — Truncated status chip in the colour-grading section header (about 84 px); Russian kept short.
+
+## timeline-lock
+
+- `timeline.lock.aiEditing` — Badge in the timeline header while an agent turn is running for the project; every hand edit is refused until the turn (including its render-QA correction passes) ends.
+- `timeline.toast.agentEditing` — Refusal toast when a hand edit (drag, trim, delete, drop, paste, duplicate, undo/redo, block install) is attempted while an agent turn is running.
+
+## smart-project-name
+
+- `home.start.naming` — Start composer busy label while the model names the project from the prompt.
+- `home.start.foot.naming` — Start footer, after the location path, when the prompt is non-empty: the project name will be chosen from the description (no folder preview).
+- `home.start.foot.naming.tip` — Tooltip of the location path in that state; {location} is the chosen parent folder.
+
+## auto-format
+
+- `home.start.format.auto` — Start composer aspect chip: first menu entry and default; the agent picks the frame format.
+- `home.start.format.auto.item` — Aspect menu row for Auto; {size} is the placeholder canvas the project starts from.
+- `home.start.aspect.auto.tip` — Chip tooltip on Auto; {size} is the starting canvas, {fps} the frame rate.
+- `home.start.aspect.auto.aria` — Chip aria-label on Auto.
+
+## dropdowns-open
+
+- `renders.error.openFailed` — Shown in the Renders panel when opening a finished render fails (POST /renders/:filename/open).
+
+## bugreport-ui
+
+- `report.page.title` — Document title of the report window page (the native window title is a separate shell string).
+- `report.description.count` — Character counter next to the description field: {count} typed of {max}.
+- `report.shots.count` — How many screenshots are attached of the maximum.
+- `report.shots.error.too_large` — {name} is a file name; 8 MB is the server limit per screenshot.
+- `report.error.rateLimited` — {minutes} is a whole number of minutes (plural).
+- `report.done.published` — <a> wraps a link to the GitHub issue; keep the tag. {number} is the issue number.
+- `report.error.kept` — Shown under a failed send: the text and screenshots are still in the window.
+- `home.toolbar.report` — Tooltip and aria-label of the Projects toolbar button that opens the report window.
+- `shell.header.reportProblem` — Tooltip and aria-label of the Studio header button that opens the report window.
+
+## bugreport-shell
+
+- `menu.help.reportProblem` — Help submenu item that opens the bug-report window (Rust, apps/desktop/src-tauri/src/lib.rs).
+- `report.window.title` — Native title of the bug-report window (Rust, report.rs). Not the page heading — that is report.heading.
+- `dialog.reportPick.title` — Native title of the image picker behind POST /api/report/screenshots/pick (Rust, report.rs).
+
+## askagent
+
+- `editor.contextMenu.askAgent` — Canvas right-click menu item that opens the Chat panel with a starter about the element.
+- `chat.composer.aboutElement` — Starter text put in the chat composer by Ask Agent; {label} is the element name. Ends with a space so the user types right after the colon.
+
+## motion-path
+
+- `inspector.footer.cancelRecording` — Inspector footer button shown while motion-path recording is armed (waiting for the user to press on the canvas); clicking it disarms.
+- `inspector.footer.cancelRecordingHint` — Tooltip of the cancel button; {key} is the R hotkey.
+- `editor.gesture.cancelPanel` — Legacy inspector button label while a motion-path recording is armed; {key} is the R hotkey.
+- `editor.gesture.arm.title` — Heading of the instruction card over the preview while a motion path is armed; {label} is the selected element's name.
+- `editor.gesture.arm.instruction` — Instruction card over the preview: how to record a motion path (press, drag while the video plays, release).
+- `editor.gesture.arm.modifiers` — Compact modifier cheat sheet on the instruction card: each modifier key records a different property while dragging.
+- `editor.gesture.arm.cancel` — Lowercase word after the Esc key cap on the instruction card ("Esc cancel").
+- `editor.gesture.recording.status` — Status pill over the preview while the pointer is held and the motion path is being recorded.
+
+## chat-drop
+
+- `chat.attach.uploading` — Screen-reader text on a file chip in the chat composer while the file is being copied into the project.
+- `chat.attach.failed` — Screen-reader text on a file chip whose copy into the project failed.
+- `story.drop.hint` — Hint over the Story graph while a file is dragged above it; a chapter is a section of the story.
+
+## plan-approval
+
+- `chat.plan.execute` — Button under a plan the Director proposed; it starts a turn that carries the plan out.
+- `chat.plan.revise` — Button next to "Carry out": focuses the composer so the user can ask for changes to the proposal.
+- `chat.plan.executePrompt` — The user's visible message when the plan starts running; the runtime itself attaches the approved steps.
+- `settings.execution.planApproval` — Settings row: when the Director must propose a plan before changing the project.
+
+## chat-story-offer
+
+- `chat.storyOffer.declinePrompt` — Sent as the user's own message in the chat when they decline the Story offer; the Director then carries out the request they made just before it.
+- `chat.storyOffer.noFootage` — Media is the Media workspace (Материалы).
+- `chat.story.build` — Button that compiles the story's chapters into the timeline (same as Build Story in the Story workspace).
+
+## agents-chat
+
+- `chat.usage.breakdown` — Tooltip under the token total: the input, output and cached-token counts, already formatted (12.4K).
+- `chat.usage.context` — How full the model's context window is: percent, tokens in use, window size.
+- `chat.plan.revisePrefix` — Pre-fills the message box when the user clicks Change on a plan; the trailing space is intentional. It is a request to the Director, so use the imperative.
+- `chat.permission.longRender` — <composition/> is the name of the composition file; {duration} is a formatted length such as 4 min 12 s.
+- `chat.permission.restrictedAsset.note` — A license the source calls restricted (all rights reserved, no reuse, unknown terms).
+
+## runtime-stages
+
+- `activity.analyzing_stage_transcript` — Chat row of a running media analysis: the file name, then the stage it is in (speech recognition).
+- `activity.analyzing_stage_speakers` — Chat row of a running media analysis: the stage that tells who speaks when.
+- `activity.analyzing_stage_silence` — Chat row of a running media analysis: the stage that finds pauses in the sound.
+- `activity.analyzing_stage_shots` — Chat row of a running media analysis: the stage that finds cuts between shots in the picture.
+- `activity.analyzing_stage_takes` — Chat row of a running media analysis: the stage that finds retakes, false starts and fillers.
+- `activity.analyzing_stage_segments` — Chat row of a running media analysis: the stage that drafts the content segments.
+
+## studio-tabs
+
+- `shell.tabs.label` — Accessible name of the project tab strip under the Studio titlebar; the strip lists the projects open in this window.
+- `shell.tabs.projects` — Label of the first, non-closable tab: it brings back the Projects page.
+- `shell.tabs.close` — Tooltip and accessible name of the × on a project tab; {name} is the project's name.
+- `shell.tabs.new` — Tooltip and accessible name of the + after the last tab: it shows the Projects page to pick another project.
+- `shell.tabs.opening` — Tooltip and accessible name of a project tab whose project is still starting; {name} is the project's name.
+
+## home-tabs
+
+- `home.tabs.label` — Projects page tab strip (project tabs): accessible name of the tab list.
+- `home.tabs.projects` — Projects page tab strip: label of the first, non-closable tab that is the Projects page itself.
+- `home.tabs.close` — Projects page tab strip: tooltip and accessible name of a project tab's × button. {name} is the project name.
+- `home.tabs.add` — Projects page tab strip: tooltip and accessible name of the trailing + button that returns to the Projects page.
+- `home.tabs.tabOpening` — Projects page tab strip: tooltip and accessible name of a project tab whose Studio is still starting. {name} is the project name.
+- `home.tabs.badge` — Projects page: small badge on a project card or row whose project is open in a tab. Short; states that the project is open.
+- `home.tabs.cardOpen` — Projects page: screen-reader description of a project card or row whose project is open in a tab.
+- `home.tabs.cardOpening` — Projects page: screen-reader description of a project card or row whose project is being opened (a spinner covers its thumbnail).
+- `home.tabs.error.activate` — Projects page tab strip: toast when switching to a project tab fails. {message} is the server's error.
+- `home.tabs.error.close` — Projects page tab strip: toast when closing a project tab fails. {name} is the project name, {message} the server's error.
+
+## tabs-shell
+
+- `home.error.project_in_use_tab` — Projects page: refusal to rename or move to Trash a project that is open in a tab.
+- `home.error.project_name_clash` — Projects page: opening a second project with the same folder name in the dev build. {name} is the folder name.
+- `home.error.tab_unknown` — Tab strip: the tab to switch to or close does not exist (any more).
+- `home.error.tab_opening` — Tab strip: switching to a project whose editor is still starting.
+- `home.error.tabs_not_ready` — Tab strip: the app window is not ready to switch tabs.
+- `home.error.tab_webview_failed` — Opening a project: the page for the project could not be created. {detail} is the technical reason.
+- `menu.file.closeTab` — File menu (project tabs): closes the project tab on screen, or the window on the Projects page. Shortcut Cmd/Ctrl+W.
+- `menu.window.nextTab` — Window menu (project tabs): switch to the next open project tab. Shortcut Ctrl+Tab.
+- `menu.window.previousTab` — Window menu (project tabs): switch to the previous open project tab. Shortcut Ctrl+Shift+Tab.
+- `dialog.tabs.closeBusy.title` — Native dialog title when closing a project tab that is rendering or running an agent turn.
+- `dialog.tabs.closeBusy.messageRender` — Native dialog: closing a tab with a render in progress. {name} is the project name.
+- `dialog.tabs.closeBusy.messageTurn` — Native dialog: closing a tab with an agent turn running. {name} is the project name.
+- `dialog.tabs.closeBusy.messageBoth` — Native dialog: closing a tab with a render and an agent turn in progress. {name} is the project name.
+- `dialog.tabs.closeBusy.close` — Native dialog confirm button: close the tab anyway.
+- `dialog.tabs.closeBusy.cancel` — Native dialog cancel button.
+- `dialog.tabs.limit.title` — Native dialog title when opening a project beyond the soft limit of open projects.
+- `dialog.tabs.limit.message` — Native dialog: memory warning. {count} is the number of projects already open.
+- `dialog.tabs.limit.open` — Native dialog confirm button: open the project anyway.
+- `dialog.tabs.limit.cancel` — Native dialog cancel button.
+
+## design-home
+
+- `home.design.title` — Heading of the Projects-page section that lists the saved design systems (a design system = a reusable look: colors, fonts, motion).
+- `home.design.create` — Button in the section heading: starts creating a new design system. The full accessible name is home.design.createAria.
+- `home.design.empty.body` — One sentence that explains what a design system is, shown when the library is empty.
+- `home.design.error.code.conflict` — A design system was saved by another window or process while this page showed an older version.
+- `home.design.card.aria` — Accessible name of a design system card; the source and warnings are appended after it, separated by commas.
+- `home.design.version` — Short version tag on a card, e.g. v3; keep the Latin v.
+- `home.design.version.long` — Version number in the header of the preview dialog.
+- `home.design.source.scratch` — Where a design system came from: written from a brief (a description given in the chat).
+- `home.design.source.project` — Where a design system came from: collected from a project's own compositions.
+- `home.design.source.external_project` — Where a design system came from: collected from a different project than the one that was open.
+- `home.design.source.withRef` — Tooltip of the source badge; {source} is the badge text, {ref} the project, video file or website it came from.
+- `home.design.source.video.desc` — “A guess” covers the fonts and transitions read off a video; they are labelled as guessed in the system.
+- `home.design.logo` — Lower-case noun used in a list of items without a known license, e.g. “Inter, logo”.
+- `home.design.warn.license` — Short chip on a card: a font or logo in the system has no recorded license.
+- `home.design.warn.license.tip` — {items} is a comma-separated list of font names and the word for logo.
+- `home.design.warn.system` — Short chip on a card: a font is installed on the computer but not stored in the design system.
+- `home.design.warn.system.tip` — {fonts} is a comma-separated list of font families.
+- `home.design.menu.view` — Menu item: opens the large preview of the design system.
+- `home.design.menu.delete` — Menu item; the ellipsis means a confirmation follows.
+- `home.design.toast.deleted` — Short confirmation after a design system is deleted.
+- `home.design.view.updated` — {when} is a short date such as “Oct 4, 2026”; the phrase is one segment of a line separated by “·”.
+- `home.design.view.transitions` — Label of a number: how many transitions (fades, slides…) the design system defines.
+- `home.design.view.versions` — Label of a number: how many versions of the design system are kept.
+- `home.design.font.role.display` — Font role: used for headings and large titles.
+- `home.design.font.role.mono` — Font role: fixed-width (monospace) text.
+- `home.design.font.source.file` — A font file kept inside the design system's own folder.
+- `home.design.font.similar` — Chip on a font that was guessed from a video and may differ from the real one.
+- `home.design.font.notPortable` — Chip on a font that is installed on this computer but not stored with the design system.
+- `home.design.create.go` — Opens the chosen project in Studio, where the agent then creates the design system.
+- `home.design.create.project` — Field label: the project that is opened for the agent to work in.
+- `home.design.pick.label` — Field label in the New Project dialog; the default choice is “None”.
+- `home.design.warning` — Shown on the opening screen of a new project when the project was created but the chosen design system could not be applied; {message} is the server's text.
+
+## design-runtime
+
+- `activity.saving_design_system` — Chat row while the agent saves a design system into the library; {name} is the system's name.
+- `activity.reading_video_palette` — Chat row while a program measures the dominant colors of a video's frames.
+
+## design-studio
+
+- `studio.design.button` — Tooltip and accessible name of the titlebar icon button that opens the design-system popover. Named "design system" in full because Studio's right-hand tab "Design" is the element inspector.
+- `studio.design.button.update` — Same button while the library holds a newer version of the system attached to the project (a dot is drawn on the icon).
+- `studio.design.title` — Heading and accessible name of the popover.
+- `studio.design.loading` — Shown while the project's attached design system is being read.
+- `studio.design.none.title` — The project has no design system attached.
+- `studio.design.none.hint` — Under the empty-state title; the library list follows.
+- `studio.design.current.label` — Accessible name of the card showing the attached system.
+- `studio.design.version` — Version of a design system, short form: v3.
+- `studio.design.displayFont` — The heading (display) font family of the attached system; {font} is the family name and is not translated.
+- `studio.design.displayFont.unknown` — Shown when the display font could not be read from the project's copy.
+- `studio.design.swatches` — Accessible name of a strip of colour swatches; {colors} is a comma-separated list of CSS colours.
+- `studio.design.swatches.none` — Accessible name of an empty swatch strip.
+- `studio.design.chips.label` — Accessible name of the list of warning chips (unknown licenses, system fonts).
+- `studio.design.chip.fontLicense` — Warning chip: nobody recorded the license of this font. {family} is the font family name.
+- `studio.design.chip.logoLicense` — Warning chip: nobody recorded the license of the system's logo.
+- `studio.design.chip.otherLicense` — Warning chip for an asset the system lists without a license; {name} is its raw name.
+- `studio.design.chip.nonPortable` — Warning chip: the font is installed on the author's machine and not stored in the design system.
+- `studio.design.chips.licenseNote` — Explains the license chips: such assets are listed in the export license check.
+- `studio.design.chips.portableNote` — Explains the system-font chips.
+- `studio.design.snapshotBroken` — Warning when the project's design/ folder (system.html, tokens.css) is missing or invalid.
+- `studio.design.removedFromLibrary` — Shown when the attached system was deleted from the library; the project keeps its copy.
+- `studio.design.update.note` — Shown only when the library holds a newer version; {latest} and {current} are version numbers.
+- `studio.design.update.button` — Button that updates the project's copy to the library's current version; only an explicit click does it. {version} is the version number.
+- `studio.design.update.effect` — States the real effect of an update: files in design/ are replaced; compositions that link design/tokens.css render with the new values.
+- `studio.design.preview` — Button that opens the system's showcase page in a dialog.
+- `studio.design.preview.description` — Under the preview dialog's title; the frame is sandboxed without scripts.
+- `studio.design.preview.frame` — Accessible title of the preview iframe; {name} is the system's name.
+- `studio.design.detach` — Button that removes the project's copy of the design system (the library keeps it). Matches the verb for connecting a system to a project.
+- `studio.design.detach.note` — Explains what detaching does and its one risk.
+- `studio.design.library.title` — Heading of the list of the user's design systems.
+- `studio.design.library.label` — Accessible name of the library list.
+- `studio.design.library.loading` — Shown while the library is being read.
+- `studio.design.library.empty` — Empty state of the library.
+- `studio.design.library.meta` — Second line of a library row: version, middle dot, display font family.
+- `studio.design.library.attach` — Accessible name of a library row's main button, which connects that system to the project; {name} is the system's name.
+- `studio.design.library.attachShort` — Label revealed on hover/focus of a library row: choosing the row connects the system.
+- `studio.design.library.attached` — State label of the system currently connected to the project.
+- `studio.design.library.attachNote` — States that connecting only copies files and edits no composition.
+- `studio.design.library.notes` — Accessible name of the warning mark on a library row; {notes} lists the warnings.
+- `studio.design.library.preview` — Accessible name of a row's preview icon button; {name} is the system's name.
+- `studio.design.library.previewTip` — Tooltip of the row's preview icon button.
+- `studio.design.library.edit` — Accessible name of a row's edit icon button: the agent changes the system and saves a new version.
+- `studio.design.library.editTip` — Tooltip of the row's edit icon button.
+- `studio.design.create.open` — Popover button that opens the create dialog (a brief by default).
+- `studio.design.create.fromProject` — Popover button that opens the create dialog with the "from this project" source chosen.
+- `studio.design.create.title` — Title of the create dialog.
+- `studio.design.create.description` — One line under the create dialog's title.
+- `studio.design.create.start` — Primary button of the create dialog: starts the agent turn.
+- `studio.design.source.label` — Accessible name of the radio group that chooses where the system comes from.
+- `studio.design.source.scratch` — Source option: the system is designed from a written brief.
+- `studio.design.source.scratch.description` — Description under the brief option.
+- `studio.design.source.project` — Source option: values are collected from the open project's compositions.
+- `studio.design.source.project.description` — Description under the project option; easings are animation curves, durations are lengths of motion.
+- `studio.design.source.video` — Source option: the system is read off one of the project's videos.
+- `studio.design.source.video.description` — Honest limit: fonts and transitions cannot be measured from a video.
+- `studio.design.source.website` — Source option: the system is read from a website's styles.
+- `studio.design.source.website.description` — Description under the website option.
+- `studio.design.source.external` — Source option, offered only when the host lists other projects (the `#` mentions' cross-project list); hidden when there are none or the read fails.
+- `studio.design.source.external.description` — Description under the other-project option.
+- `studio.design.brief.label` — Label of the brief text box.
+- `studio.design.brief.hint` — Hint under the brief box.
+- `studio.design.brief.placeholder` — Example text shown in the empty brief box.
+- `studio.design.notes.label` — Label of the optional notes box for sources other than a brief.
+- `studio.design.notes.hint` — Hint under the notes box.
+- `studio.design.video.label` — Label of the video picker.
+- `studio.design.video.none` — Shown instead of the picker when the project has no video; Media is the Media workspace.
+- `studio.design.video.hint` — Honest limit: only the palette is measured.
+- `studio.design.website.label` — Label of the website address field.
+- `studio.design.website.hint` — Tells the user the address is part of the message sent to the model.
+- `studio.design.website.invalid` — Error under the website field for an address that is not http(s).
+- `studio.design.external.label` — Label of the picker of another project.
+- `studio.design.edit.title` — Title of the edit dialog; {name} is the system's name.
+- `studio.design.edit.description` — Explains versioning: the edit never changes projects by itself.
+- `studio.design.edit.label` — Label of the change-request box.
+- `studio.design.edit.hint` — Hint under the change-request box.
+- `studio.design.edit.placeholder` — Example request shown in the empty box; imperative, as a message to the agent.
+- `studio.design.edit.start` — Primary button of the edit dialog: starts the agent turn.
+- `studio.design.agent.unavailable` — Why the dialog's start button is disabled: the agent runtime cannot be reached.
+- `studio.design.agent.working` — Why the start button is disabled: a turn is running in this project.
+- `studio.design.agent.starting` — Why the start button is disabled: a request is on its way.
+- `studio.design.agent.notReady` — Shown when the agent is not set up yet.
+- `studio.design.prompt.project` — Sent as the user's own chat message when they create a system from the open project; the agent reads it, so keep it an imperative request.
+- `studio.design.prompt.video` — Chat message for the video source; {video} is a project file path.
+- `studio.design.prompt.website` — Chat message for the website source; {url} is the address the user typed.
+- `studio.design.prompt.externalProject` — Chat message for the another-project source; {name} is that project's name.
+- `studio.design.chat.tag.create` — Small tag on a chat prompt that started creating a design system.
+- `studio.design.chat.tag.edit` — Small tag on a chat prompt that started editing a design system.
+- `studio.design.chat.saved.label` — Accessible name of the card under a finished design turn; {name} is the system's name.
+- `studio.design.chat.saved.title` — Title of the card: the agent saved this system to the library.
+- `studio.design.chat.saved.attachNote` — Line under the title while the system is not attached to the project.
+- `studio.design.chat.saved.attached` — Line under the title once the system is attached; {version} is the attached version.
+- `studio.design.chat.saved.stale` — Line under the title when the project holds an older version than the library.
+- `studio.design.chat.attach` — Button on the card: connects the saved system to this project (copies files; no composition changes).
+- `studio.design.error.invalid_request` — Error text for the design service's invalid_request code.
+- `studio.design.error.invalid_system` — Error text for invalid_system: the files break the design-system format.
+- `studio.design.error.not_found` — Error text for not_found: the system was removed from the library.
+- `studio.design.error.conflict` — Error text for conflict: someone else changed the library or the project's design.
+- `studio.design.error.busy` — Error text for busy: another process holds the library lock.
+- `studio.design.error.asset_unavailable` — Error text for asset_unavailable: a font or logo could not be read.
+- `studio.design.error.unavailable` — Error text for unavailable.
+- `studio.design.error.network` — The request did not reach the local server.
+- `studio.design.error.bad_response` — The server's answer was not what Studio expects.
+- `studio.design.error.http` — Generic failure text.
+- `studio.design.error.status` — Failure with an unexpected HTTP status; {status} is the number.
+- `studio.design.chat.change.attach` — Label of the badge under a finished turn that attached a design system to the project, shown as "label: count" like the other change kinds (the count is how many attachments the turn made).
+
+## design-fix
+
+- `studio.design.snapshotBroken.removed` — Warning in the design popover when the project's design/ copy is damaged AND the system was deleted from the user's library; the sentence before the comma is the same as studio.design.snapshotBroken.
+- `studio.design.update.recreated` — Shown instead of the usual update note when the library's system with the same name is a different one (deleted and created again), so its version number is not newer. {name} is the system's name; {latest} and {current} are version numbers.
+- `studio.design.update.replace` — Button for the recreated-system case: it replaces the project's copy with the library's system. {version} is the library's version number.
+- `studio.design.update.restore` — Button shown when the project's design files are missing or damaged and the library can put them back (same version, nothing newer).
+- `studio.design.update.restoreEffect` — Small print under the Restore button: only files are copied.
+- `studio.design.video.loading` — Shown in the Create dialog's From a video source while the project's file list is still being read, instead of claiming there is no video.
+
+## home-voice
+
+- `settings.section.voice` — Settings section (nav item, window title and page heading): a voice-over (закадровый голос) made by text-to-speech. Same text as the Studio key of the same name.
+- `settings.voice.meta` — Counter in the heading of the provider list: how many providers are set up and can speak now, of all providers.
+- `settings.voice.badge.needsSetup` — Badge of the custom server: its address or model is missing.
+- `settings.voice.field.baseUrl.hint` — The OpenAI speech API is the text-to-speech interface of OpenAI; many local servers copy it.
+- `settings.voice.field.rules` — A free-text field: the user’s standing instructions for the AI agents that write voice-over lines.
+- `settings.voice.note.freeTier` — Keep the <terms> tags (a link to Google’s terms). Google may let human reviewers read content sent on the free tier; the legal point about the European Economic Area, Switzerland and the United Kingdom is from Google’s terms.
+- `settings.voice.note.catalogNeedsGoogleKey` — OpenRouter is a service name; Gemini is Google’s model. “Voice catalog” is a list of ready-made voices to choose from; “voice design” creates a new voice from a description.
+- `settings.voice.presets.empty` — A saved voice (a preset) is a provider, model, voice and delivery settings kept under a name.
+- `settings.voice.preset.noSample` — Tooltip of the disabled play button of a saved voice that has no sample audio.
+- `settings.voice.preset.confirmDelete` — Inline confirmation in place of the voice name; buttons: common.delete and common.cancel.
+
+## studio-voice
+
+- `voice.setup.defaultSample` — The phrase every voice sample speaks when the agent did not give one (voiceover = закадровая озвучка).
+- `voice.catalog.any` — First (empty) option of a voice catalog filter: {filter} is the filter's name (Gender, Accent…). Must not depend on grammatical gender in Russian.
+- `voice.cost.unknown` — Shown where a price would be when the provider's rate is not known. Used after 'Estimated cost:' (feminine in Russian).
+- `voice.chat.setup.ask` — {agent} is the agent's name (Main, Audio…), the sentence subject.
+- `voice.error.rate_limited.retry` — Russian needs one/few/many/other plural forms for seconds.
+- `chat.permission.voiceGeneration` — Permission card sentence. <service/> is replaced by the voice service's name (Gemini…).
+
+## studio-voiceover
+
+- `shell.dock.panel.voiceover` — Name of the dock tab (Window menu and tab strip) of the project’s voiceover script.
+- `media.nav.group.voice` — Heading of the Media library nav group that holds the generated-voiceover collection.
+- `media.collection.voice` — Media library collection of the generated voiceover audio files (assets/voice).
+- `voice.line.speakerText` — Label of the field holding what the narrator reads, tags included (as opposed to the caption text).
+- `voice.line.caption` — Label of the field holding the line’s source text, which captions show.
+- `voice.line.style` — Label of the per-line delivery instruction (tone, pace); the same field the voice setup calls style.
+- `voice.line.takeStatus` — {seconds} is the take’s length with one decimal; “s” is seconds.
+- `voice.take.title` — Heading of the list of generated recordings of one line; a take is one recording.
+- `voice.take.use` — Button: switch the line to this take (nothing is paid).
+- `voice.take.olderText` — Chip on a take that was made from an earlier version of the line’s text.
+- `voice.generate.summary` — {duration} is a formatted length such as 12 s; {cost} is a price or the word for unknown.
+- `voice.carve.button` — Button: lowers the frequencies of every music track that the voiceover masks, like the inspector’s voiceover carve (“Voiceover carve”).
+- `voice.toast.shifted` — Toast after a voiceover take changed length and the clips after it on the track moved by the difference (ripple edit). An Undo button follows it.
+- `voice.issue.ssml_unsupported` — “break” stands for the SSML pause tag, written without angle brackets.
+- `voice.toast.laterClipLocked` — Error toast: with ripple editing on, a take of another length would move the clips after it on the track, but one of them is locked, so nothing changed. {clips} is a comma-separated list of the locked clips’ names.
+- `media.origin.generated` — Origin column of the Media library for a voiceover file the app generated (not imported, researched or downloaded).
+
+## voice-catalog
+
+- `voice.catalog.noLanguage` — Note above the voice list of the voice setup window, shown when the script's language matched no voice label so the list was loaded without the language filter. {language} is the language's name in the UI language (Russian / русский).
+
+## story-narration
+
+- `story.field.narration` — Label of the chapter's narration field in the Story inspector (also its Narration section title and the 'Set by you' chip). Narration = the narrator's voiceover text for the chapter.
+- `story.chapter.narrationPlaceholder` — Placeholder of the narration text area in the chapter inspector.
+- `story.chapter.narrationHint` — Hint under the narration text area in the chapter inspector: the Build Story button generates the voice and puts it on the timeline.
+- `story.sync.role.narration` — Name of the narration unit (the chapter's voiceover clip) in the Story sync report, next to A-roll, B-roll, Music, Captions.
+
+## voice-captions
+
+- `voice.captions.button` — Button in the Voiceover tab: captions from the narration clips on the timeline
+- `voice.captions.hint` — Tooltip of the Add captions button
+- `voice.captions.reason.unavailable` — Why the Add captions button is disabled: no timeline operations in this host
+- `voice.captions.reason.noClips` — Why the Add captions button is disabled: no voiceover clip on the timeline
+- `voice.history.addCaptions` — Undo history label of the Add captions button
+- `voice.toast.captionsAdded` — Toast after captions were written from the voiceover
+- `voice.toast.captionsSkipped` — Toast: some voiceover clips could not be captioned (count)
+- `voice.toast.captionsNone` — Toast when the captions operation wrote nothing
+- `voice.generate.waiting` — Progress line while the voice generation waits out the provider's per-minute rate limit; {seconds} counts down

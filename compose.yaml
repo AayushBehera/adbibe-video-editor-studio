@@ -1,0 +1,74 @@
+# Development environment for Adbibe Video Editor.
+#
+#   docker compose build
+#   docker compose up
+#   -> http://127.0.0.1:5190
+#
+# This file is the default Compose project (Compose prefers compose.yaml over
+# docker-compose.yml). The production web runtime is still docker-compose.yml:
+#   docker compose -f docker-compose.yml up --build -d
+#
+# The source tree is bind-mounted at /app. node_modules of every workspace
+# package come from named volumes populated by the image, never from the host,
+# so Windows/macOS host binaries are never used inside the Linux container.
+name: adbibe-dev
+
+services:
+  studio:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: ${ADBIBE_DEV_IMAGE:-adbibe-video-editor:dev}
+    init: true
+    ports:
+      - "127.0.0.1:5190:5190"
+    environment:
+      NODE_ENV: development
+      HYPERFRAMES_PREVIEW_HOST: 0.0.0.0
+      HYPERFRAMES_TRUSTED_HOSTS: ${HYPERFRAMES_TRUSTED_HOSTS:-localhost,127.0.0.1}
+      CHROME_PATH: /usr/bin/chromium
+      HYPERFRAMES_BROWSER_PATH: /usr/bin/chromium
+      # Empty by default: AI features stay NOT_CONFIGURED without a key.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+    volumes:
+      # Source for hot reload (includes packages/studio/data/projects).
+      - .:/app
+      # Container-built dependencies; the host's node_modules never enters.
+      - adbibe-node-modules:/app/node_modules
+      - adbibe-nm-agent-protocol:/app/packages/agent-protocol/node_modules
+      - adbibe-nm-agent-runtime:/app/packages/agent-runtime/node_modules
+      - adbibe-nm-cli:/app/packages/cli/node_modules
+      - adbibe-nm-core:/app/packages/core/node_modules
+      - adbibe-nm-engine:/app/packages/engine/node_modules
+      - adbibe-nm-lint:/app/packages/lint/node_modules
+      - adbibe-nm-parsers:/app/packages/parsers/node_modules
+      - adbibe-nm-player:/app/packages/player/node_modules
+      - adbibe-nm-producer:/app/packages/producer/node_modules
+      - adbibe-nm-sdk:/app/packages/sdk/node_modules
+      - adbibe-nm-shader-transitions:/app/packages/shader-transitions/node_modules
+      - adbibe-nm-studio:/app/packages/studio/node_modules
+      - adbibe-nm-studio-server:/app/packages/studio-server/node_modules
+      # Browser/font/speech caches survive rebuilds.
+      - adbibe-home:/home/bun
+    # Chrome capture and ffmpeg need shared memory.
+    shm_size: 2gb
+    stop_grace_period: 30s
+
+volumes:
+  adbibe-node-modules:
+  adbibe-nm-agent-protocol:
+  adbibe-nm-agent-runtime:
+  adbibe-nm-cli:
+  adbibe-nm-core:
+  adbibe-nm-engine:
+  adbibe-nm-lint:
+  adbibe-nm-parsers:
+  adbibe-nm-player:
+  adbibe-nm-producer:
+  adbibe-nm-sdk:
+  adbibe-nm-shader-transitions:
+  adbibe-nm-studio:
+  adbibe-nm-studio-server:
+  adbibe-home:

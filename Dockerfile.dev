@@ -1,0 +1,42 @@
+# Adbibe Video Editor - development image.
+# Same media/browser toolchain as the production image (Dockerfile), plus the
+# full workspace used by the Vite dev server. Source is bind-mounted by
+# compose.yaml; only node_modules and the user cache live in named volumes.
+FROM oven/bun:1.4.5-debian
+
+WORKDIR /app
+
+# System tools. Chromium is the Debian package the production image also uses.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      ca-certificates \
+      ffmpeg \
+      chromium \
+      fonts-liberation \
+      fonts-noto-color-emoji \
+      git \
+      lsof \
+      unzip \
+      libgomp1 \
+      python3 \
+      python3-venv \
+ && rm -rf /var/lib/apt/lists/*
+
+ENV CHROME_PATH=/usr/bin/chromium \
+    HYPERFRAMES_BROWSER_PATH=/usr/bin/chromium \
+    HYPERFRAMES_PREVIEW_HOST=0.0.0.0 \
+    NODE_ENV=development
+
+# Dependencies resolve against the workspace manifests and the lockfile.
+COPY . .
+RUN bun install --frozen-lockfile \
+ && chown -R bun:bun /app
+
+USER bun
+WORKDIR /app/packages/studio
+
+EXPOSE 5190
+
+# --host 0.0.0.0 so the port is reachable from the host; the port itself is
+# only published on 127.0.0.1 by compose.yaml.
+CMD ["bun", "--bun", "./node_modules/.bin/vite", "--host", "0.0.0.0", "--port", "5190", "--strictPort"]

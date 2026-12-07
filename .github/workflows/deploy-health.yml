@@ -1,0 +1,110 @@
+name: Deployment health
+on:
+  push:
+    branches: ["main", "updated"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-health-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  image-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build image
+        run: docker build --pull -t adbibe-video-editor:ci .
+      - name: Start container with web authentication
+        run: |
+          docker volume create adbibe-health-data
+          docker run -d --name adbibe-health -p 127.0.0.1:4173:4173 \
+            -e ADBIBE_WEB_AUTH_REQUIRED=1 \
+            -e ADBIBE_WEB_USERNAME=ci-user \
+            -e ADBIBE_WEB_PASSWORD=ci-test-password-12345 \
+            -e HYPERFRAMES_TRUSTED_HOSTS=localhost,127.0.0.1 \
+            -v adbibe-health-data:/data adbibe-video-editor:ci
+      - name: Wait for liveness and web authentication
+        run: |
+          live=0
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:4173/api/health/live > /tmp/live.json; then
+              cat /tmp/live.json
+              live=1
+              break
+            fi
+            sleep 2
+          done
+          test "$live" = "1"
+          code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/)"
+          test "$code" = "401"
+          curl -fsS -u ci-user:ci-test-password-12345 http://127.0.0.1:4173/ > /tmp/studio.html
+          grep -qi 'Adbibe' /tmp/studio.html
+      - name: Verify browser, video tools and persistence
+        run: |
+          docker exec adbibe-health sh -lc 'set -- $(grep "^Uid:" /proc/1/status); test "$2" != "0"'
+          docker exec adbibe-health sh -lc 'test "$HYPERFRAMES_BROWSER_PATH" = "/usr/bin/chromium"'
+          docker exec --user bun adbibe-health sh -lc 'test -w /data && mkdir -p /data/health-test && echo ok > /data/health-test/write-test'
+          docker exec adbibe-health ffmpeg -hide_banner -encoders > /tmp/encoders.txt
+          grep -q libx264 /tmp/encoders.txt
+          docker exec adbibe-health ffmpeg -version
+          docker exec adbibe-health ffprobe -version
+          docker exec --user bun adbibe-health ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc=size=320x240:rate=24 -t 1 -c:v libx264 -pix_fmt yuv420p -y /data/health-test/synthetic.mp4
+          docker exec --user bun adbibe-health ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 /data/health-test/synthetic.mp4
+          docker exec adbibe-health npm --version
+          docker exec adbibe-health git --version
+          docker exec adbibe-health cmake --version
+          docker exec adbibe-health /usr/bin/chromium --version
+          docker exec --user bun adbibe-health /usr/bin/chromium --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --dump-dom 'data:text/html,<title>Adbibe</title>' > /tmp/chrome.html 2>/tmp/chrome.err
+          grep -q '<title>Adbibe</title>' /tmp/chrome.html
+          docker exec adbibe-health test -s /data/health-test/write-test
+      - name: Verify protected diagnostics are real
+        run: |
+          curl -fsS -u ci-user:ci-test-password-12345 http://127.0.0.1:4173/api/health > /tmp/health.json
+          code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/api/health)"
+          test "$code" = "401"
+          python3 - <<'PY'
+          import json
+          report = json.load(open("/tmp/health.json"))
+          checks = {check["id"]: check for check in report["checks"]}
+          required = {"storage", "ffmpeg", "ffprobe", "chrome", "aiProviders", "agentRuntime"}
+          assert required <= checks.keys(), f"missing checks: {required - checks.keys()}"
+          assert checks["storage"]["status"] == "PASS", checks["storage"]
+          for key in ("ffmpeg", "ffprobe", "chrome"):
+              assert checks[key]["status"] == "PASS", checks[key]
+          assert report["status"] in ("PASS", "DEGRADED"), report
+          print("health status:", report["status"])
+          print("checks:", {key: value["status"] for key, value in checks.items()})
+          PY
+          curl -fsS -u ci-user:ci-test-password-12345 http://127.0.0.1:4173/api/health/ready > /dev/null
+      - name: Verify persistent data after container replacement
+        run: |
+          docker rm -f adbibe-health
+          docker run -d --name adbibe-health -p 127.0.0.1:4173:4173 \
+            -e ADBIBE_WEB_AUTH_REQUIRED=1 \
+            -e ADBIBE_WEB_USERNAME=ci-user \
+            -e ADBIBE_WEB_PASSWORD=ci-test-password-12345 \
+            -e HYPERFRAMES_TRUSTED_HOSTS=localhost,127.0.0.1 \
+            -v adbibe-health-data:/data adbibe-video-editor:ci
+          live=0
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:4173/api/health/live > /dev/null; then
+              live=1
+              break
+            fi
+            sleep 2
+          done
+          test "$live" = "1"
+          docker exec --user bun adbibe-health test -s /data/health-test/write-test
+          docker exec --user bun adbibe-health test -s /data/health-test/synthetic.mp4
+          curl -fsS -u ci-user:ci-test-password-12345 http://127.0.0.1:4173/api/health/ready > /dev/null
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs adbibe-health || true
+      - name: Stop container
+        if: always()
+        run: |
+          docker rm -f adbibe-health || true
+          docker volume rm adbibe-health-data || true
